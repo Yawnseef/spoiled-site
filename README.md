@@ -158,6 +158,21 @@ Rebuild the home page alone with `node scripts/build-home.mjs`.
 - Home schema: Organization (with `sameAs` from `food-data/config.json`, empty until the App Store page and socials
   exist) and SoftwareApplication. Add `offers` only once prices are shown on the page.
 
+## Help center, use-case pages, storage lists, What's new (generated)
+
+`node scripts/build-pages.mjs` builds `/help/`, `/for/<persona>/` (busy parents, students, families who meal plan,
+allergy and health-focused cooks), `/guides/` with two objective storage lists, and `/whats-new/`, then runs
+`scripts/sitemap.mjs`. Text lives in `scripts/pages/content.mjs`; food times come from the catalog (verified rows with
+a live food page only, or the build stops). Rules from the owner's SEO/GEO research:
+
+- Answer first: each heading is followed by a 1-2 sentence answer (the build warns on long ones).
+- App claims only from the home page, Support and the Privacy Policy. Statistics only with a named, checked source
+  (`SOURCES`, `STAT_WASTE`). Storage lists rank foods, never apps.
+- `expert` on a use-case page is an empty slot: only a real, named person with a credential and a source link.
+- `PRICING` is a template and is not built until every price is real (`published: true`).
+- Bump a page's `modified` date when its text changes; it drives the schema, the visible date and the sitemap.
+- Add a new `/whats-new/` entry with each site or app update.
+
 ## Domain and DNS (owner's Cloudflare account)
 
 Apex `A` records to GitHub Pages (185.199.108.153, .109.153, .110.153, .111.153) and `AAAA` records, `www` `CNAME` to
