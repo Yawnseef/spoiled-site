@@ -24,6 +24,7 @@
 <meta name="twitter:title" content="How long do frozen peas last in the freezer? | Spoiled">
 <meta name="twitter:description" content="Frozen peas last about 8 months in the freezer, and are best within 6 months. How to tell if they have gone bad, how to store them, and whether you can freeze them.">
 <meta name="twitter:image" content="https://tryspoiled.com/assets/food/peas.webp">
+<script src="/assets/js/food-calc.js" defer></script>
 <style>/* Food guide styles, inlined after /style.css (which holds the palettes, header and footer). */
 @font-face { font-family: Outfit; font-weight: 400; font-display: swap; src: url(/assets/fonts/outfit-400regular.woff2) format("woff2"); }
 @font-face { font-family: Outfit; font-weight: 600; font-display: swap; src: url(/assets/fonts/outfit-600semibold.woff2) format("woff2"); }
@@ -73,13 +74,30 @@ tr.main td:nth-child(2) { font-weight: 600; }
 .card .tiles a { background: var(--bg); }
 .jump ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
 .jump a { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 15px; text-decoration: none; }
+.calc { background: var(--note); border: 1px solid var(--line); border-radius: 22px; padding: 6px 18px 16px; margin: 16px 0 0; }
+.calc h2 { border: 0; padding-top: 10px; margin: 0 0 6px; }
+.calc fieldset { border: 0; padding: 0; margin: 0 0 10px; }
+.calc legend { font-weight: 600; font-size: 15.5px; padding: 0; margin-bottom: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; }
+.chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.chip span { display: inline-block; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 8px 14px; font-size: 15px; line-height: 1.2; min-height: 36px; }
+.chip input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.chip input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pick { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 6px 10px; min-height: 36px; }
+.calc-out { display: block; background: var(--surface); border-radius: 16px; padding: 12px 14px; margin-top: 4px; font-size: 17px; }
+.calc-out strong { font-weight: 600; }
+.calc-cta { margin: 12px 0 0; }
+.mistake { border-left: 4px solid var(--accent); padding: 2px 0 2px 14px; margin: 14px 0; }
+.mistake h3 { margin-top: 0; }
+.video video { width: 100%; max-width: 360px; height: auto; border-radius: 18px; background: #000; }
 @media (max-width: 560px) {
 .card { padding: 20px 16px 24px; border-radius: 22px; }
 .hero { grid-template-columns: 76px 1fr; gap: 14px; margin-bottom: 12px; }
 .hero img { width: 76px; height: 76px; }
 h1 { font-size: 26px; }
 }</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tryspoiled.com/food/frozen-peas/#article","headline":"How long do frozen peas last in the freezer?","description":"Frozen peas last about 8 months in the freezer, and are best within 6 months. How to tell if they have gone bad, how to store them, and whether you can freeze them.","image":"https://tryspoiled.com/assets/food/peas.webp","inLanguage":"en-US","datePublished":"2026-12-11","dateModified":"2026-12-11","mainEntityOfPage":"https://tryspoiled.com/food/frozen-peas/","about":{"@type":"Thing","name":"Frozen Peas"},"author":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/"},"publisher":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/","logo":{"@type":"ImageObject","url":"https://tryspoiled.com/favicon.svg"}},"citation":["https://www.foodsafety.gov/keep-food-safe/foodkeeper-app","https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely"]},{"@type":"FAQPage","@id":"https://tryspoiled.com/food/frozen-peas/#faq","mainEntity":[{"@type":"Question","name":"How long do frozen peas last?","acceptedAnswer":{"@type":"Answer","text":"Frozen peas last about 8 months in the freezer, and are best within 6 months. These are estimates based on USDA FoodKeeper and FDA guidance. When in doubt, throw it out."}},{"@type":"Question","name":"How can you tell if frozen peas have gone bad?","acceptedAnswer":{"@type":"Answer","text":"Throw them out if you notice any of these: large ice crystals or a block of frozen-together peas (thawed and refrozen); dry, white, shriveled peas (freezer burn); sour or off smell after cooking; pack that is damaged or wet."}},{"@type":"Question","name":"How should you store frozen peas?","acceptedAnswer":{"@type":"Answer","text":"Keep them in the freezer at a steady cold temperature. Squeeze air out of the bag and close it tightly after use. Do not leave the bag out on the counter."}},{"@type":"Question","name":"Can you freeze frozen peas?","acceptedAnswer":{"@type":"Answer","text":"Yes, it is sold frozen. These are sold frozen, so keep them frozen. If peas thaw completely, cook them soon instead of refreezing."}},{"@type":"Question","name":"What changes once frozen peas are opened?","acceptedAnswer":{"@type":"Answer","text":"After the bag is opened, reseal it well to avoid freezer burn."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tryspoiled.com/"},{"@type":"ListItem","position":2,"name":"Food storage guide","item":"https://tryspoiled.com/food/"},{"@type":"ListItem","position":3,"name":"Frozen Peas","item":"https://tryspoiled.com/food/frozen-peas/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tryspoiled.com/food/frozen-peas/#article","headline":"How long do frozen peas last in the freezer?","description":"Frozen peas last about 8 months in the freezer, and are best within 6 months. How to tell if they have gone bad, how to store them, and whether you can freeze them.","image":"https://tryspoiled.com/assets/food/peas.webp","inLanguage":"en-US","datePublished":"2026-12-11","dateModified":"2026-12-11","mainEntityOfPage":"https://tryspoiled.com/food/frozen-peas/","about":{"@type":"Thing","name":"Frozen Peas"},"author":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/"},"publisher":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/","logo":{"@type":"ImageObject","url":"https://tryspoiled.com/favicon.svg"}},"citation":["https://www.foodsafety.gov/keep-food-safe/foodkeeper-app","https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely"]},{"@type":"FAQPage","@id":"https://tryspoiled.com/food/frozen-peas/#faq","mainEntity":[{"@type":"Question","name":"How long do frozen peas last?","acceptedAnswer":{"@type":"Answer","text":"Frozen peas last about 8 months in the freezer, and are best within 6 months. These are estimates based on USDA FoodKeeper and FDA guidance. When in doubt, throw it out."}},{"@type":"Question","name":"How can you tell if frozen peas have gone bad?","acceptedAnswer":{"@type":"Answer","text":"Throw them out if you notice any of these: large ice crystals or a block of frozen-together peas (thawed and refrozen); dry, white, shriveled peas (freezer burn); sour or off smell after cooking; pack that is damaged or wet."}},{"@type":"Question","name":"How should you store frozen peas?","acceptedAnswer":{"@type":"Answer","text":"Keep them in the freezer at a steady cold temperature. Squeeze air out of the bag and close it tightly after use. Do not leave the bag out on the counter."}},{"@type":"Question","name":"Can you freeze frozen peas?","acceptedAnswer":{"@type":"Answer","text":"Yes, it is sold frozen. These are sold frozen, so keep them frozen. If peas thaw completely, cook them soon instead of refreezing."}},{"@type":"Question","name":"What is the most common mistake when storing frozen peas?","acceptedAnswer":{"@type":"Answer","text":"Letting the bag thaw and refreeze. Thawing and refreezing makes peas mushy and grows ice crystals; keep the bag sealed in the freezer and pour out only what you need."}},{"@type":"Question","name":"What changes once frozen peas are opened?","acceptedAnswer":{"@type":"Answer","text":"After the bag is opened, reseal it well to avoid freezer burn."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tryspoiled.com/"},{"@type":"ListItem","position":2,"name":"Food storage guide","item":"https://tryspoiled.com/food/"},{"@type":"ListItem","position":3,"name":"Frozen Peas","item":"https://tryspoiled.com/food/frozen-peas/"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -105,6 +123,20 @@ h1 { font-size: 26px; }
 <h1>How long do frozen peas last in the freezer?</h1>
 </div>
 <p class="answer"><strong>Frozen peas last about 8 months in the freezer, and are best within 6 months.</strong> Frozen peas are picked and frozen quickly, and they stay good as long as they remain frozen and sealed.</p>
+<section class="calc" id="still-good" aria-labelledby="calc-h" data-shelf="240" data-prime="180" data-place="freezer" data-freeze="frozen" data-sealed="0" data-cold="0" data-fresh="0" data-opened="After the bag is opened, reseal it well to avoid freezer burn." data-name="frozen peas" data-many="1">
+<h2 id="calc-h">Is it still good?</h2>
+<fieldset><legend>When did you buy them?</legend>
+<div class="chips"><label class="chip"><input type="radio" name="bought" value="0" checked><span>Today</span></label><label class="chip"><input type="radio" name="bought" value="7"><span>A week ago</span></label><label class="chip"><input type="radio" name="bought" value="30"><span>A month ago</span></label><label class="chip"><input type="radio" name="bought" value="90"><span>3 months ago</span></label><label class="chip"><input type="radio" name="bought" value="180"><span>6 months ago</span></label><label class="chip date"><input type="radio" name="bought" value="date"><span>Pick a date</span></label><input type="date" class="pick" aria-label="Date you got it" hidden></div>
+</fieldset>
+<fieldset><legend>Where are they?</legend>
+<div class="chips"><label class="chip"><input type="radio" name="place" value="fridge"><span>Fridge</span></label><label class="chip"><input type="radio" name="place" value="freezer" checked><span>Freezer</span></label><label class="chip"><input type="radio" name="place" value="pantry"><span>Pantry</span></label></div>
+</fieldset>
+<fieldset><legend>Opened?</legend>
+<div class="chips"><label class="chip"><input type="radio" name="opened" value="0" checked><span>Unopened</span></label><label class="chip"><input type="radio" name="opened" value="1"><span>Opened</span></label></div>
+</fieldset>
+<output class="calc-out" aria-live="polite"><strong>Frozen peas last about 8 months in the freezer, and are best within 6 months.</strong> Choose when you got them to see a date.</output>
+<p class="calc-cta"><a class="button" href="/">Track them and get a reminder in Spoiled</a></p>
+</section>
 <p class="meta">Updated <time datetime="2026-12-11">December 11, 2026</time>. Based on USDA FoodKeeper and FDA guidance.</p>
 
 <h2 id="how-long">Frozen Peas storage times</h2>
@@ -135,18 +167,20 @@ h1 { font-size: 26px; }
 <li>Do not leave the bag out on the counter</li>
 </ul>
 <p>After the bag is opened, reseal it well to avoid freezer burn.</p>
+<div class="mistake">
+<h3>One storage mistake to avoid</h3>
+<p><strong>Letting the bag thaw and refreeze.</strong> Thawing and refreezing makes peas mushy and grows ice crystals; keep the bag sealed in the freezer and pour out only what you need.</p>
+</div>
 <p><strong>Use it up:</strong> Frozen vegetables go straight from the bag into stir-fries and soups.</p>
 
 <h2 id="freeze">Can you freeze frozen peas?</h2>
 <p><strong>Yes, it is sold frozen.</strong> These are sold frozen, so keep them frozen. If peas thaw completely, cook them soon instead of refreezing.</p>
 
-<h2 id="recipes">Recipes that use frozen peas</h2>
+<h2 id="recipes">Rescue recipes that use frozen peas</h2>
 <ul class="recipes">
 <li><strong>Egg Fried Rice</strong> <span class="soft">15 min · easy</span><br><span class="soft">Day-old rice, a few eggs and whatever vegetables are left, tossed in a hot pan with soy sauce. Faster than ordering in.</span></li>
 <li><strong>Shrimp Fried Rice</strong> <span class="soft">20 min · easy</span><br><span class="soft">Cold rice fried hot with shrimp, scrambled egg, peas and soy sauce. A better answer to takeout, ready in twenty minutes.</span></li>
 <li><strong>Chicken Fried Rice</strong> <span class="soft">25 min · easy</span><br><span class="soft">Day-old rice fried hot with diced chicken, scrambled egg, peas and carrot. A takeout favorite that clears out the fridge in twenty-five minutes.</span></li>
-<li><strong>One-Pan Chicken and Rice</strong> <span class="soft">40 min · easy</span><br><span class="soft">Chicken and rice cook together in one pot, so the rice soaks up all the browned flavor. A simple, filling dinner with almost no cleanup.</span></li>
-<li><strong>Rotisserie Chicken Noodle Skillet</strong> <span class="soft">25 min · easy</span><br><span class="soft">Egg noodles cook right in a savory broth with carrot, peas and shredded rotisserie chicken until the sauce turns silky. A comforting one-pan meal.</span></li>
 </ul>
 <p class="soft">These recipes are in the Spoiled app.</p>
 
@@ -165,6 +199,8 @@ h1 { font-size: 26px; }
 <p>Keep them in the freezer at a steady cold temperature. Squeeze air out of the bag and close it tightly after use. Do not leave the bag out on the counter.</p>
 <h3>Can you freeze frozen peas?</h3>
 <p>Yes, it is sold frozen. These are sold frozen, so keep them frozen. If peas thaw completely, cook them soon instead of refreezing.</p>
+<h3>What is the most common mistake when storing frozen peas?</h3>
+<p>Letting the bag thaw and refreeze. Thawing and refreezing makes peas mushy and grows ice crystals; keep the bag sealed in the freezer and pour out only what you need.</p>
 <h3>What changes once frozen peas are opened?</h3>
 <p>After the bag is opened, reseal it well to avoid freezer burn.</p>
 
@@ -179,17 +215,6 @@ h1 { font-size: 26px; }
 <p class="meta fine">Storage times are estimates based on USDA FoodKeeper and FDA guidance, not a guarantee that a food is safe. Always check the date on the package. When in doubt, throw it out. <a href="/terms">Terms</a> &middot; Food icons: <a href="/assets/food/LICENSE.md">credits</a></p>
 </article>
 
-<section class="related" aria-labelledby="rel-h">
-<h2 id="rel-h">Related foods</h2>
-<ul class="tiles">
-<li><a href="/food/edamame/"><img src="/assets/food/edamame.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Edamame</strong><span>8 months, freezer</span></span></a></li>
-<li><a href="/food/frozen-berries/"><img src="/assets/food/frozen_berries.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Frozen Berries</strong><span>8 months, freezer</span></span></a></li>
-<li><a href="/food/frozen-dumplings/"><img src="/assets/food/dumplings.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Frozen Dumplings</strong><span>6 months, freezer</span></span></a></li>
-<li><a href="/food/frozen-fish/"><img src="/assets/food/fish_sticks.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Frozen Fish</strong><span>6 months, freezer</span></span></a></li>
-<li><a href="/food/frozen-garlic-bread/"><img src="/assets/food/garlic_bread.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Frozen Garlic Bread</strong><span>6 months, freezer</span></span></a></li>
-<li><a href="/food/frozen-pierogies/"><img src="/assets/food/pierogi.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Frozen Pierogies</strong><span>6 months, freezer</span></span></a></li>
-</ul>
-</section>
 </main>
 <footer class="site">
   <span>Spoiled</span>

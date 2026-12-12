@@ -24,6 +24,7 @@
 <meta name="twitter:title" content="How long does sweet corn last in the fridge? | Spoiled">
 <meta name="twitter:description" content="Sweet corn lasts about 4 days in the fridge, and is best within 2 days. How to tell if it has gone bad, how to store it, and whether you can freeze it.">
 <meta name="twitter:image" content="https://tryspoiled.com/assets/food/corn.webp">
+<script src="/assets/js/food-calc.js" defer></script>
 <style>/* Food guide styles, inlined after /style.css (which holds the palettes, header and footer). */
 @font-face { font-family: Outfit; font-weight: 400; font-display: swap; src: url(/assets/fonts/outfit-400regular.woff2) format("woff2"); }
 @font-face { font-family: Outfit; font-weight: 600; font-display: swap; src: url(/assets/fonts/outfit-600semibold.woff2) format("woff2"); }
@@ -73,13 +74,30 @@ tr.main td:nth-child(2) { font-weight: 600; }
 .card .tiles a { background: var(--bg); }
 .jump ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
 .jump a { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 15px; text-decoration: none; }
+.calc { background: var(--note); border: 1px solid var(--line); border-radius: 22px; padding: 6px 18px 16px; margin: 16px 0 0; }
+.calc h2 { border: 0; padding-top: 10px; margin: 0 0 6px; }
+.calc fieldset { border: 0; padding: 0; margin: 0 0 10px; }
+.calc legend { font-weight: 600; font-size: 15.5px; padding: 0; margin-bottom: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; }
+.chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.chip span { display: inline-block; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 8px 14px; font-size: 15px; line-height: 1.2; min-height: 36px; }
+.chip input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.chip input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pick { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 6px 10px; min-height: 36px; }
+.calc-out { display: block; background: var(--surface); border-radius: 16px; padding: 12px 14px; margin-top: 4px; font-size: 17px; }
+.calc-out strong { font-weight: 600; }
+.calc-cta { margin: 12px 0 0; }
+.mistake { border-left: 4px solid var(--accent); padding: 2px 0 2px 14px; margin: 14px 0; }
+.mistake h3 { margin-top: 0; }
+.video video { width: 100%; max-width: 360px; height: auto; border-radius: 18px; background: #000; }
 @media (max-width: 560px) {
 .card { padding: 20px 16px 24px; border-radius: 22px; }
 .hero { grid-template-columns: 76px 1fr; gap: 14px; margin-bottom: 12px; }
 .hero img { width: 76px; height: 76px; }
 h1 { font-size: 26px; }
 }</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tryspoiled.com/food/sweet-corn/#article","headline":"How long does sweet corn last in the fridge?","description":"Sweet corn lasts about 4 days in the fridge, and is best within 2 days. How to tell if it has gone bad, how to store it, and whether you can freeze it.","image":"https://tryspoiled.com/assets/food/corn.webp","inLanguage":"en-US","datePublished":"2026-12-11","dateModified":"2026-12-11","mainEntityOfPage":"https://tryspoiled.com/food/sweet-corn/","about":{"@type":"Thing","name":"Sweet Corn"},"author":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/"},"publisher":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/","logo":{"@type":"ImageObject","url":"https://tryspoiled.com/favicon.svg"}},"citation":["https://www.foodsafety.gov/keep-food-safe/foodkeeper-app","https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely"]},{"@type":"FAQPage","@id":"https://tryspoiled.com/food/sweet-corn/#faq","mainEntity":[{"@type":"Question","name":"How long does sweet corn last?","acceptedAnswer":{"@type":"Answer","text":"Sweet corn lasts about 4 days in the fridge, and is best within 2 days. These are estimates based on USDA FoodKeeper and FDA guidance. When in doubt, throw it out."}},{"@type":"Question","name":"How can you tell if sweet corn has gone bad?","acceptedAnswer":{"@type":"Answer","text":"Throw it out if you notice any of these: slimy, wet or moldy husk; dried, shriveled, dull kernels; sour or fermented smell; mold on the kernels."}},{"@type":"Question","name":"How should you store sweet corn?","acceptedAnswer":{"@type":"Answer","text":"Keep ears in their husks in the fridge, in a loose bag. Do not shuck until ready to cook. Use it as soon as you can for the best flavor."}},{"@type":"Question","name":"Can you freeze sweet corn?","acceptedAnswer":{"@type":"Answer","text":"Yes. Corn freezes very well. Blanch it first, then freeze the ears or cut the kernels off and bag them."}},{"@type":"Question","name":"What changes once sweet corn is opened?","acceptedAnswer":{"@type":"Answer","text":"Once shucked or cut, kernels dry out fast, so cook or freeze them quickly."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tryspoiled.com/"},{"@type":"ListItem","position":2,"name":"Food storage guide","item":"https://tryspoiled.com/food/"},{"@type":"ListItem","position":3,"name":"Sweet Corn","item":"https://tryspoiled.com/food/sweet-corn/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tryspoiled.com/food/sweet-corn/#article","headline":"How long does sweet corn last in the fridge?","description":"Sweet corn lasts about 4 days in the fridge, and is best within 2 days. How to tell if it has gone bad, how to store it, and whether you can freeze it.","image":"https://tryspoiled.com/assets/food/corn.webp","inLanguage":"en-US","datePublished":"2026-12-11","dateModified":"2026-12-11","mainEntityOfPage":"https://tryspoiled.com/food/sweet-corn/","about":{"@type":"Thing","name":"Sweet Corn"},"author":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/"},"publisher":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/","logo":{"@type":"ImageObject","url":"https://tryspoiled.com/favicon.svg"}},"citation":["https://www.foodsafety.gov/keep-food-safe/foodkeeper-app","https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely"]},{"@type":"FAQPage","@id":"https://tryspoiled.com/food/sweet-corn/#faq","mainEntity":[{"@type":"Question","name":"How long does sweet corn last?","acceptedAnswer":{"@type":"Answer","text":"Sweet corn lasts about 4 days in the fridge, and is best within 2 days. These are estimates based on USDA FoodKeeper and FDA guidance. When in doubt, throw it out."}},{"@type":"Question","name":"How can you tell if sweet corn has gone bad?","acceptedAnswer":{"@type":"Answer","text":"Throw it out if you notice any of these: slimy, wet or moldy husk; dried, shriveled, dull kernels; sour or fermented smell; mold on the kernels."}},{"@type":"Question","name":"How should you store sweet corn?","acceptedAnswer":{"@type":"Answer","text":"Keep ears in their husks in the fridge, in a loose bag. Do not shuck until ready to cook. Use it as soon as you can for the best flavor."}},{"@type":"Question","name":"Can you freeze sweet corn?","acceptedAnswer":{"@type":"Answer","text":"Yes. Corn freezes very well. Blanch it first, then freeze the ears or cut the kernels off and bag them."}},{"@type":"Question","name":"What is the most common mistake when storing sweet corn?","acceptedAnswer":{"@type":"Answer","text":"Husking the ears as soon as you get home. The husk holds in moisture and flavor; husked ears dry out and turn starchy, so leave them wrapped until cooking."}},{"@type":"Question","name":"What changes once sweet corn is opened?","acceptedAnswer":{"@type":"Answer","text":"Once shucked or cut, kernels dry out fast, so cook or freeze them quickly."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tryspoiled.com/"},{"@type":"ListItem","position":2,"name":"Food storage guide","item":"https://tryspoiled.com/food/"},{"@type":"ListItem","position":3,"name":"Sweet Corn","item":"https://tryspoiled.com/food/sweet-corn/"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -105,6 +123,20 @@ h1 { font-size: 26px; }
 <h1>How long does sweet corn last in the fridge?</h1>
 </div>
 <p class="answer"><strong>Sweet corn lasts about 4 days in the fridge, and is best within 2 days.</strong> Sweet corn is sweetest right after picking, and sugars turn starchy as it sits, with husks drying and kernels shriveling.</p>
+<section class="calc" id="still-good" aria-labelledby="calc-h" data-shelf="4" data-prime="2" data-place="fridge" data-freeze="yes" data-sealed="0" data-cold="0" data-fresh="1" data-opened="Once shucked or cut, kernels dry out fast, so cook or freeze them quickly." data-name="sweet corn" data-many="0">
+<h2 id="calc-h">Is it still good?</h2>
+<fieldset><legend>When did you buy it?</legend>
+<div class="chips"><label class="chip"><input type="radio" name="bought" value="0" checked><span>Today</span></label><label class="chip"><input type="radio" name="bought" value="1"><span>Yesterday</span></label><label class="chip"><input type="radio" name="bought" value="2"><span>2 days ago</span></label><label class="chip"><input type="radio" name="bought" value="3"><span>3 days ago</span></label><label class="chip"><input type="radio" name="bought" value="5"><span>5 days ago</span></label><label class="chip"><input type="radio" name="bought" value="7"><span>A week ago</span></label><label class="chip date"><input type="radio" name="bought" value="date"><span>Pick a date</span></label><input type="date" class="pick" aria-label="Date you got it" hidden></div>
+</fieldset>
+<fieldset><legend>Where is it?</legend>
+<div class="chips"><label class="chip"><input type="radio" name="place" value="fridge" checked><span>Fridge</span></label><label class="chip"><input type="radio" name="place" value="freezer"><span>Freezer</span></label><label class="chip"><input type="radio" name="place" value="pantry"><span>Pantry</span></label></div>
+</fieldset>
+<fieldset><legend>Whole or cut?</legend>
+<div class="chips"><label class="chip"><input type="radio" name="opened" value="0" checked><span>Whole</span></label><label class="chip"><input type="radio" name="opened" value="1"><span>Cut</span></label></div>
+</fieldset>
+<output class="calc-out" aria-live="polite"><strong>Sweet corn lasts about 4 days in the fridge, and is best within 2 days.</strong> Choose when you got it to see a date.</output>
+<p class="calc-cta"><a class="button" href="/">Track it and get a reminder in Spoiled</a></p>
+</section>
 <p class="meta">Updated <time datetime="2026-12-11">December 11, 2026</time>. Based on USDA FoodKeeper and FDA guidance.</p>
 
 <h2 id="how-long">Sweet Corn storage times</h2>
@@ -112,7 +144,7 @@ h1 { font-size: 26px; }
 <caption>How long sweet corn keeps in each place</caption>
 <thead><tr><th scope="col">Where</th><th scope="col">How long</th><th scope="col">Notes</th></tr></thead>
 <tbody>
-<tr class="main"><th scope="row">Fridge</th><td>4 days</td><td>Best within 2 days</td></tr>
+<tr class="main"><th scope="row">Fridge</th><td>4 days</td><td>Best within 2 days. Once cut, use it sooner</td></tr>
 <tr><th scope="row">Freezer</th><td>Varies</td><td>Freezes well</td></tr>
 <tr><th scope="row">Pantry</th><td>Varies</td><td>Not the best place for it</td></tr>
 </tbody>
@@ -135,18 +167,20 @@ h1 { font-size: 26px; }
 <li>Use it as soon as you can for the best flavor</li>
 </ul>
 <p>Once shucked or cut, kernels dry out fast, so cook or freeze them quickly.</p>
+<div class="mistake">
+<h3>One storage mistake to avoid</h3>
+<p><strong>Husking the ears as soon as you get home.</strong> The husk holds in moisture and flavor; husked ears dry out and turn starchy, so leave them wrapped until cooking.</p>
+</div>
 <p><strong>Use it up:</strong> Corn is sweetest the day you buy it. Cut extra kernels off the cob and freeze them.</p>
 
 <h2 id="freeze">Can you freeze sweet corn?</h2>
 <p><strong>Yes.</strong> Corn freezes very well. Blanch it first, then freeze the ears or cut the kernels off and bag them.</p>
 
-<h2 id="recipes">Recipes that use sweet corn</h2>
+<h2 id="recipes">Rescue recipes that use sweet corn</h2>
 <ul class="recipes">
 <li><strong>Veggie Burrito Bowls</strong> <span class="soft">30 min · easy</span><br><span class="soft">Cilantro-lime rice topped with seasoned black beans, corn, peppers, avocado and salsa. Build it at the table and everyone gets their own bowl.</span></li>
 <li><strong>Southwest Chicken Salad Bowls</strong> <span class="soft">20 min · easy</span><br><span class="soft">Spiced seared chicken over crisp lettuce with black beans, corn, avocado and a salsa-lime dressing. A filling lunch bowl in twenty minutes.</span></li>
 <li><strong>Stuffed Sweet Potatoes with Black Beans</strong> <span class="soft">45 min · easy</span><br><span class="soft">Sweet potatoes baked until soft, split and loaded with seasoned black beans, corn, salsa and avocado. Easy to prep and satisfying.</span></li>
-<li><strong>Quinoa Black Bean Salad</strong> <span class="soft">25 min · easy</span><br><span class="soft">Fluffy quinoa with black beans, sweet corn, pepper and red onion in a bright lime dressing. Keeps for days, so it is ideal for lunch prep.</span></li>
-<li><strong>Sweet Corn Chowder</strong> <span class="soft">40 min · easy</span><br><span class="soft">Sweet corn cut from the cob, simmered with potatoes and blended partly for body. Light, creamy and best in the summer.</span></li>
 </ul>
 <p class="soft">These recipes are in the Spoiled app.</p>
 
@@ -165,6 +199,8 @@ h1 { font-size: 26px; }
 <p>Keep ears in their husks in the fridge, in a loose bag. Do not shuck until ready to cook. Use it as soon as you can for the best flavor.</p>
 <h3>Can you freeze sweet corn?</h3>
 <p>Yes. Corn freezes very well. Blanch it first, then freeze the ears or cut the kernels off and bag them.</p>
+<h3>What is the most common mistake when storing sweet corn?</h3>
+<p>Husking the ears as soon as you get home. The husk holds in moisture and flavor; husked ears dry out and turn starchy, so leave them wrapped until cooking.</p>
 <h3>What changes once sweet corn is opened?</h3>
 <p>Once shucked or cut, kernels dry out fast, so cook or freeze them quickly.</p>
 
@@ -183,11 +219,11 @@ h1 { font-size: 26px; }
 <h2 id="rel-h">Related foods</h2>
 <ul class="tiles">
 <li><a href="/food/strawberries/"><img src="/assets/food/strawberry.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Strawberries</strong><span>4 days, fridge</span></span></a></li>
-<li><a href="/food/asparagus/"><img src="/assets/food/asparagus.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Asparagus</strong><span>5 days, fridge</span></span></a></li>
 <li><a href="/food/avocados/"><img src="/assets/food/avocado.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Avocados</strong><span>5 days, fridge</span></span></a></li>
-<li><a href="/food/collard-greens/"><img src="/assets/food/collards.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Collard Greens</strong><span>5 days, fridge</span></span></a></li>
-<li><a href="/food/peaches/"><img src="/assets/food/peach.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Peaches</strong><span>5 days, pantry</span></span></a></li>
-<li><a href="/food/pineapple/"><img src="/assets/food/pineapple.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Pineapple</strong><span>5 days, pantry</span></span></a></li>
+<li><a href="/food/arugula/"><img src="/assets/food/arugula.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Arugula</strong><span>3 days, fridge</span></span></a></li>
+<li><a href="/food/raspberries/"><img src="/assets/food/raspberries.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Raspberries</strong><span>3 days, fridge</span></span></a></li>
+<li><a href="/food/salad-kits/"><img src="/assets/food/salad_kit.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Salad Kits</strong><span>3 days, fridge</span></span></a></li>
+<li><a href="/food/bananas/"><img src="/assets/food/banana.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Bananas</strong><span>6 days, pantry</span></span></a></li>
 </ul>
 </section>
 </main>

@@ -24,6 +24,7 @@
 <meta name="twitter:title" content="How long do hamburger buns last? | Spoiled">
 <meta name="twitter:description" content="Hamburger buns last about 6 days in the pantry, and are best within 4 days. How to tell if they have gone bad, how to store them, and whether you can freeze them.">
 <meta name="twitter:image" content="https://tryspoiled.com/assets/food/buns.webp">
+<script src="/assets/js/food-calc.js" defer></script>
 <style>/* Food guide styles, inlined after /style.css (which holds the palettes, header and footer). */
 @font-face { font-family: Outfit; font-weight: 400; font-display: swap; src: url(/assets/fonts/outfit-400regular.woff2) format("woff2"); }
 @font-face { font-family: Outfit; font-weight: 600; font-display: swap; src: url(/assets/fonts/outfit-600semibold.woff2) format("woff2"); }
@@ -73,13 +74,30 @@ tr.main td:nth-child(2) { font-weight: 600; }
 .card .tiles a { background: var(--bg); }
 .jump ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
 .jump a { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 15px; text-decoration: none; }
+.calc { background: var(--note); border: 1px solid var(--line); border-radius: 22px; padding: 6px 18px 16px; margin: 16px 0 0; }
+.calc h2 { border: 0; padding-top: 10px; margin: 0 0 6px; }
+.calc fieldset { border: 0; padding: 0; margin: 0 0 10px; }
+.calc legend { font-weight: 600; font-size: 15.5px; padding: 0; margin-bottom: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; }
+.chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.chip span { display: inline-block; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 8px 14px; font-size: 15px; line-height: 1.2; min-height: 36px; }
+.chip input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.chip input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pick { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 6px 10px; min-height: 36px; }
+.calc-out { display: block; background: var(--surface); border-radius: 16px; padding: 12px 14px; margin-top: 4px; font-size: 17px; }
+.calc-out strong { font-weight: 600; }
+.calc-cta { margin: 12px 0 0; }
+.mistake { border-left: 4px solid var(--accent); padding: 2px 0 2px 14px; margin: 14px 0; }
+.mistake h3 { margin-top: 0; }
+.video video { width: 100%; max-width: 360px; height: auto; border-radius: 18px; background: #000; }
 @media (max-width: 560px) {
 .card { padding: 20px 16px 24px; border-radius: 22px; }
 .hero { grid-template-columns: 76px 1fr; gap: 14px; margin-bottom: 12px; }
 .hero img { width: 76px; height: 76px; }
 h1 { font-size: 26px; }
 }</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tryspoiled.com/food/hamburger-buns/#article","headline":"How long do hamburger buns last?","description":"Hamburger buns last about 6 days in the pantry, and are best within 4 days. How to tell if they have gone bad, how to store them, and whether you can freeze them.","image":"https://tryspoiled.com/assets/food/buns.webp","inLanguage":"en-US","datePublished":"2026-12-11","dateModified":"2026-12-11","mainEntityOfPage":"https://tryspoiled.com/food/hamburger-buns/","about":{"@type":"Thing","name":"Hamburger Buns"},"author":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/"},"publisher":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/","logo":{"@type":"ImageObject","url":"https://tryspoiled.com/favicon.svg"}},"citation":["https://www.foodsafety.gov/keep-food-safe/foodkeeper-app","https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely"]},{"@type":"FAQPage","@id":"https://tryspoiled.com/food/hamburger-buns/#faq","mainEntity":[{"@type":"Question","name":"How long do hamburger buns last?","acceptedAnswer":{"@type":"Answer","text":"Hamburger buns last about 6 days in the pantry, and are best within 4 days. These are estimates based on USDA FoodKeeper and FDA guidance. When in doubt, throw it out."}},{"@type":"Question","name":"How can you tell if hamburger buns have gone bad?","acceptedAnswer":{"@type":"Answer","text":"Throw them out if you notice any of these: fuzzy or colored spots on the top or bottom; sour or musty smell; sticky, damp or slimy surface; dry, crumbly buns that fall apart (stale)."}},{"@type":"Question","name":"How should you store hamburger buns?","acceptedAnswer":{"@type":"Answer","text":"Keep the bag closed and in a cool, dry spot. Do not store them near the stove or in direct sun. Avoid the fridge, which dries them out."}},{"@type":"Question","name":"Can you freeze hamburger buns?","acceptedAnswer":{"@type":"Answer","text":"Yes. Freeze buns in their bag or a freezer bag. Thaw on the counter for a short while, then toast with butter if you want."}},{"@type":"Question","name":"What changes once hamburger buns are opened?","acceptedAnswer":{"@type":"Answer","text":"After opening, press out air and fold the bag closed to slow drying and mold."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tryspoiled.com/"},{"@type":"ListItem","position":2,"name":"Food storage guide","item":"https://tryspoiled.com/food/"},{"@type":"ListItem","position":3,"name":"Hamburger Buns","item":"https://tryspoiled.com/food/hamburger-buns/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tryspoiled.com/food/hamburger-buns/#article","headline":"How long do hamburger buns last?","description":"Hamburger buns last about 6 days in the pantry, and are best within 4 days. How to tell if they have gone bad, how to store them, and whether you can freeze them.","image":"https://tryspoiled.com/assets/food/buns.webp","inLanguage":"en-US","datePublished":"2026-12-11","dateModified":"2026-12-11","mainEntityOfPage":"https://tryspoiled.com/food/hamburger-buns/","about":{"@type":"Thing","name":"Hamburger Buns"},"author":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/"},"publisher":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/","logo":{"@type":"ImageObject","url":"https://tryspoiled.com/favicon.svg"}},"citation":["https://www.foodsafety.gov/keep-food-safe/foodkeeper-app","https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely"]},{"@type":"FAQPage","@id":"https://tryspoiled.com/food/hamburger-buns/#faq","mainEntity":[{"@type":"Question","name":"How long do hamburger buns last?","acceptedAnswer":{"@type":"Answer","text":"Hamburger buns last about 6 days in the pantry, and are best within 4 days. These are estimates based on USDA FoodKeeper and FDA guidance. When in doubt, throw it out."}},{"@type":"Question","name":"How can you tell if hamburger buns have gone bad?","acceptedAnswer":{"@type":"Answer","text":"Throw them out if you notice any of these: fuzzy or colored spots on the top or bottom; sour or musty smell; sticky, damp or slimy surface; dry, crumbly buns that fall apart (stale)."}},{"@type":"Question","name":"How should you store hamburger buns?","acceptedAnswer":{"@type":"Answer","text":"Keep the bag closed and in a cool, dry spot. Do not store them near the stove or in direct sun. Avoid the fridge, which dries them out."}},{"@type":"Question","name":"Can you freeze hamburger buns?","acceptedAnswer":{"@type":"Answer","text":"Yes. Freeze buns in their bag or a freezer bag. Thaw on the counter for a short while, then toast with butter if you want."}},{"@type":"Question","name":"What is the most common mistake when storing hamburger buns?","acceptedAnswer":{"@type":"Answer","text":"Refrigerating them to keep them fresh. Fridge air makes buns dry and stale faster; keep them closed in a cool, dry spot, or freeze them for long storage."}},{"@type":"Question","name":"What changes once hamburger buns are opened?","acceptedAnswer":{"@type":"Answer","text":"After opening, press out air and fold the bag closed to slow drying and mold."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tryspoiled.com/"},{"@type":"ListItem","position":2,"name":"Food storage guide","item":"https://tryspoiled.com/food/"},{"@type":"ListItem","position":3,"name":"Hamburger Buns","item":"https://tryspoiled.com/food/hamburger-buns/"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -105,6 +123,20 @@ h1 { font-size: 26px; }
 <h1>How long do hamburger buns last?</h1>
 </div>
 <p class="answer"><strong>Hamburger buns last about 6 days in the pantry, and are best within 4 days.</strong> Buns are soft and airy, so they stale and mold fast, especially in humid kitchens or after the bag is opened.</p>
+<section class="calc" id="still-good" aria-labelledby="calc-h" data-shelf="6" data-prime="4" data-place="pantry" data-freeze="yes" data-sealed="0" data-cold="0" data-fresh="0" data-opened="After opening, press out air and fold the bag closed to slow drying and mold." data-name="hamburger buns" data-many="1">
+<h2 id="calc-h">Is it still good?</h2>
+<fieldset><legend>When did you buy them?</legend>
+<div class="chips"><label class="chip"><input type="radio" name="bought" value="0" checked><span>Today</span></label><label class="chip"><input type="radio" name="bought" value="1"><span>Yesterday</span></label><label class="chip"><input type="radio" name="bought" value="2"><span>2 days ago</span></label><label class="chip"><input type="radio" name="bought" value="3"><span>3 days ago</span></label><label class="chip"><input type="radio" name="bought" value="5"><span>5 days ago</span></label><label class="chip"><input type="radio" name="bought" value="7"><span>A week ago</span></label><label class="chip date"><input type="radio" name="bought" value="date"><span>Pick a date</span></label><input type="date" class="pick" aria-label="Date you got it" hidden></div>
+</fieldset>
+<fieldset><legend>Where are they?</legend>
+<div class="chips"><label class="chip"><input type="radio" name="place" value="fridge"><span>Fridge</span></label><label class="chip"><input type="radio" name="place" value="freezer"><span>Freezer</span></label><label class="chip"><input type="radio" name="place" value="pantry" checked><span>Pantry</span></label></div>
+</fieldset>
+<fieldset><legend>Opened?</legend>
+<div class="chips"><label class="chip"><input type="radio" name="opened" value="0" checked><span>Unopened</span></label><label class="chip"><input type="radio" name="opened" value="1"><span>Opened</span></label></div>
+</fieldset>
+<output class="calc-out" aria-live="polite"><strong>Hamburger buns last about 6 days in the pantry, and are best within 4 days.</strong> Choose when you got them to see a date.</output>
+<p class="calc-cta"><a class="button" href="/">Track them and get a reminder in Spoiled</a></p>
+</section>
 <p class="meta">Updated <time datetime="2026-12-11">December 11, 2026</time>. Based on USDA FoodKeeper and FDA guidance.</p>
 
 <h2 id="how-long">Hamburger Buns storage times</h2>
@@ -135,17 +167,20 @@ h1 { font-size: 26px; }
 <li>Avoid the fridge, which dries them out</li>
 </ul>
 <p>After opening, press out air and fold the bag closed to slow drying and mold.</p>
+<div class="mistake">
+<h3>One storage mistake to avoid</h3>
+<p><strong>Refrigerating them to keep them fresh.</strong> Fridge air makes buns dry and stale faster; keep them closed in a cool, dry spot, or freeze them for long storage.</p>
+</div>
 <p><strong>Use it up:</strong> Freeze buns in their bag and thaw them on the counter in an hour. Toast stale ones with garlic butter.</p>
 
 <h2 id="freeze">Can you freeze hamburger buns?</h2>
 <p><strong>Yes.</strong> Freeze buns in their bag or a freezer bag. Thaw on the counter for a short while, then toast with butter if you want.</p>
 
-<h2 id="recipes">Recipes that use hamburger buns</h2>
+<h2 id="recipes">Rescue recipes that use hamburger buns</h2>
 <ul class="recipes">
 <li><strong>Meatball Subs</strong> <span class="soft">25 min · easy</span><br><span class="soft">Frozen meatballs simmered in marinara and tucked into toasted rolls under bubbling mozzarella. A big, messy, family-friendly dinner in twenty-five minutes.</span></li>
 <li><strong>Philly Cheesesteak Sandwiches</strong> <span class="soft">30 min · easy</span><br><span class="soft">Thinly sliced steak sizzled with onions, peppers and mushrooms, then tucked into toasted rolls under melted cheese. Ready in thirty minutes.</span></li>
 <li><strong>Sloppy Joes</strong> <span class="soft">25 min · easy</span><br><span class="soft">Ground beef simmered with peppers, onion and a sweet-tangy ketchup sauce, piled on toasted buns. Messy, quick and a favorite with kids.</span></li>
-<li><strong>Turkey Burgers</strong> <span class="soft">25 min · easy</span><br><span class="soft">Ground turkey patties with grated onion and an egg so they stay juicy, seared in a skillet and stacked on toasted buns with all the fixings.</span></li>
 </ul>
 <p class="soft">These recipes are in the Spoiled app.</p>
 
@@ -164,6 +199,8 @@ h1 { font-size: 26px; }
 <p>Keep the bag closed and in a cool, dry spot. Do not store them near the stove or in direct sun. Avoid the fridge, which dries them out.</p>
 <h3>Can you freeze hamburger buns?</h3>
 <p>Yes. Freeze buns in their bag or a freezer bag. Thaw on the counter for a short while, then toast with butter if you want.</p>
+<h3>What is the most common mistake when storing hamburger buns?</h3>
+<p>Refrigerating them to keep them fresh. Fridge air makes buns dry and stale faster; keep them closed in a cool, dry spot, or freeze them for long storage.</p>
 <h3>What changes once hamburger buns are opened?</h3>
 <p>After opening, press out air and fold the bag closed to slow drying and mold.</p>
 
@@ -182,11 +219,8 @@ h1 { font-size: 26px; }
 <h2 id="rel-h">Related foods</h2>
 <ul class="tiles">
 <li><a href="/food/bread/"><img src="/assets/food/bread.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Bread</strong><span>6 days, pantry</span></span></a></li>
-<li><a href="/food/bagels/"><img src="/assets/food/bagels.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Bagels</strong><span>7 days, pantry</span></span></a></li>
-<li><a href="/food/english-muffins/"><img src="/assets/food/english_muffins.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>English Muffins</strong><span>7 days, pantry</span></span></a></li>
 <li><a href="/food/pita-bread/"><img src="/assets/food/pita.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Pita Bread</strong><span>7 days, pantry</span></span></a></li>
-<li><a href="/food/pizza-dough/"><img src="/assets/food/pizza_dough.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Pizza Dough</strong><span>7 days, fridge</span></span></a></li>
-<li><a href="/food/croissants/"><img src="/assets/food/croissants.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Croissants</strong><span>4 days, pantry</span></span></a></li>
+<li><a href="/food/flour-tortillas/"><img src="/assets/food/tortillas.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Flour Tortillas</strong><span>2 weeks, pantry</span></span></a></li>
 </ul>
 </section>
 </main>

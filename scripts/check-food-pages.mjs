@@ -21,6 +21,12 @@ for (const f of readdirSync(join(root, 'food-data/notes'))) {
   }
 }
 
+const mistakes = JSON.parse(readFileSync(join(root, 'food-data/mistakes.json'), 'utf8'));
+for (const [key, m] of Object.entries(mistakes)) {
+  if (/[0-9]/.test(JSON.stringify(m))) bad('food-data/mistakes.json', `${key} has a digit`);
+  if (!m.mistake || !m.why) bad('food-data/mistakes.json', `${key} is missing mistake or why`);
+}
+
 const pages = readdirSync(join(root, 'food'), { withFileTypes: true }).filter((d) => d.isDirectory())
   .map((d) => `food/${d.name}/index.html`).concat('food/index.html');
 const titles = new Map(); const descs = new Map();
@@ -89,6 +95,10 @@ for (const file of pages) {
     const start = words.findIndex((w, i) => i > 0 && /^lasts?$/.test(w) && words.slice(i, i + 3).includes('about'));
     if (start < 0 || start > 50) bad(file, 'direct answer is not in the first 50 words');
     for (const s of ['USDA FoodKeeper', 'FDA', 'When in doubt, throw it out']) if (!html.includes(s)) bad(file, `missing "${s}"`);
+    if (!html.includes('class="calc"') || !html.includes('/assets/js/food-calc.js')) bad(file, 'no "Is it still good?" calculator');
+    if (!html.includes('One storage mistake to avoid')) bad(file, 'no storage mistake');
+    const recipes = (html.match(/<ul class="recipes">([\s\S]*?)<\/ul>/)?.[1].match(/<li>/g) || []).length;
+    if (recipes < 2) bad(file, `only ${recipes} rescue recipes`);
   }
 }
 

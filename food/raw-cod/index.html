@@ -24,6 +24,7 @@
 <meta name="twitter:title" content="How long does raw cod last in the fridge? | Spoiled">
 <meta name="twitter:description" content="Raw cod lasts about 2 days in the fridge, and is best within 1 day. How to tell if it has gone bad, how to store it, and whether you can freeze it.">
 <meta name="twitter:image" content="https://tryspoiled.com/assets/food/cod.webp">
+<script src="/assets/js/food-calc.js" defer></script>
 <style>/* Food guide styles, inlined after /style.css (which holds the palettes, header and footer). */
 @font-face { font-family: Outfit; font-weight: 400; font-display: swap; src: url(/assets/fonts/outfit-400regular.woff2) format("woff2"); }
 @font-face { font-family: Outfit; font-weight: 600; font-display: swap; src: url(/assets/fonts/outfit-600semibold.woff2) format("woff2"); }
@@ -73,13 +74,30 @@ tr.main td:nth-child(2) { font-weight: 600; }
 .card .tiles a { background: var(--bg); }
 .jump ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
 .jump a { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 15px; text-decoration: none; }
+.calc { background: var(--note); border: 1px solid var(--line); border-radius: 22px; padding: 6px 18px 16px; margin: 16px 0 0; }
+.calc h2 { border: 0; padding-top: 10px; margin: 0 0 6px; }
+.calc fieldset { border: 0; padding: 0; margin: 0 0 10px; }
+.calc legend { font-weight: 600; font-size: 15.5px; padding: 0; margin-bottom: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; }
+.chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.chip span { display: inline-block; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 8px 14px; font-size: 15px; line-height: 1.2; min-height: 36px; }
+.chip input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.chip input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pick { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 6px 10px; min-height: 36px; }
+.calc-out { display: block; background: var(--surface); border-radius: 16px; padding: 12px 14px; margin-top: 4px; font-size: 17px; }
+.calc-out strong { font-weight: 600; }
+.calc-cta { margin: 12px 0 0; }
+.mistake { border-left: 4px solid var(--accent); padding: 2px 0 2px 14px; margin: 14px 0; }
+.mistake h3 { margin-top: 0; }
+.video video { width: 100%; max-width: 360px; height: auto; border-radius: 18px; background: #000; }
 @media (max-width: 560px) {
 .card { padding: 20px 16px 24px; border-radius: 22px; }
 .hero { grid-template-columns: 76px 1fr; gap: 14px; margin-bottom: 12px; }
 .hero img { width: 76px; height: 76px; }
 h1 { font-size: 26px; }
 }</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tryspoiled.com/food/raw-cod/#article","headline":"How long does raw cod last in the fridge?","description":"Raw cod lasts about 2 days in the fridge, and is best within 1 day. How to tell if it has gone bad, how to store it, and whether you can freeze it.","image":"https://tryspoiled.com/assets/food/cod.webp","inLanguage":"en-US","datePublished":"2026-12-11","dateModified":"2026-12-11","mainEntityOfPage":"https://tryspoiled.com/food/raw-cod/","about":{"@type":"Thing","name":"Raw Cod"},"author":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/"},"publisher":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/","logo":{"@type":"ImageObject","url":"https://tryspoiled.com/favicon.svg"}},"citation":["https://www.foodsafety.gov/keep-food-safe/foodkeeper-app","https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely"]},{"@type":"FAQPage","@id":"https://tryspoiled.com/food/raw-cod/#faq","mainEntity":[{"@type":"Question","name":"How long does raw cod last?","acceptedAnswer":{"@type":"Answer","text":"Raw cod lasts about 2 days in the fridge, and is best within 1 day. These are estimates based on USDA FoodKeeper and FDA guidance. When in doubt, throw it out."}},{"@type":"Question","name":"How can you tell if raw cod has gone bad?","acceptedAnswer":{"@type":"Answer","text":"Throw it out if you notice any of these: strong fishy or sour smell, or a smell like ammonia; slimy, sticky or tacky surface; flesh that looks dull, gray or brown at the edges; flesh that is mushy and does not spring back when pressed."}},{"@type":"Question","name":"How should you store raw cod?","acceptedAnswer":{"@type":"Answer","text":"Keep it in the coldest spot of the fridge, on the bottom shelf. Leave it in its tray or wrap it tightly so juices cannot drip onto other food. Cook it soon after buying, or freeze it right away."}},{"@type":"Question","name":"Can you freeze raw cod?","acceptedAnswer":{"@type":"Answer","text":"Yes. Wrap fillets tightly in plastic and then a freezer bag, pressing out the air. Thaw in the fridge, never on the counter, and cook soon after."}},{"@type":"Question","name":"What changes once raw cod is opened?","acceptedAnswer":{"@type":"Answer","text":"Once the store packaging is opened, cook or freeze the fish promptly."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tryspoiled.com/"},{"@type":"ListItem","position":2,"name":"Food storage guide","item":"https://tryspoiled.com/food/"},{"@type":"ListItem","position":3,"name":"Raw Cod","item":"https://tryspoiled.com/food/raw-cod/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tryspoiled.com/food/raw-cod/#article","headline":"How long does raw cod last in the fridge?","description":"Raw cod lasts about 2 days in the fridge, and is best within 1 day. How to tell if it has gone bad, how to store it, and whether you can freeze it.","image":"https://tryspoiled.com/assets/food/cod.webp","inLanguage":"en-US","datePublished":"2026-12-11","dateModified":"2026-12-11","mainEntityOfPage":"https://tryspoiled.com/food/raw-cod/","about":{"@type":"Thing","name":"Raw Cod"},"author":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/"},"publisher":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/","logo":{"@type":"ImageObject","url":"https://tryspoiled.com/favicon.svg"}},"citation":["https://www.foodsafety.gov/keep-food-safe/foodkeeper-app","https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely"]},{"@type":"FAQPage","@id":"https://tryspoiled.com/food/raw-cod/#faq","mainEntity":[{"@type":"Question","name":"How long does raw cod last?","acceptedAnswer":{"@type":"Answer","text":"Raw cod lasts about 2 days in the fridge, and is best within 1 day. These are estimates based on USDA FoodKeeper and FDA guidance. When in doubt, throw it out."}},{"@type":"Question","name":"How can you tell if raw cod has gone bad?","acceptedAnswer":{"@type":"Answer","text":"Throw it out if you notice any of these: strong fishy or sour smell, or a smell like ammonia; slimy, sticky or tacky surface; flesh that looks dull, gray or brown at the edges; flesh that is mushy and does not spring back when pressed."}},{"@type":"Question","name":"How should you store raw cod?","acceptedAnswer":{"@type":"Answer","text":"Keep it in the coldest spot of the fridge, on the bottom shelf. Leave it in its tray or wrap it tightly so juices cannot drip onto other food. Cook it soon after buying, or freeze it right away."}},{"@type":"Question","name":"Can you freeze raw cod?","acceptedAnswer":{"@type":"Answer","text":"Yes. Wrap fillets tightly in plastic and then a freezer bag, pressing out the air. Thaw in the fridge, never on the counter, and cook soon after."}},{"@type":"Question","name":"What is the most common mistake when storing raw cod?","acceptedAnswer":{"@type":"Answer","text":"Leaving the fillets in a pool of their own juices. Liquid around fish speeds spoilage and spreads odors; pat it dry, wrap it tight and keep it in the coldest spot."}},{"@type":"Question","name":"What changes once raw cod is opened?","acceptedAnswer":{"@type":"Answer","text":"Once the store packaging is opened, cook or freeze the fish promptly."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tryspoiled.com/"},{"@type":"ListItem","position":2,"name":"Food storage guide","item":"https://tryspoiled.com/food/"},{"@type":"ListItem","position":3,"name":"Raw Cod","item":"https://tryspoiled.com/food/raw-cod/"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -105,6 +123,20 @@ h1 { font-size: 26px; }
 <h1>How long does raw cod last in the fridge?</h1>
 </div>
 <p class="answer"><strong>Raw cod lasts about 2 days in the fridge, and is best within 1 day.</strong> Cod is a mild, flaky white fish that spoils quickly, so freshness matters more here than with most foods.</p>
+<section class="calc" id="still-good" aria-labelledby="calc-h" data-shelf="2" data-prime="1" data-place="fridge" data-freeze="yes" data-sealed="0" data-cold="1" data-fresh="0" data-opened="Once the store packaging is opened, cook or freeze the fish promptly." data-name="raw cod" data-many="0">
+<h2 id="calc-h">Is it still good?</h2>
+<fieldset><legend>When did you buy or cook it?</legend>
+<div class="chips"><label class="chip"><input type="radio" name="bought" value="0" checked><span>Today</span></label><label class="chip"><input type="radio" name="bought" value="1"><span>Yesterday</span></label><label class="chip"><input type="radio" name="bought" value="2"><span>2 days ago</span></label><label class="chip"><input type="radio" name="bought" value="3"><span>3 days ago</span></label><label class="chip"><input type="radio" name="bought" value="5"><span>5 days ago</span></label><label class="chip"><input type="radio" name="bought" value="7"><span>A week ago</span></label><label class="chip date"><input type="radio" name="bought" value="date"><span>Pick a date</span></label><input type="date" class="pick" aria-label="Date you got it" hidden></div>
+</fieldset>
+<fieldset><legend>Where is it?</legend>
+<div class="chips"><label class="chip"><input type="radio" name="place" value="fridge" checked><span>Fridge</span></label><label class="chip"><input type="radio" name="place" value="freezer"><span>Freezer</span></label><label class="chip"><input type="radio" name="place" value="pantry"><span>Pantry</span></label></div>
+</fieldset>
+<fieldset><legend>Opened?</legend>
+<div class="chips"><label class="chip"><input type="radio" name="opened" value="0" checked><span>Unopened</span></label><label class="chip"><input type="radio" name="opened" value="1"><span>Opened</span></label></div>
+</fieldset>
+<output class="calc-out" aria-live="polite"><strong>Raw cod lasts about 2 days in the fridge, and is best within 1 day.</strong> Choose when you got it to see a date.</output>
+<p class="calc-cta"><a class="button" href="/">Track it and get a reminder in Spoiled</a></p>
+</section>
 <p class="meta">Updated <time datetime="2026-12-11">December 11, 2026</time>. Based on USDA FoodKeeper and FDA guidance.</p>
 
 <h2 id="how-long">Raw Cod storage times</h2>
@@ -126,7 +158,7 @@ h1 { font-size: 26px; }
 <li>Flesh that looks dull, gray or brown at the edges</li>
 <li>Flesh that is mushy and does not spring back when pressed</li>
 </ul>
-<p class="safety"><strong>When in doubt, throw it out.</strong> Storage times are estimates, and a food can spoil sooner if it was left out, kept too warm or handled with dirty hands. Never taste food to check if it is safe. Follow the package label if it says something different.</p>
+<p class="safety"><strong>When in doubt, throw it out.</strong> Storage times are estimates, and a food can spoil sooner if it was left out, kept too warm or handled with dirty hands. USDA advises not leaving perishable food at room temperature for more than 2 hours (1 hour above 90°F). Never taste food to check if it is safe. Follow the package label if it says something different.</p>
 
 <h2 id="store">How to store raw cod so it lasts longer</h2>
 <ul>
@@ -135,12 +167,17 @@ h1 { font-size: 26px; }
 <li>Cook it soon after buying, or freeze it right away</li>
 </ul>
 <p>Once the store packaging is opened, cook or freeze the fish promptly.</p>
+<div class="mistake">
+<h3>One storage mistake to avoid</h3>
+<p><strong>Leaving the fillets in a pool of their own juices.</strong> Liquid around fish speeds spoilage and spreads odors; pat it dry, wrap it tight and keep it in the coldest spot.</p>
+</div>
 <p><strong>Use it up:</strong> White fish cooks in minutes. Bake it with lemon and butter tonight, or freeze it now.</p>
+<p><strong>Cook it safely:</strong> Cook it to a safe internal temperature and check with a food thermometer; color is not a reliable test. See <a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart" rel="noopener">USDA's safe minimum temperature chart</a>.</p>
 
 <h2 id="freeze">Can you freeze raw cod?</h2>
 <p><strong>Yes.</strong> Wrap fillets tightly in plastic and then a freezer bag, pressing out the air. Thaw in the fridge, never on the counter, and cook soon after.</p>
 
-<h2 id="recipes">Recipes that use raw cod</h2>
+<h2 id="recipes">Rescue recipes that use raw cod</h2>
 <ul class="recipes">
 <li><strong>Fish Tacos with Lime Crema</strong> <span class="soft">25 min · easy</span><br><span class="soft">Chili-rubbed cod pan-seared and flaked into warm tortillas with crisp cabbage and a tangy lime sour cream sauce.</span></li>
 <li><strong>Baked Cod with Tomatoes and Olives</strong> <span class="soft">30 min · easy</span><br><span class="soft">Cod fillets baked over juicy tomatoes, olives and garlic until the whole pan turns into its own sauce. Light, bright and nearly hands-off.</span></li>
@@ -163,6 +200,8 @@ h1 { font-size: 26px; }
 <p>Keep it in the coldest spot of the fridge, on the bottom shelf. Leave it in its tray or wrap it tightly so juices cannot drip onto other food. Cook it soon after buying, or freeze it right away.</p>
 <h3>Can you freeze raw cod?</h3>
 <p>Yes. Wrap fillets tightly in plastic and then a freezer bag, pressing out the air. Thaw in the fridge, never on the counter, and cook soon after.</p>
+<h3>What is the most common mistake when storing raw cod?</h3>
+<p>Leaving the fillets in a pool of their own juices. Liquid around fish speeds spoilage and spreads odors; pat it dry, wrap it tight and keep it in the coldest spot.</p>
 <h3>What changes once raw cod is opened?</h3>
 <p>Once the store packaging is opened, cook or freeze the fish promptly.</p>
 
@@ -172,6 +211,7 @@ h1 { font-size: 26px; }
 <li><a href="https://www.foodsafety.gov/keep-food-safe/foodkeeper-app" rel="noopener">USDA FoodKeeper (FoodSafety.gov)</a></li>
 <li><a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/food-product-dating" rel="noopener">USDA FSIS: Food Product Dating</a></li>
 <li><a href="https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely" rel="noopener">FDA: Are You Storing Food Safely?</a></li>
+<li><a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart" rel="noopener">USDA FSIS: Safe Minimum Internal Temperature Chart</a></li>
 </ul>
 </section>
 <p class="meta fine">Storage times are estimates based on USDA FoodKeeper and FDA guidance, not a guarantee that a food is safe. Always check the date on the package. When in doubt, throw it out. <a href="/terms">Terms</a> &middot; Food icons: <a href="/assets/food/LICENSE.md">credits</a></p>
@@ -180,12 +220,8 @@ h1 { font-size: 26px; }
 <section class="related" aria-labelledby="rel-h">
 <h2 id="rel-h">Related foods</h2>
 <ul class="tiles">
-<li><a href="/food/cooked-shrimp/"><img src="/assets/food/shrimp_ring.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Cooked Shrimp</strong><span>2 days, fridge</span></span></a></li>
-<li><a href="/food/imitation-crab/"><img src="/assets/food/imitation_crab.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Imitation Crab</strong><span>2 days, fridge</span></span></a></li>
 <li><a href="/food/raw-salmon/"><img src="/assets/food/fish.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Raw Salmon</strong><span>2 days, fridge</span></span></a></li>
-<li><a href="/food/scallops/"><img src="/assets/food/shellfish.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Scallops</strong><span>2 days, fridge</span></span></a></li>
-<li><a href="/food/smoked-salmon/"><img src="/assets/food/smoked_salmon.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Smoked Salmon</strong><span>2 days, fridge</span></span></a></li>
-<li><a href="/food/sushi/"><img src="/assets/food/sushi.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Sushi</strong><span>1 day, fridge</span></span></a></li>
+<li><a href="/food/frozen-shrimp/"><img src="/assets/food/shrimp.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Frozen Shrimp</strong><span>6 months, freezer</span></span></a></li>
 </ul>
 </section>
 </main>

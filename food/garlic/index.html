@@ -24,6 +24,7 @@
 <meta name="twitter:title" content="How long does garlic last? | Spoiled">
 <meta name="twitter:description" content="Garlic lasts about 2 months in the pantry, and is best within 45 days. How to tell if it has gone bad, how to store it, and whether you can freeze it.">
 <meta name="twitter:image" content="https://tryspoiled.com/assets/food/garlic.webp">
+<script src="/assets/js/food-calc.js" defer></script>
 <style>/* Food guide styles, inlined after /style.css (which holds the palettes, header and footer). */
 @font-face { font-family: Outfit; font-weight: 400; font-display: swap; src: url(/assets/fonts/outfit-400regular.woff2) format("woff2"); }
 @font-face { font-family: Outfit; font-weight: 600; font-display: swap; src: url(/assets/fonts/outfit-600semibold.woff2) format("woff2"); }
@@ -73,13 +74,30 @@ tr.main td:nth-child(2) { font-weight: 600; }
 .card .tiles a { background: var(--bg); }
 .jump ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
 .jump a { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 15px; text-decoration: none; }
+.calc { background: var(--note); border: 1px solid var(--line); border-radius: 22px; padding: 6px 18px 16px; margin: 16px 0 0; }
+.calc h2 { border: 0; padding-top: 10px; margin: 0 0 6px; }
+.calc fieldset { border: 0; padding: 0; margin: 0 0 10px; }
+.calc legend { font-weight: 600; font-size: 15.5px; padding: 0; margin-bottom: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; }
+.chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.chip span { display: inline-block; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 8px 14px; font-size: 15px; line-height: 1.2; min-height: 36px; }
+.chip input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.chip input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pick { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 6px 10px; min-height: 36px; }
+.calc-out { display: block; background: var(--surface); border-radius: 16px; padding: 12px 14px; margin-top: 4px; font-size: 17px; }
+.calc-out strong { font-weight: 600; }
+.calc-cta { margin: 12px 0 0; }
+.mistake { border-left: 4px solid var(--accent); padding: 2px 0 2px 14px; margin: 14px 0; }
+.mistake h3 { margin-top: 0; }
+.video video { width: 100%; max-width: 360px; height: auto; border-radius: 18px; background: #000; }
 @media (max-width: 560px) {
 .card { padding: 20px 16px 24px; border-radius: 22px; }
 .hero { grid-template-columns: 76px 1fr; gap: 14px; margin-bottom: 12px; }
 .hero img { width: 76px; height: 76px; }
 h1 { font-size: 26px; }
 }</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tryspoiled.com/food/garlic/#article","headline":"How long does garlic last?","description":"Garlic lasts about 2 months in the pantry, and is best within 45 days. How to tell if it has gone bad, how to store it, and whether you can freeze it.","image":"https://tryspoiled.com/assets/food/garlic.webp","inLanguage":"en-US","datePublished":"2026-12-11","dateModified":"2026-12-11","mainEntityOfPage":"https://tryspoiled.com/food/garlic/","about":{"@type":"Thing","name":"Garlic"},"author":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/"},"publisher":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/","logo":{"@type":"ImageObject","url":"https://tryspoiled.com/favicon.svg"}},"citation":["https://www.foodsafety.gov/keep-food-safe/foodkeeper-app","https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely"]},{"@type":"FAQPage","@id":"https://tryspoiled.com/food/garlic/#faq","mainEntity":[{"@type":"Question","name":"How long does garlic last?","acceptedAnswer":{"@type":"Answer","text":"Garlic lasts about 2 months in the pantry, and is best within 45 days. These are estimates based on USDA FoodKeeper and FDA guidance. When in doubt, throw it out."}},{"@type":"Question","name":"How can you tell if garlic has gone bad?","acceptedAnswer":{"@type":"Answer","text":"Throw it out if you notice any of these: soft, mushy or slimy cloves; mold or dark, powdery spots; yellow or brown, discolored cloves; sour or rotten smell."}},{"@type":"Question","name":"How should you store garlic?","acceptedAnswer":{"@type":"Answer","text":"Keep whole bulbs in a cool, dark, dry place with airflow. Do not store them in the fridge or in a sealed container. Use cloves soon after breaking the bulb apart."}},{"@type":"Question","name":"Can you freeze garlic?","acceptedAnswer":{"@type":"Answer","text":"Yes. Garlic freezes well peeled, minced or whole. It softens when thawed, so use it in cooking."}},{"@type":"Question","name":"What changes once garlic is opened?","acceptedAnswer":{"@type":"Answer","text":"A green sprout in the middle is safe but can taste bitter, so remove it. Throw out soft or moldy cloves."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tryspoiled.com/"},{"@type":"ListItem","position":2,"name":"Food storage guide","item":"https://tryspoiled.com/food/"},{"@type":"ListItem","position":3,"name":"Garlic","item":"https://tryspoiled.com/food/garlic/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tryspoiled.com/food/garlic/#article","headline":"How long does garlic last?","description":"Garlic lasts about 2 months in the pantry, and is best within 45 days. How to tell if it has gone bad, how to store it, and whether you can freeze it.","image":"https://tryspoiled.com/assets/food/garlic.webp","inLanguage":"en-US","datePublished":"2026-12-11","dateModified":"2026-12-11","mainEntityOfPage":"https://tryspoiled.com/food/garlic/","about":{"@type":"Thing","name":"Garlic"},"author":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/"},"publisher":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/","logo":{"@type":"ImageObject","url":"https://tryspoiled.com/favicon.svg"}},"citation":["https://www.foodsafety.gov/keep-food-safe/foodkeeper-app","https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely"]},{"@type":"FAQPage","@id":"https://tryspoiled.com/food/garlic/#faq","mainEntity":[{"@type":"Question","name":"How long does garlic last?","acceptedAnswer":{"@type":"Answer","text":"Garlic lasts about 2 months in the pantry, and is best within 45 days. These are estimates based on USDA FoodKeeper and FDA guidance. When in doubt, throw it out."}},{"@type":"Question","name":"How can you tell if garlic has gone bad?","acceptedAnswer":{"@type":"Answer","text":"Throw it out if you notice any of these: soft, mushy or slimy cloves; mold or dark, powdery spots; yellow or brown, discolored cloves; sour or rotten smell."}},{"@type":"Question","name":"How should you store garlic?","acceptedAnswer":{"@type":"Answer","text":"Keep whole bulbs in a cool, dark, dry place with airflow. Do not store them in the fridge or in a sealed container. Use cloves soon after breaking the bulb apart."}},{"@type":"Question","name":"Can you freeze garlic?","acceptedAnswer":{"@type":"Answer","text":"Yes. Garlic freezes well peeled, minced or whole. It softens when thawed, so use it in cooking."}},{"@type":"Question","name":"What is the most common mistake when storing garlic?","acceptedAnswer":{"@type":"Answer","text":"Peeling or crushing garlic and storing it in oil at room temperature. Garlic in oil at room temperature can grow dangerous bacteria; keep garlic dry, and chill any garlic in oil and use it soon."}},{"@type":"Question","name":"What changes once garlic is opened?","acceptedAnswer":{"@type":"Answer","text":"A green sprout in the middle is safe but can taste bitter, so remove it. Throw out soft or moldy cloves."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tryspoiled.com/"},{"@type":"ListItem","position":2,"name":"Food storage guide","item":"https://tryspoiled.com/food/"},{"@type":"ListItem","position":3,"name":"Garlic","item":"https://tryspoiled.com/food/garlic/"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -105,6 +123,20 @@ h1 { font-size: 26px; }
 <h1>How long does garlic last?</h1>
 </div>
 <p class="answer"><strong>Garlic lasts about 2 months in the pantry, and is best within 45 days.</strong> Garlic keeps for a long time when dry, but sprouts, softens and eventually dries out or molds.</p>
+<section class="calc" id="still-good" aria-labelledby="calc-h" data-shelf="60" data-prime="45" data-place="pantry" data-freeze="yes" data-sealed="0" data-cold="0" data-fresh="1" data-opened="A green sprout in the middle is safe but can taste bitter, so remove it. Throw out soft or moldy cloves." data-name="garlic" data-many="0">
+<h2 id="calc-h">Is it still good?</h2>
+<fieldset><legend>When did you buy it?</legend>
+<div class="chips"><label class="chip"><input type="radio" name="bought" value="0" checked><span>Today</span></label><label class="chip"><input type="radio" name="bought" value="3"><span>3 days ago</span></label><label class="chip"><input type="radio" name="bought" value="7"><span>A week ago</span></label><label class="chip"><input type="radio" name="bought" value="14"><span>2 weeks ago</span></label><label class="chip"><input type="radio" name="bought" value="30"><span>A month ago</span></label><label class="chip date"><input type="radio" name="bought" value="date"><span>Pick a date</span></label><input type="date" class="pick" aria-label="Date you got it" hidden></div>
+</fieldset>
+<fieldset><legend>Where is it?</legend>
+<div class="chips"><label class="chip"><input type="radio" name="place" value="fridge"><span>Fridge</span></label><label class="chip"><input type="radio" name="place" value="freezer"><span>Freezer</span></label><label class="chip"><input type="radio" name="place" value="pantry" checked><span>Pantry</span></label></div>
+</fieldset>
+<fieldset><legend>Whole or cut?</legend>
+<div class="chips"><label class="chip"><input type="radio" name="opened" value="0" checked><span>Whole</span></label><label class="chip"><input type="radio" name="opened" value="1"><span>Cut</span></label></div>
+</fieldset>
+<output class="calc-out" aria-live="polite"><strong>Garlic lasts about 2 months in the pantry, and is best within 45 days.</strong> Choose when you got it to see a date.</output>
+<p class="calc-cta"><a class="button" href="/">Track it and get a reminder in Spoiled</a></p>
+</section>
 <p class="meta">Updated <time datetime="2026-12-11">December 11, 2026</time>. Based on USDA FoodKeeper and FDA guidance.</p>
 
 <h2 id="how-long">Garlic storage times</h2>
@@ -114,7 +146,7 @@ h1 { font-size: 26px; }
 <tbody>
 <tr><th scope="row">Fridge</th><td>Varies</td><td>See the storage tips below</td></tr>
 <tr><th scope="row">Freezer</th><td>Varies</td><td>Freezes well</td></tr>
-<tr class="main"><th scope="row">Pantry</th><td>2 months</td><td>Best within 45 days</td></tr>
+<tr class="main"><th scope="row">Pantry</th><td>2 months</td><td>Best within 45 days. Once cut, use it sooner</td></tr>
 </tbody>
 </table></div>
 <p>Spoiled tracks 70 foods in fruits and vegetables. Compared with them, garlic keeps longer than most.</p>
@@ -135,18 +167,20 @@ h1 { font-size: 26px; }
 <li>Use cloves soon after breaking the bulb apart</li>
 </ul>
 <p>A green sprout in the middle is safe but can taste bitter, so remove it. Throw out soft or moldy cloves.</p>
+<div class="mistake">
+<h3>One storage mistake to avoid</h3>
+<p><strong>Peeling or crushing garlic and storing it in oil at room temperature.</strong> Garlic in oil at room temperature can grow dangerous bacteria; keep garlic dry, and chill any garlic in oil and use it soon.</p>
+</div>
 <p><strong>Use it up:</strong> Roast whole bulbs in olive oil and spread the soft cloves on toast.</p>
 
 <h2 id="freeze">Can you freeze garlic?</h2>
 <p><strong>Yes.</strong> Garlic freezes well peeled, minced or whole. It softens when thawed, so use it in cooking.</p>
 
-<h2 id="recipes">Recipes that use garlic</h2>
+<h2 id="recipes">Rescue recipes that use garlic</h2>
 <ul class="recipes">
 <li><strong>Creamy Tuscan Chicken Spinach Pasta</strong> <span class="soft">30 min · easy</span><br><span class="soft">Golden chicken and penne in a silky garlic-parmesan cream sauce with a whole bag of spinach wilted right in.</span></li>
 <li><strong>Garlic Butter Steak &amp; Potatoes</strong> <span class="soft">35 min · medium</span><br><span class="soft">Golden pan-fried potatoes and a perfectly seared steak, basted in foaming garlic butter in the same skillet.</span></li>
 <li><strong>Teriyaki Chicken Stir-Fry</strong> <span class="soft">25 min · easy</span><br><span class="soft">Juicy chicken and crisp-tender broccoli tossed in a quick homemade teriyaki glaze, faster than takeout.</span></li>
-<li><strong>Weeknight Butter Chicken</strong> <span class="soft">40 min · medium</span><br><span class="soft">Tender chicken simmered in a smooth, mildly spiced tomato and cream sauce. A shortcut version that tastes slow-cooked but is ready in forty minutes.</span></li>
-<li><strong>Chicken Alfredo Pasta</strong> <span class="soft">30 min · easy</span><br><span class="soft">Fettuccine-style pasta in a rich parmesan cream sauce with seared chicken. A restaurant favorite that takes about thirty minutes at home.</span></li>
 </ul>
 <p class="soft">These recipes are in the Spoiled app.</p>
 
@@ -165,6 +199,8 @@ h1 { font-size: 26px; }
 <p>Keep whole bulbs in a cool, dark, dry place with airflow. Do not store them in the fridge or in a sealed container. Use cloves soon after breaking the bulb apart.</p>
 <h3>Can you freeze garlic?</h3>
 <p>Yes. Garlic freezes well peeled, minced or whole. It softens when thawed, so use it in cooking.</p>
+<h3>What is the most common mistake when storing garlic?</h3>
+<p>Peeling or crushing garlic and storing it in oil at room temperature. Garlic in oil at room temperature can grow dangerous bacteria; keep garlic dry, and chill any garlic in oil and use it soon.</p>
 <h3>What changes once garlic is opened?</h3>
 <p>A green sprout in the middle is safe but can taste bitter, so remove it. Throw out soft or moldy cloves.</p>
 
@@ -182,12 +218,12 @@ h1 { font-size: 26px; }
 <section class="related" aria-labelledby="rel-h">
 <h2 id="rel-h">Related foods</h2>
 <ul class="tiles">
-<li><a href="/food/minced-garlic/"><img src="/assets/food/minced_garlic.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Minced Garlic</strong><span>30 days, fridge</span></span></a></li>
-<li><a href="/food/peeled-garlic/"><img src="/assets/food/peeled_garlic.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Peeled Garlic</strong><span>7 days, fridge</span></span></a></li>
-<li><a href="/food/butternut-squash/"><img src="/assets/food/butternut_squash.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Butternut Squash</strong><span>2 months, pantry</span></span></a></li>
 <li><a href="/food/potatoes/"><img src="/assets/food/potato.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Potatoes</strong><span>5 weeks, pantry</span></span></a></li>
 <li><a href="/food/apples/"><img src="/assets/food/apple.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Apples</strong><span>30 days, fridge</span></span></a></li>
 <li><a href="/food/onions/"><img src="/assets/food/onion.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Onions</strong><span>30 days, pantry</span></span></a></li>
+<li><a href="/food/red-onions/"><img src="/assets/food/red_onion.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Red Onions</strong><span>30 days, pantry</span></span></a></li>
+<li><a href="/food/sweet-potatoes/"><img src="/assets/food/sweet_potato.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Sweet Potatoes</strong><span>4 weeks, pantry</span></span></a></li>
+<li><a href="/food/carrots/"><img src="/assets/food/carrot.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Carrots</strong><span>24 days, fridge</span></span></a></li>
 </ul>
 </section>
 </main>

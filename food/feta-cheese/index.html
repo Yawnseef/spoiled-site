@@ -24,6 +24,7 @@
 <meta name="twitter:title" content="How long does feta cheese last in the fridge? | Spoiled">
 <meta name="twitter:description" content="Feta cheese lasts about 30 days in the fridge, and is best within 3 weeks. How to tell if it has gone bad, how to store it, and whether you can freeze it.">
 <meta name="twitter:image" content="https://tryspoiled.com/assets/food/feta.webp">
+<script src="/assets/js/food-calc.js" defer></script>
 <style>/* Food guide styles, inlined after /style.css (which holds the palettes, header and footer). */
 @font-face { font-family: Outfit; font-weight: 400; font-display: swap; src: url(/assets/fonts/outfit-400regular.woff2) format("woff2"); }
 @font-face { font-family: Outfit; font-weight: 600; font-display: swap; src: url(/assets/fonts/outfit-600semibold.woff2) format("woff2"); }
@@ -73,13 +74,30 @@ tr.main td:nth-child(2) { font-weight: 600; }
 .card .tiles a { background: var(--bg); }
 .jump ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
 .jump a { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 15px; text-decoration: none; }
+.calc { background: var(--note); border: 1px solid var(--line); border-radius: 22px; padding: 6px 18px 16px; margin: 16px 0 0; }
+.calc h2 { border: 0; padding-top: 10px; margin: 0 0 6px; }
+.calc fieldset { border: 0; padding: 0; margin: 0 0 10px; }
+.calc legend { font-weight: 600; font-size: 15.5px; padding: 0; margin-bottom: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; }
+.chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.chip span { display: inline-block; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 8px 14px; font-size: 15px; line-height: 1.2; min-height: 36px; }
+.chip input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.chip input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pick { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 6px 10px; min-height: 36px; }
+.calc-out { display: block; background: var(--surface); border-radius: 16px; padding: 12px 14px; margin-top: 4px; font-size: 17px; }
+.calc-out strong { font-weight: 600; }
+.calc-cta { margin: 12px 0 0; }
+.mistake { border-left: 4px solid var(--accent); padding: 2px 0 2px 14px; margin: 14px 0; }
+.mistake h3 { margin-top: 0; }
+.video video { width: 100%; max-width: 360px; height: auto; border-radius: 18px; background: #000; }
 @media (max-width: 560px) {
 .card { padding: 20px 16px 24px; border-radius: 22px; }
 .hero { grid-template-columns: 76px 1fr; gap: 14px; margin-bottom: 12px; }
 .hero img { width: 76px; height: 76px; }
 h1 { font-size: 26px; }
 }</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tryspoiled.com/food/feta-cheese/#article","headline":"How long does feta cheese last in the fridge?","description":"Feta cheese lasts about 30 days in the fridge, and is best within 3 weeks. How to tell if it has gone bad, how to store it, and whether you can freeze it.","image":"https://tryspoiled.com/assets/food/feta.webp","inLanguage":"en-US","datePublished":"2026-12-11","dateModified":"2026-12-11","mainEntityOfPage":"https://tryspoiled.com/food/feta-cheese/","about":{"@type":"Thing","name":"Feta Cheese"},"author":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/"},"publisher":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/","logo":{"@type":"ImageObject","url":"https://tryspoiled.com/favicon.svg"}},"citation":["https://www.foodsafety.gov/keep-food-safe/foodkeeper-app","https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely"]},{"@type":"FAQPage","@id":"https://tryspoiled.com/food/feta-cheese/#faq","mainEntity":[{"@type":"Question","name":"How long does feta cheese last?","acceptedAnswer":{"@type":"Answer","text":"Feta cheese lasts about 30 days in the fridge, and is best within 3 weeks. These are estimates based on USDA FoodKeeper and FDA guidance. When in doubt, throw it out."}},{"@type":"Question","name":"How can you tell if feta cheese has gone bad?","acceptedAnswer":{"@type":"Answer","text":"Throw it out if you notice any of these: any mold, since this is a soft cheese and it should be thrown out; sour, sharp or rotten smell beyond its usual tang; slimy or very mushy surface; cloudy or foul-smelling brine."}},{"@type":"Question","name":"How should you store feta cheese?","acceptedAnswer":{"@type":"Answer","text":"Keep block feta submerged in its brine and the container closed. If you used up the brine, make a light salt water to cover it. Use clean utensils and keep it away from raw meat."}},{"@type":"Question","name":"Can you freeze feta cheese?","acceptedAnswer":{"@type":"Answer","text":"Yes, but the texture changes. Feta can be frozen but turns crumbly and dry when thawed. Use it in cooking, baking or crumbled over hot dishes rather than as a fresh topping."}},{"@type":"Question","name":"What changes once feta cheese is opened?","acceptedAnswer":{"@type":"Answer","text":"Once opened, the cheese is exposed to air and bacteria, so keep it in brine and use it soon."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tryspoiled.com/"},{"@type":"ListItem","position":2,"name":"Food storage guide","item":"https://tryspoiled.com/food/"},{"@type":"ListItem","position":3,"name":"Feta Cheese","item":"https://tryspoiled.com/food/feta-cheese/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tryspoiled.com/food/feta-cheese/#article","headline":"How long does feta cheese last in the fridge?","description":"Feta cheese lasts about 30 days in the fridge, and is best within 3 weeks. How to tell if it has gone bad, how to store it, and whether you can freeze it.","image":"https://tryspoiled.com/assets/food/feta.webp","inLanguage":"en-US","datePublished":"2026-12-11","dateModified":"2026-12-11","mainEntityOfPage":"https://tryspoiled.com/food/feta-cheese/","about":{"@type":"Thing","name":"Feta Cheese"},"author":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/"},"publisher":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/","logo":{"@type":"ImageObject","url":"https://tryspoiled.com/favicon.svg"}},"citation":["https://www.foodsafety.gov/keep-food-safe/foodkeeper-app","https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely"]},{"@type":"FAQPage","@id":"https://tryspoiled.com/food/feta-cheese/#faq","mainEntity":[{"@type":"Question","name":"How long does feta cheese last?","acceptedAnswer":{"@type":"Answer","text":"Feta cheese lasts about 30 days in the fridge, and is best within 3 weeks. These are estimates based on USDA FoodKeeper and FDA guidance. When in doubt, throw it out."}},{"@type":"Question","name":"How can you tell if feta cheese has gone bad?","acceptedAnswer":{"@type":"Answer","text":"Throw it out if you notice any of these: any mold, since this is a soft cheese and it should be thrown out; sour, sharp or rotten smell beyond its usual tang; slimy or very mushy surface; cloudy or foul-smelling brine."}},{"@type":"Question","name":"How should you store feta cheese?","acceptedAnswer":{"@type":"Answer","text":"Keep block feta submerged in its brine and the container closed. If you used up the brine, make a light salt water to cover it. Use clean utensils and keep it away from raw meat."}},{"@type":"Question","name":"Can you freeze feta cheese?","acceptedAnswer":{"@type":"Answer","text":"Yes, but the texture changes. Feta can be frozen but turns crumbly and dry when thawed. Use it in cooking, baking or crumbled over hot dishes rather than as a fresh topping."}},{"@type":"Question","name":"What is the most common mistake when storing feta cheese?","acceptedAnswer":{"@type":"Answer","text":"Pouring off the brine and storing feta dry. Dry feta turns hard, crumbly and salty, and spoils sooner; keep it covered in brine in a closed container."}},{"@type":"Question","name":"What changes once feta cheese is opened?","acceptedAnswer":{"@type":"Answer","text":"Once opened, the cheese is exposed to air and bacteria, so keep it in brine and use it soon."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tryspoiled.com/"},{"@type":"ListItem","position":2,"name":"Food storage guide","item":"https://tryspoiled.com/food/"},{"@type":"ListItem","position":3,"name":"Feta Cheese","item":"https://tryspoiled.com/food/feta-cheese/"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -105,6 +123,20 @@ h1 { font-size: 26px; }
 <h1>How long does feta cheese last in the fridge?</h1>
 </div>
 <p class="answer"><strong>Feta cheese lasts about 30 days in the fridge, and is best within 3 weeks.</strong> Feta is a soft, brined cheese, so it spoils faster than hard cheese and should be treated with care, especially if made with raw milk.</p>
+<section class="calc" id="still-good" aria-labelledby="calc-h" data-shelf="30" data-prime="21" data-place="fridge" data-freeze="texture" data-sealed="0" data-cold="1" data-fresh="0" data-opened="Once opened, the cheese is exposed to air and bacteria, so keep it in brine and use it soon." data-name="feta cheese" data-many="0">
+<h2 id="calc-h">Is it still good?</h2>
+<fieldset><legend>When did you buy it?</legend>
+<div class="chips"><label class="chip"><input type="radio" name="bought" value="0" checked><span>Today</span></label><label class="chip"><input type="radio" name="bought" value="3"><span>3 days ago</span></label><label class="chip"><input type="radio" name="bought" value="7"><span>A week ago</span></label><label class="chip"><input type="radio" name="bought" value="14"><span>2 weeks ago</span></label><label class="chip"><input type="radio" name="bought" value="30"><span>A month ago</span></label><label class="chip date"><input type="radio" name="bought" value="date"><span>Pick a date</span></label><input type="date" class="pick" aria-label="Date you got it" hidden></div>
+</fieldset>
+<fieldset><legend>Where is it?</legend>
+<div class="chips"><label class="chip"><input type="radio" name="place" value="fridge" checked><span>Fridge</span></label><label class="chip"><input type="radio" name="place" value="freezer"><span>Freezer</span></label><label class="chip"><input type="radio" name="place" value="pantry"><span>Pantry</span></label></div>
+</fieldset>
+<fieldset><legend>Opened?</legend>
+<div class="chips"><label class="chip"><input type="radio" name="opened" value="0" checked><span>Unopened</span></label><label class="chip"><input type="radio" name="opened" value="1"><span>Opened</span></label></div>
+</fieldset>
+<output class="calc-out" aria-live="polite"><strong>Feta cheese lasts about 30 days in the fridge, and is best within 3 weeks.</strong> Choose when you got it to see a date.</output>
+<p class="calc-cta"><a class="button" href="/">Track it and get a reminder in Spoiled</a></p>
+</section>
 <p class="meta">Updated <time datetime="2026-12-11">December 11, 2026</time>. Based on USDA FoodKeeper and FDA guidance.</p>
 
 <h2 id="how-long">Feta Cheese storage times</h2>
@@ -126,7 +158,7 @@ h1 { font-size: 26px; }
 <li>Slimy or very mushy surface</li>
 <li>Cloudy or foul-smelling brine</li>
 </ul>
-<p class="safety"><strong>When in doubt, throw it out.</strong> Storage times are estimates, and a food can spoil sooner if it was left out, kept too warm or handled with dirty hands. Never taste food to check if it is safe. Follow the package label if it says something different.</p>
+<p class="safety"><strong>When in doubt, throw it out.</strong> Storage times are estimates, and a food can spoil sooner if it was left out, kept too warm or handled with dirty hands. USDA advises not leaving perishable food at room temperature for more than 2 hours (1 hour above 90°F). Never taste food to check if it is safe. Follow the package label if it says something different.</p>
 
 <h2 id="store">How to store feta cheese so it lasts longer</h2>
 <ul>
@@ -135,18 +167,20 @@ h1 { font-size: 26px; }
 <li>Use clean utensils and keep it away from raw meat</li>
 </ul>
 <p>Once opened, the cheese is exposed to air and bacteria, so keep it in brine and use it soon.</p>
+<div class="mistake">
+<h3>One storage mistake to avoid</h3>
+<p><strong>Pouring off the brine and storing feta dry.</strong> Dry feta turns hard, crumbly and salty, and spoils sooner; keep it covered in brine in a closed container.</p>
+</div>
 <p><strong>Use it up:</strong> Crumble feta over salads, eggs or roasted vegetables.</p>
 
 <h2 id="freeze">Can you freeze feta cheese?</h2>
 <p><strong>Yes, but the texture changes.</strong> Feta can be frozen but turns crumbly and dry when thawed. Use it in cooking, baking or crumbled over hot dishes rather than as a fresh topping.</p>
 
-<h2 id="recipes">Recipes that use feta cheese</h2>
+<h2 id="recipes">Rescue recipes that use feta cheese</h2>
 <ul class="recipes">
 <li><strong>Roasted Tomato and Feta Pasta</strong> <span class="soft">40 min · easy</span><br><span class="soft">Tomatoes and a block of feta roast in one dish until jammy and soft, then get stirred through hot pasta with garlic and basil.</span></li>
 <li><strong>Chicken Souvlaki Rice Bowls</strong> <span class="soft">35 min · easy</span><br><span class="soft">Marinated chicken pieces cooked until charred at the edges, piled over rice with cucumber, tomato and a cool garlicky yogurt sauce.</span></li>
 <li><strong>Greek Chicken Pita Wraps</strong> <span class="soft">30 min · easy</span><br><span class="soft">Lemony, herby chicken tucked into warm pita with cool cucumber yogurt sauce, tomato and feta. Fresh and filling for lunch or a light dinner.</span></li>
-<li><strong>Shakshuka</strong> <span class="soft">25 min · easy</span><br><span class="soft">Eggs poached right in a smoky, garlicky tomato and pepper sauce. One skillet, a loaf of bread for scooping, and a pantry can of tomatoes to use up.</span></li>
-<li><strong>Greek Salad with Chickpeas</strong> <span class="soft">15 min · easy</span><br><span class="soft">Chunky cucumber, tomato and red onion with olives, feta and chickpeas for protein. Dressed with olive oil and vinegar, filling enough for lunch.</span></li>
 </ul>
 <p class="soft">These recipes are in the Spoiled app.</p>
 
@@ -165,6 +199,8 @@ h1 { font-size: 26px; }
 <p>Keep block feta submerged in its brine and the container closed. If you used up the brine, make a light salt water to cover it. Use clean utensils and keep it away from raw meat.</p>
 <h3>Can you freeze feta cheese?</h3>
 <p>Yes, but the texture changes. Feta can be frozen but turns crumbly and dry when thawed. Use it in cooking, baking or crumbled over hot dishes rather than as a fresh topping.</p>
+<h3>What is the most common mistake when storing feta cheese?</h3>
+<p>Pouring off the brine and storing feta dry. Dry feta turns hard, crumbly and salty, and spoils sooner; keep it covered in brine in a closed container.</p>
 <h3>What changes once feta cheese is opened?</h3>
 <p>Once opened, the cheese is exposed to air and bacteria, so keep it in brine and use it soon.</p>
 
@@ -184,10 +220,10 @@ h1 { font-size: 26px; }
 <ul class="tiles">
 <li><a href="/food/cheddar-cheese/"><img src="/assets/food/cheese.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Cheddar Cheese</strong><span>4 weeks, fridge</span></span></a></li>
 <li><a href="/food/american-cheese-slices/"><img src="/assets/food/sliced_cheese.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>American Cheese Slices</strong><span>3 weeks, fridge</span></span></a></li>
-<li><a href="/food/coffee-creamer/"><img src="/assets/food/coffee_creamer.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Coffee Creamer</strong><span>3 weeks, fridge</span></span></a></li>
 <li><a href="/food/cream-cheese/"><img src="/assets/food/cream_cheese.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Cream Cheese</strong><span>3 weeks, fridge</span></span></a></li>
 <li><a href="/food/mozzarella/"><img src="/assets/food/mozzarella.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Mozzarella</strong><span>3 weeks, fridge</span></span></a></li>
-<li><a href="/food/whipped-cream/"><img src="/assets/food/whipped_cream.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Whipped Cream</strong><span>3 weeks, fridge</span></span></a></li>
+<li><a href="/food/parmesan-cheese/"><img src="/assets/food/parmesan.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Parmesan Cheese</strong><span>45 days, fridge</span></span></a></li>
+<li><a href="/food/butter/"><img src="/assets/food/butter.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Butter</strong><span>2 months, fridge</span></span></a></li>
 </ul>
 </section>
 </main>

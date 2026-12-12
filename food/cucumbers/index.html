@@ -24,6 +24,7 @@
 <meta name="twitter:title" content="How long do cucumbers last in the fridge? | Spoiled">
 <meta name="twitter:description" content="Cucumbers last about 7 days in the fridge, and are best within 5 days. How to tell if they have gone bad, how to store them, and whether you can freeze them.">
 <meta name="twitter:image" content="https://tryspoiled.com/assets/food/cucumber.webp">
+<script src="/assets/js/food-calc.js" defer></script>
 <style>/* Food guide styles, inlined after /style.css (which holds the palettes, header and footer). */
 @font-face { font-family: Outfit; font-weight: 400; font-display: swap; src: url(/assets/fonts/outfit-400regular.woff2) format("woff2"); }
 @font-face { font-family: Outfit; font-weight: 600; font-display: swap; src: url(/assets/fonts/outfit-600semibold.woff2) format("woff2"); }
@@ -73,13 +74,30 @@ tr.main td:nth-child(2) { font-weight: 600; }
 .card .tiles a { background: var(--bg); }
 .jump ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
 .jump a { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 15px; text-decoration: none; }
+.calc { background: var(--note); border: 1px solid var(--line); border-radius: 22px; padding: 6px 18px 16px; margin: 16px 0 0; }
+.calc h2 { border: 0; padding-top: 10px; margin: 0 0 6px; }
+.calc fieldset { border: 0; padding: 0; margin: 0 0 10px; }
+.calc legend { font-weight: 600; font-size: 15.5px; padding: 0; margin-bottom: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; }
+.chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.chip span { display: inline-block; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 8px 14px; font-size: 15px; line-height: 1.2; min-height: 36px; }
+.chip input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.chip input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pick { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 6px 10px; min-height: 36px; }
+.calc-out { display: block; background: var(--surface); border-radius: 16px; padding: 12px 14px; margin-top: 4px; font-size: 17px; }
+.calc-out strong { font-weight: 600; }
+.calc-cta { margin: 12px 0 0; }
+.mistake { border-left: 4px solid var(--accent); padding: 2px 0 2px 14px; margin: 14px 0; }
+.mistake h3 { margin-top: 0; }
+.video video { width: 100%; max-width: 360px; height: auto; border-radius: 18px; background: #000; }
 @media (max-width: 560px) {
 .card { padding: 20px 16px 24px; border-radius: 22px; }
 .hero { grid-template-columns: 76px 1fr; gap: 14px; margin-bottom: 12px; }
 .hero img { width: 76px; height: 76px; }
 h1 { font-size: 26px; }
 }</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tryspoiled.com/food/cucumbers/#article","headline":"How long do cucumbers last in the fridge?","description":"Cucumbers last about 7 days in the fridge, and are best within 5 days. How to tell if they have gone bad, how to store them, and whether you can freeze them.","image":"https://tryspoiled.com/assets/food/cucumber.webp","inLanguage":"en-US","datePublished":"2026-12-11","dateModified":"2026-12-11","mainEntityOfPage":"https://tryspoiled.com/food/cucumbers/","about":{"@type":"Thing","name":"Cucumbers"},"author":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/"},"publisher":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/","logo":{"@type":"ImageObject","url":"https://tryspoiled.com/favicon.svg"}},"citation":["https://www.foodsafety.gov/keep-food-safe/foodkeeper-app","https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely"]},{"@type":"FAQPage","@id":"https://tryspoiled.com/food/cucumbers/#faq","mainEntity":[{"@type":"Question","name":"How long do cucumbers last?","acceptedAnswer":{"@type":"Answer","text":"Cucumbers last about 7 days in the fridge, and are best within 5 days. These are estimates based on USDA FoodKeeper and FDA guidance. When in doubt, throw it out."}},{"@type":"Question","name":"How can you tell if cucumbers have gone bad?","acceptedAnswer":{"@type":"Answer","text":"Throw them out if you notice any of these: soft, mushy or sunken spots; slimy skin; mold, or a sour smell; wrinkled, shriveled skin with a yellow tinge."}},{"@type":"Question","name":"How should you store cucumbers?","acceptedAnswer":{"@type":"Answer","text":"Keep them in the crisper drawer, away from the coldest back wall. Wrap in a paper towel or keep the plastic wrap on. Store away from ripening fruit like bananas and tomatoes."}},{"@type":"Question","name":"Can you freeze cucumbers?","acceptedAnswer":{"@type":"Answer","text":"It is not recommended. Cucumbers are mostly water and turn to mush after freezing. Quick-pickle them or blend them into cold soups instead."}},{"@type":"Question","name":"What changes once cucumbers are opened?","acceptedAnswer":{"@type":"Answer","text":"Once cut, wrap the open end and use it soon, since cut cucumber gets slimy fast."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tryspoiled.com/"},{"@type":"ListItem","position":2,"name":"Food storage guide","item":"https://tryspoiled.com/food/"},{"@type":"ListItem","position":3,"name":"Cucumbers","item":"https://tryspoiled.com/food/cucumbers/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tryspoiled.com/food/cucumbers/#article","headline":"How long do cucumbers last in the fridge?","description":"Cucumbers last about 7 days in the fridge, and are best within 5 days. How to tell if they have gone bad, how to store them, and whether you can freeze them.","image":"https://tryspoiled.com/assets/food/cucumber.webp","inLanguage":"en-US","datePublished":"2026-12-11","dateModified":"2026-12-11","mainEntityOfPage":"https://tryspoiled.com/food/cucumbers/","about":{"@type":"Thing","name":"Cucumbers"},"author":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/"},"publisher":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/","logo":{"@type":"ImageObject","url":"https://tryspoiled.com/favicon.svg"}},"citation":["https://www.foodsafety.gov/keep-food-safe/foodkeeper-app","https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely"]},{"@type":"FAQPage","@id":"https://tryspoiled.com/food/cucumbers/#faq","mainEntity":[{"@type":"Question","name":"How long do cucumbers last?","acceptedAnswer":{"@type":"Answer","text":"Cucumbers last about 7 days in the fridge, and are best within 5 days. These are estimates based on USDA FoodKeeper and FDA guidance. When in doubt, throw it out."}},{"@type":"Question","name":"How can you tell if cucumbers have gone bad?","acceptedAnswer":{"@type":"Answer","text":"Throw them out if you notice any of these: soft, mushy or sunken spots; slimy skin; mold, or a sour smell; wrinkled, shriveled skin with a yellow tinge."}},{"@type":"Question","name":"How should you store cucumbers?","acceptedAnswer":{"@type":"Answer","text":"Keep them in the crisper drawer, away from the coldest back wall. Wrap in a paper towel or keep the plastic wrap on. Store away from ripening fruit like bananas and tomatoes."}},{"@type":"Question","name":"Can you freeze cucumbers?","acceptedAnswer":{"@type":"Answer","text":"It is not recommended. Cucumbers are mostly water and turn to mush after freezing. Quick-pickle them or blend them into cold soups instead."}},{"@type":"Question","name":"What is the most common mistake when storing cucumbers?","acceptedAnswer":{"@type":"Answer","text":"Storing them in the coldest back corner. Too much cold causes watery, pitted spots; keep them in a warmer part of the fridge, such as the crisper drawer."}},{"@type":"Question","name":"What changes once cucumbers are opened?","acceptedAnswer":{"@type":"Answer","text":"Once cut, wrap the open end and use it soon, since cut cucumber gets slimy fast."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tryspoiled.com/"},{"@type":"ListItem","position":2,"name":"Food storage guide","item":"https://tryspoiled.com/food/"},{"@type":"ListItem","position":3,"name":"Cucumbers","item":"https://tryspoiled.com/food/cucumbers/"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -105,6 +123,20 @@ h1 { font-size: 26px; }
 <h1>How long do cucumbers last in the fridge?</h1>
 </div>
 <p class="answer"><strong>Cucumbers last about 7 days in the fridge, and are best within 5 days.</strong> Cucumbers are mostly water, so they turn soft, slimy and bitter when stored too long or too cold.</p>
+<section class="calc" id="still-good" aria-labelledby="calc-h" data-shelf="7" data-prime="5" data-place="fridge" data-freeze="no" data-sealed="0" data-cold="0" data-fresh="1" data-opened="Once cut, wrap the open end and use it soon, since cut cucumber gets slimy fast." data-name="cucumbers" data-many="1">
+<h2 id="calc-h">Is it still good?</h2>
+<fieldset><legend>When did you buy them?</legend>
+<div class="chips"><label class="chip"><input type="radio" name="bought" value="0" checked><span>Today</span></label><label class="chip"><input type="radio" name="bought" value="1"><span>Yesterday</span></label><label class="chip"><input type="radio" name="bought" value="2"><span>2 days ago</span></label><label class="chip"><input type="radio" name="bought" value="3"><span>3 days ago</span></label><label class="chip"><input type="radio" name="bought" value="5"><span>5 days ago</span></label><label class="chip"><input type="radio" name="bought" value="7"><span>A week ago</span></label><label class="chip date"><input type="radio" name="bought" value="date"><span>Pick a date</span></label><input type="date" class="pick" aria-label="Date you got it" hidden></div>
+</fieldset>
+<fieldset><legend>Where are they?</legend>
+<div class="chips"><label class="chip"><input type="radio" name="place" value="fridge" checked><span>Fridge</span></label><label class="chip"><input type="radio" name="place" value="freezer"><span>Freezer</span></label><label class="chip"><input type="radio" name="place" value="pantry"><span>Pantry</span></label></div>
+</fieldset>
+<fieldset><legend>Whole or cut?</legend>
+<div class="chips"><label class="chip"><input type="radio" name="opened" value="0" checked><span>Whole</span></label><label class="chip"><input type="radio" name="opened" value="1"><span>Cut</span></label></div>
+</fieldset>
+<output class="calc-out" aria-live="polite"><strong>Cucumbers last about 7 days in the fridge, and are best within 5 days.</strong> Choose when you got them to see a date.</output>
+<p class="calc-cta"><a class="button" href="/">Track them and get a reminder in Spoiled</a></p>
+</section>
 <p class="meta">Updated <time datetime="2026-12-11">December 11, 2026</time>. Based on USDA FoodKeeper and FDA guidance.</p>
 
 <h2 id="how-long">Cucumbers storage times</h2>
@@ -112,7 +144,7 @@ h1 { font-size: 26px; }
 <caption>How long cucumbers keep in each place</caption>
 <thead><tr><th scope="col">Where</th><th scope="col">How long</th><th scope="col">Notes</th></tr></thead>
 <tbody>
-<tr class="main"><th scope="row">Fridge</th><td>7 days</td><td>Best within 5 days</td></tr>
+<tr class="main"><th scope="row">Fridge</th><td>7 days</td><td>Best within 5 days. Once cut, use it sooner</td></tr>
 <tr><th scope="row">Freezer</th><td>Not recommended</td><td>Does not freeze well</td></tr>
 <tr><th scope="row">Pantry</th><td>Varies</td><td>Not the best place for it</td></tr>
 </tbody>
@@ -135,18 +167,20 @@ h1 { font-size: 26px; }
 <li>Store away from ripening fruit like bananas and tomatoes</li>
 </ul>
 <p>Once cut, wrap the open end and use it soon, since cut cucumber gets slimy fast.</p>
+<div class="mistake">
+<h3>One storage mistake to avoid</h3>
+<p><strong>Storing them in the coldest back corner.</strong> Too much cold causes watery, pitted spots; keep them in a warmer part of the fridge, such as the crisper drawer.</p>
+</div>
 <p><strong>Use it up:</strong> Quick-pickle cucumber slices in vinegar, salt and a pinch of sugar.</p>
 
 <h2 id="freeze">Can you freeze cucumbers?</h2>
 <p><strong>It is not recommended.</strong> Cucumbers are mostly water and turn to mush after freezing. Quick-pickle them or blend them into cold soups instead.</p>
 
-<h2 id="recipes">Recipes that use cucumbers</h2>
+<h2 id="recipes">Rescue recipes that use cucumbers</h2>
 <ul class="recipes">
 <li><strong>Crispy Honey Glazed Salmon Bowl</strong> <span class="soft">25 min · easy</span><br><span class="soft">Crispy-skinned salmon lacquered in a honey-soy glaze over fluffy jasmine rice with avocado and cucumber.</span></li>
 <li><strong>Korean Beef Rice Bowls</strong> <span class="soft">25 min · easy</span><br><span class="soft">Ground beef sizzled in a sweet soy, garlic and ginger glaze, piled over rice with crisp cucumber and carrot. A fast weeknight bowl with big flavor.</span></li>
 <li><strong>Chicken Souvlaki Rice Bowls</strong> <span class="soft">35 min · easy</span><br><span class="soft">Marinated chicken pieces cooked until charred at the edges, piled over rice with cucumber, tomato and a cool garlicky yogurt sauce.</span></li>
-<li><strong>Greek Chicken Pita Wraps</strong> <span class="soft">30 min · easy</span><br><span class="soft">Lemony, herby chicken tucked into warm pita with cool cucumber yogurt sauce, tomato and feta. Fresh and filling for lunch or a light dinner.</span></li>
-<li><strong>Italian Pasta Salad</strong> <span class="soft">20 min · easy</span><br><span class="soft">Cooled pasta tossed with tomato, cucumber, pepper, olives and mozzarella in a tangy oil and vinegar dressing. Even better the next day.</span></li>
 </ul>
 <p class="soft">These recipes are in the Spoiled app.</p>
 
@@ -165,6 +199,8 @@ h1 { font-size: 26px; }
 <p>Keep them in the crisper drawer, away from the coldest back wall. Wrap in a paper towel or keep the plastic wrap on. Store away from ripening fruit like bananas and tomatoes.</p>
 <h3>Can you freeze cucumbers?</h3>
 <p>It is not recommended. Cucumbers are mostly water and turn to mush after freezing. Quick-pickle them or blend them into cold soups instead.</p>
+<h3>What is the most common mistake when storing cucumbers?</h3>
+<p>Storing them in the coldest back corner. Too much cold causes watery, pitted spots; keep them in a warmer part of the fridge, such as the crisper drawer.</p>
 <h3>What changes once cucumbers are opened?</h3>
 <p>Once cut, wrap the open end and use it soon, since cut cucumber gets slimy fast.</p>
 
@@ -182,12 +218,12 @@ h1 { font-size: 26px; }
 <section class="related" aria-labelledby="rel-h">
 <h2 id="rel-h">Related foods</h2>
 <ul class="tiles">
-<li><a href="/food/artichokes/"><img src="/assets/food/artichokes.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Artichokes</strong><span>7 days, fridge</span></span></a></li>
-<li><a href="/food/beets/"><img src="/assets/food/beets.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Beets</strong><span>7 days, fridge</span></span></a></li>
 <li><a href="/food/broccoli/"><img src="/assets/food/broccoli.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Broccoli</strong><span>7 days, fridge</span></span></a></li>
-<li><a href="/food/cantaloupe/"><img src="/assets/food/cantaloupe.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Cantaloupe</strong><span>7 days, pantry</span></span></a></li>
 <li><a href="/food/cauliflower/"><img src="/assets/food/cauliflower.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Cauliflower</strong><span>7 days, fridge</span></span></a></li>
-<li><a href="/food/cherries/"><img src="/assets/food/cherries.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Cherries</strong><span>7 days, fridge</span></span></a></li>
+<li><a href="/food/kale/"><img src="/assets/food/kale.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Kale</strong><span>7 days, fridge</span></span></a></li>
+<li><a href="/food/lettuce/"><img src="/assets/food/lettuce.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Lettuce</strong><span>7 days, fridge</span></span></a></li>
+<li><a href="/food/tomatoes/"><img src="/assets/food/tomato.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Tomatoes</strong><span>7 days, fridge</span></span></a></li>
+<li><a href="/food/zucchini/"><img src="/assets/food/zucchini.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Zucchini</strong><span>7 days, fridge</span></span></a></li>
 </ul>
 </section>
 </main>

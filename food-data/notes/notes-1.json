@@ -1220,19 +1220,19 @@
   "signs": [
    "Sour or off smell",
    "Slimy or sticky texture",
-   "Gray or brown color all the way through (a little browning inside is normal, but not with a bad smell)",
-   "Packaging puffed up or leaking"
+   "Packaging puffed up or leaking",
+   "Brown or gray color alone is normal and does not mean it has spoiled; go by smell and feel"
   ],
   "store": [
    "Keep it on the lowest shelf in a sealed container or on a plate to catch drips",
    "Store it in the coldest part of the fridge",
-   "Cook it all the way through and keep it away from other foods"
+   "Keep it sealed and away from foods you will not cook"
   ],
   "freeze": {
    "verdict": "yes",
    "text": "Ground meat freezes very well. Freeze it flat in a bag so it thaws faster, thaw it in the fridge, and cook it soon after."
   },
-  "opened": "Once opened, cook or freeze it right away, and always cook it until it is no longer pink in the middle."
+  "opened": "Once you open the package, cook or freeze it right away. Color is not a safe test of doneness: check it with a food thermometer."
  },
  "lamb": {
   "about": "Raw lamb is perishable and should be handled like other fresh meat, with close attention to cold storage.",
@@ -1321,7 +1321,7 @@
   "store": [
    "Keep it in the coldest part of the fridge, on the lowest shelf",
    "Keep it sealed in its package or in a covered container",
-   "Cook it all the way through and keep it away from ready-to-eat foods"
+   "Keep it sealed and away from ready-to-eat foods"
   ],
   "freeze": {
    "verdict": "yes",

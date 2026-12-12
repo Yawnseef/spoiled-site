@@ -24,6 +24,7 @@
 <meta name="twitter:title" content="How long does cilantro last in the fridge? | Spoiled">
 <meta name="twitter:description" content="Cilantro lasts about 7 days in the fridge, and is best within 4 days. How to tell if it has gone bad, how to store it, and whether you can freeze it.">
 <meta name="twitter:image" content="https://tryspoiled.com/assets/food/cilantro.webp">
+<script src="/assets/js/food-calc.js" defer></script>
 <style>/* Food guide styles, inlined after /style.css (which holds the palettes, header and footer). */
 @font-face { font-family: Outfit; font-weight: 400; font-display: swap; src: url(/assets/fonts/outfit-400regular.woff2) format("woff2"); }
 @font-face { font-family: Outfit; font-weight: 600; font-display: swap; src: url(/assets/fonts/outfit-600semibold.woff2) format("woff2"); }
@@ -73,13 +74,30 @@ tr.main td:nth-child(2) { font-weight: 600; }
 .card .tiles a { background: var(--bg); }
 .jump ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
 .jump a { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 15px; text-decoration: none; }
+.calc { background: var(--note); border: 1px solid var(--line); border-radius: 22px; padding: 6px 18px 16px; margin: 16px 0 0; }
+.calc h2 { border: 0; padding-top: 10px; margin: 0 0 6px; }
+.calc fieldset { border: 0; padding: 0; margin: 0 0 10px; }
+.calc legend { font-weight: 600; font-size: 15.5px; padding: 0; margin-bottom: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; }
+.chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.chip span { display: inline-block; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 8px 14px; font-size: 15px; line-height: 1.2; min-height: 36px; }
+.chip input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.chip input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pick { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 6px 10px; min-height: 36px; }
+.calc-out { display: block; background: var(--surface); border-radius: 16px; padding: 12px 14px; margin-top: 4px; font-size: 17px; }
+.calc-out strong { font-weight: 600; }
+.calc-cta { margin: 12px 0 0; }
+.mistake { border-left: 4px solid var(--accent); padding: 2px 0 2px 14px; margin: 14px 0; }
+.mistake h3 { margin-top: 0; }
+.video video { width: 100%; max-width: 360px; height: auto; border-radius: 18px; background: #000; }
 @media (max-width: 560px) {
 .card { padding: 20px 16px 24px; border-radius: 22px; }
 .hero { grid-template-columns: 76px 1fr; gap: 14px; margin-bottom: 12px; }
 .hero img { width: 76px; height: 76px; }
 h1 { font-size: 26px; }
 }</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tryspoiled.com/food/cilantro/#article","headline":"How long does cilantro last in the fridge?","description":"Cilantro lasts about 7 days in the fridge, and is best within 4 days. How to tell if it has gone bad, how to store it, and whether you can freeze it.","image":"https://tryspoiled.com/assets/food/cilantro.webp","inLanguage":"en-US","datePublished":"2026-12-11","dateModified":"2026-12-11","mainEntityOfPage":"https://tryspoiled.com/food/cilantro/","about":{"@type":"Thing","name":"Cilantro"},"author":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/"},"publisher":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/","logo":{"@type":"ImageObject","url":"https://tryspoiled.com/favicon.svg"}},"citation":["https://www.foodsafety.gov/keep-food-safe/foodkeeper-app","https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely"]},{"@type":"FAQPage","@id":"https://tryspoiled.com/food/cilantro/#faq","mainEntity":[{"@type":"Question","name":"How long does cilantro last?","acceptedAnswer":{"@type":"Answer","text":"Cilantro lasts about 7 days in the fridge, and is best within 4 days. These are estimates based on USDA FoodKeeper and FDA guidance. When in doubt, throw it out."}},{"@type":"Question","name":"How can you tell if cilantro has gone bad?","acceptedAnswer":{"@type":"Answer","text":"Throw it out if you notice any of these: slimy, dark or mushy leaves; yellow or brown, limp stems; strong sour or musty smell; mold or a wet, rotting bunch."}},{"@type":"Question","name":"How should you store cilantro?","acceptedAnswer":{"@type":"Answer","text":"Trim the stems and stand the bunch in a jar of water in the fridge. Cover loosely with a bag and change the water now and then. Wash it only when ready to use it."}},{"@type":"Question","name":"Can you freeze cilantro?","acceptedAnswer":{"@type":"Answer","text":"Yes. Cilantro freezes well. Chop it into ice trays with oil or water; it will be soft when thawed, so use it in cooking, salsas and sauces."}},{"@type":"Question","name":"What changes once cilantro is opened?","acceptedAnswer":{"@type":"Answer","text":"Once the band is off, it wilts faster, so keep it in water and use it soon."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tryspoiled.com/"},{"@type":"ListItem","position":2,"name":"Food storage guide","item":"https://tryspoiled.com/food/"},{"@type":"ListItem","position":3,"name":"Cilantro","item":"https://tryspoiled.com/food/cilantro/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tryspoiled.com/food/cilantro/#article","headline":"How long does cilantro last in the fridge?","description":"Cilantro lasts about 7 days in the fridge, and is best within 4 days. How to tell if it has gone bad, how to store it, and whether you can freeze it.","image":"https://tryspoiled.com/assets/food/cilantro.webp","inLanguage":"en-US","datePublished":"2026-12-11","dateModified":"2026-12-11","mainEntityOfPage":"https://tryspoiled.com/food/cilantro/","about":{"@type":"Thing","name":"Cilantro"},"author":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/"},"publisher":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/","logo":{"@type":"ImageObject","url":"https://tryspoiled.com/favicon.svg"}},"citation":["https://www.foodsafety.gov/keep-food-safe/foodkeeper-app","https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely"]},{"@type":"FAQPage","@id":"https://tryspoiled.com/food/cilantro/#faq","mainEntity":[{"@type":"Question","name":"How long does cilantro last?","acceptedAnswer":{"@type":"Answer","text":"Cilantro lasts about 7 days in the fridge, and is best within 4 days. These are estimates based on USDA FoodKeeper and FDA guidance. When in doubt, throw it out."}},{"@type":"Question","name":"How can you tell if cilantro has gone bad?","acceptedAnswer":{"@type":"Answer","text":"Throw it out if you notice any of these: slimy, dark or mushy leaves; yellow or brown, limp stems; strong sour or musty smell; mold or a wet, rotting bunch."}},{"@type":"Question","name":"How should you store cilantro?","acceptedAnswer":{"@type":"Answer","text":"Trim the stems and stand the bunch in a jar of water in the fridge. Cover loosely with a bag and change the water now and then. Wash it only when ready to use it."}},{"@type":"Question","name":"Can you freeze cilantro?","acceptedAnswer":{"@type":"Answer","text":"Yes. Cilantro freezes well. Chop it into ice trays with oil or water; it will be soft when thawed, so use it in cooking, salsas and sauces."}},{"@type":"Question","name":"What is the most common mistake when storing cilantro?","acceptedAnswer":{"@type":"Answer","text":"Packing the bunch tightly into a sealed container. Tight packing traps moisture and bruises the leaves; give it room, keep the stems in water, and cover loosely."}},{"@type":"Question","name":"What changes once cilantro is opened?","acceptedAnswer":{"@type":"Answer","text":"Once the band is off, it wilts faster, so keep it in water and use it soon."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tryspoiled.com/"},{"@type":"ListItem","position":2,"name":"Food storage guide","item":"https://tryspoiled.com/food/"},{"@type":"ListItem","position":3,"name":"Cilantro","item":"https://tryspoiled.com/food/cilantro/"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -105,6 +123,20 @@ h1 { font-size: 26px; }
 <h1>How long does cilantro last in the fridge?</h1>
 </div>
 <p class="answer"><strong>Cilantro lasts about 7 days in the fridge, and is best within 4 days.</strong> Cilantro is a tender herb that wilts and turns slimy fast, especially when leaves are damp.</p>
+<section class="calc" id="still-good" aria-labelledby="calc-h" data-shelf="7" data-prime="4" data-place="fridge" data-freeze="yes" data-sealed="0" data-cold="0" data-fresh="1" data-opened="Once the band is off, it wilts faster, so keep it in water and use it soon." data-name="cilantro" data-many="0">
+<h2 id="calc-h">Is it still good?</h2>
+<fieldset><legend>When did you buy it?</legend>
+<div class="chips"><label class="chip"><input type="radio" name="bought" value="0" checked><span>Today</span></label><label class="chip"><input type="radio" name="bought" value="1"><span>Yesterday</span></label><label class="chip"><input type="radio" name="bought" value="2"><span>2 days ago</span></label><label class="chip"><input type="radio" name="bought" value="3"><span>3 days ago</span></label><label class="chip"><input type="radio" name="bought" value="5"><span>5 days ago</span></label><label class="chip"><input type="radio" name="bought" value="7"><span>A week ago</span></label><label class="chip date"><input type="radio" name="bought" value="date"><span>Pick a date</span></label><input type="date" class="pick" aria-label="Date you got it" hidden></div>
+</fieldset>
+<fieldset><legend>Where is it?</legend>
+<div class="chips"><label class="chip"><input type="radio" name="place" value="fridge" checked><span>Fridge</span></label><label class="chip"><input type="radio" name="place" value="freezer"><span>Freezer</span></label><label class="chip"><input type="radio" name="place" value="pantry"><span>Pantry</span></label></div>
+</fieldset>
+<fieldset><legend>Whole or cut?</legend>
+<div class="chips"><label class="chip"><input type="radio" name="opened" value="0" checked><span>Whole</span></label><label class="chip"><input type="radio" name="opened" value="1"><span>Cut</span></label></div>
+</fieldset>
+<output class="calc-out" aria-live="polite"><strong>Cilantro lasts about 7 days in the fridge, and is best within 4 days.</strong> Choose when you got it to see a date.</output>
+<p class="calc-cta"><a class="button" href="/">Track it and get a reminder in Spoiled</a></p>
+</section>
 <p class="meta">Updated <time datetime="2026-12-11">December 11, 2026</time>. Based on USDA FoodKeeper and FDA guidance.</p>
 
 <h2 id="how-long">Cilantro storage times</h2>
@@ -112,7 +144,7 @@ h1 { font-size: 26px; }
 <caption>How long cilantro keeps in each place</caption>
 <thead><tr><th scope="col">Where</th><th scope="col">How long</th><th scope="col">Notes</th></tr></thead>
 <tbody>
-<tr class="main"><th scope="row">Fridge</th><td>7 days</td><td>Best within 4 days</td></tr>
+<tr class="main"><th scope="row">Fridge</th><td>7 days</td><td>Best within 4 days. Once cut, use it sooner</td></tr>
 <tr><th scope="row">Freezer</th><td>Varies</td><td>Freezes well</td></tr>
 <tr><th scope="row">Pantry</th><td>Varies</td><td>Not the best place for it</td></tr>
 </tbody>
@@ -135,18 +167,20 @@ h1 { font-size: 26px; }
 <li>Wash it only when ready to use it</li>
 </ul>
 <p>Once the band is off, it wilts faster, so keep it in water and use it soon.</p>
+<div class="mistake">
+<h3>One storage mistake to avoid</h3>
+<p><strong>Packing the bunch tightly into a sealed container.</strong> Tight packing traps moisture and bruises the leaves; give it room, keep the stems in water, and cover loosely.</p>
+</div>
 <p><strong>Use it up:</strong> Keep cilantro stems in a glass of water in the fridge. Chop leaves and stems into salsa, rice or tacos.</p>
 
 <h2 id="freeze">Can you freeze cilantro?</h2>
 <p><strong>Yes.</strong> Cilantro freezes well. Chop it into ice trays with oil or water; it will be soft when thawed, so use it in cooking, salsas and sauces.</p>
 
-<h2 id="recipes">Recipes that use cilantro</h2>
+<h2 id="recipes">Rescue recipes that use cilantro</h2>
 <ul class="recipes">
 <li><strong>Weeknight Butter Chicken</strong> <span class="soft">40 min · medium</span><br><span class="soft">Tender chicken simmered in a smooth, mildly spiced tomato and cream sauce. A shortcut version that tastes slow-cooked but is ready in forty minutes.</span></li>
 <li><strong>Rotisserie Chicken Tacos</strong> <span class="soft">15 min · easy</span><br><span class="soft">Rotisserie chicken warmed with spices and piled into soft tortillas with crunchy slaw, avocado and salsa. Dinner on the table in fifteen minutes.</span></li>
 <li><strong>Fresh Guacamole</strong> <span class="soft">10 min · easy</span><br><span class="soft">Chunky guacamole mashed from ripe avocados with lime, onion and tomato. Ten minutes, one bowl, and the best use for a soft avocado.</span></li>
-<li><strong>Steak Tacos with Lime</strong> <span class="soft">30 min · easy</span><br><span class="soft">Steak marinated in lime and garlic, seared fast and sliced thin into warm tortillas with avocado, red onion and cilantro. Simple and bright.</span></li>
-<li><strong>Shrimp Tacos with Cabbage Slaw</strong> <span class="soft">25 min · easy</span><br><span class="soft">Shrimp rubbed with chili and cumin, tucked into warm tortillas with a crunchy lime slaw and cool sour cream. Fast enough for a weeknight.</span></li>
 </ul>
 <p class="soft">These recipes are in the Spoiled app.</p>
 
@@ -165,6 +199,8 @@ h1 { font-size: 26px; }
 <p>Trim the stems and stand the bunch in a jar of water in the fridge. Cover loosely with a bag and change the water now and then. Wash it only when ready to use it.</p>
 <h3>Can you freeze cilantro?</h3>
 <p>Yes. Cilantro freezes well. Chop it into ice trays with oil or water; it will be soft when thawed, so use it in cooking, salsas and sauces.</p>
+<h3>What is the most common mistake when storing cilantro?</h3>
+<p>Packing the bunch tightly into a sealed container. Tight packing traps moisture and bruises the leaves; give it room, keep the stems in water, and cover loosely.</p>
 <h3>What changes once cilantro is opened?</h3>
 <p>Once the band is off, it wilts faster, so keep it in water and use it soon.</p>
 
@@ -185,8 +221,6 @@ h1 { font-size: 26px; }
 <li><a href="/food/fresh-dill/"><img src="/assets/food/dill.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Fresh Dill</strong><span>7 days, fridge</span></span></a></li>
 <li><a href="/food/fresh-parsley/"><img src="/assets/food/parsley.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Fresh Parsley</strong><span>8 days, fridge</span></span></a></li>
 <li><a href="/food/fresh-basil/"><img src="/assets/food/basil.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Fresh Basil</strong><span>6 days, pantry</span></span></a></li>
-<li><a href="/food/frozen-herb-cubes/"><img src="/assets/food/frozen_herbs.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Frozen Herb Cubes</strong><span>8 months, freezer</span></span></a></li>
-<li><a href="/food/herb-paste/"><img src="/assets/food/herb_paste.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Herb Paste</strong><span>2 months, fridge</span></span></a></li>
 </ul>
 </section>
 </main>

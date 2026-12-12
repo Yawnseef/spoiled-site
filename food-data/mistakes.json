@@ -1,0 +1,282 @@
+{
+ "spinach": {
+  "mistake": "Storing the leaves damp or crushed under heavier food",
+  "why": "Wet, bruised leaves turn slimy and spread rot to the rest; keep the bag dry with a paper towel and store it where nothing presses on it."
+ },
+ "lettuce": {
+  "mistake": "Storing it next to apples or pears",
+  "why": "Ripening fruit gives off a gas that browns and spots lettuce; keep greens in a separate drawer from fruit."
+ },
+ "arugula": {
+  "mistake": "Washing the whole box and putting it back wet",
+  "why": "Leftover water makes tender leaves collapse and rot; wash only what you need, dry it fully, and keep the rest dry."
+ },
+ "salad_kit": {
+  "mistake": "Pouring the dressing on the whole bag",
+  "why": "Dressing soaks the greens and makes them limp; dress only the portion you are serving and keep the rest dry."
+ },
+ "kale": {
+  "mistake": "Washing the whole bunch and bagging it damp",
+  "why": "Trapped water breeds slime and speeds rot; keep leaves dry in storage and rinse only the amount you plan to use."
+ },
+ "cabbage": {
+  "mistake": "Chopping the whole head ahead of time",
+  "why": "Cut surfaces dry out and lose vitamin C; keep the head intact and cut only what you need, wrapping the rest."
+ },
+ "parsley": {
+  "mistake": "Leaving the bunch in the bag it came in",
+  "why": "Bagged herbs sweat and turn black and slimy; treat it like cut flowers in a jar, and trim the stems."
+ },
+ "cilantro": {
+  "mistake": "Packing the bunch tightly into a sealed container",
+  "why": "Tight packing traps moisture and bruises the leaves; give it room, keep the stems in water, and cover loosely."
+ },
+ "basil": {
+  "mistake": "Putting basil in the fridge",
+  "why": "Cold air blackens the tender leaves; keep it on the counter in water, and dry leaves well if you must chill them."
+ },
+ "dill": {
+  "mistake": "Leaving the bunch loose and uncovered in the fridge",
+  "why": "Open air dries out the feathery fronds fast; keep the stems in water or wrap loosely so the dill stays moist but not wet."
+ },
+ "green_onions": {
+  "mistake": "Keeping them in a sealed bag with the roots wet",
+  "why": "Wet roots rot and turn slimy, and it spreads up the stalks; trim bad ends and keep them dry or in a little fresh water."
+ },
+ "tomato": {
+  "mistake": "Putting hard, underripe tomatoes in the fridge",
+  "why": "Cold stops ripening and makes the flesh mealy and bland; ripen them on the counter first, then chill only if needed."
+ },
+ "cucumber": {
+  "mistake": "Storing them in the coldest back corner",
+  "why": "Too much cold causes watery, pitted spots; keep them in a warmer part of the fridge, such as the crisper drawer."
+ },
+ "zucchini": {
+  "mistake": "Sealing it in an airtight bag",
+  "why": "A sealed bag traps moisture and makes it soft and slimy; use a loose bag so air can move around it."
+ },
+ "bell_pepper": {
+  "mistake": "Cutting them days ahead and leaving the seeds in",
+  "why": "Cut peppers get soft and slimy fast, and wet seeds hold moisture; cut close to cooking and store pieces dry and covered."
+ },
+ "jalapeno": {
+  "mistake": "Touching your eyes after cutting them",
+  "why": "Pepper oils stay on your hands and burn; wear gloves or wash well with soap, and keep cut peppers covered in the fridge."
+ },
+ "carrot": {
+  "mistake": "Leaving the leafy tops on",
+  "why": "Tops pull moisture out of the roots and leave them limp; cut the greens off before storing and keep roots dry or in clean water."
+ },
+ "celery": {
+  "mistake": "Leaving it loose and uncovered in the crisper",
+  "why": "Open air makes stalks go limp and rubbery; wrap it in foil or keep cut sticks in water to keep it crisp."
+ },
+ "broccoli": {
+  "mistake": "Washing the head and storing it wet",
+  "why": "Water sits in the florets and starts yellowing and rot; keep it dry in storage and rinse just before cooking."
+ },
+ "cauliflower": {
+  "mistake": "Storing it with the florets facing down",
+  "why": "Moisture pools in the curds and causes brown spots and mold; keep it head up and dry, in a loose bag."
+ },
+ "green_beans": {
+  "mistake": "Snapping off the ends before storing",
+  "why": "Cut ends dry out and let in moisture, so beans go limp and rusty; trim them right before cooking."
+ },
+ "corn": {
+  "mistake": "Husking the ears as soon as you get home",
+  "why": "The husk holds in moisture and flavor; husked ears dry out and turn starchy, so leave them wrapped until cooking."
+ },
+ "mushrooms": {
+  "mistake": "Storing them in a sealed plastic container",
+  "why": "Sealed plastic traps moisture and makes them slimy; let air in with a paper bag or the loosened original wrap."
+ },
+ "avocado": {
+  "mistake": "Putting a hard avocado in the fridge",
+  "why": "Cold blocks ripening and leaves the flesh hard and dull; let it soften on the counter, then chill the ripe fruit."
+ },
+ "lemon": {
+  "mistake": "Leaving cut halves uncovered in the fridge",
+  "why": "Open cut fruit dries out and soaks up fridge odors; wrap it tight or store it in a covered container."
+ },
+ "lime": {
+  "mistake": "Leaving them in a bowl in direct sun",
+  "why": "Warmth and light dry the peel and harden the fruit; keep them cool in the fridge crisper in a loose bag."
+ },
+ "apple": {
+  "mistake": "Tossing them in a fruit bowl with other produce",
+  "why": "Apples give off a gas that makes nearby produce ripen and spoil faster; keep them in their own drawer or bag."
+ },
+ "banana": {
+  "mistake": "Keeping the bunch next to other fruit",
+  "why": "Bananas release a gas that ripens everything nearby; keep them apart, and wrap the stems to slow the browning."
+ },
+ "strawberries": {
+  "mistake": "Washing them as soon as you get home",
+  "why": "Water soaks into the soft berries and invites mold; keep them dry and rinse only just before eating."
+ },
+ "blueberries": {
+  "mistake": "Rinsing the whole container before storing",
+  "why": "Extra water makes the skins split and mold spread; keep them dry and rinse just the amount you will eat."
+ },
+ "raspberries": {
+  "mistake": "Piling them deep in a bowl or pressing them down",
+  "why": "Delicate berries crush under their own weight and mold quickly; spread them in a single layer and remove soft ones."
+ },
+ "onion": {
+  "mistake": "Storing them in a sealed bag or the fridge",
+  "why": "Moisture and trapped air cause soft spots and mold; keep whole onions dry, cool and in a ventilated spot."
+ },
+ "red_onion": {
+  "mistake": "Leaving cut red onion bare in the fridge",
+  "why": "Open cut onion dries out and makes the whole fridge smell; wrap it well or use a closed container."
+ },
+ "garlic": {
+  "mistake": "Peeling or crushing garlic and storing it in oil at room temperature",
+  "why": "Garlic in oil at room temperature can grow dangerous bacteria; keep garlic dry, and chill any garlic in oil and use it soon."
+ },
+ "ginger": {
+  "mistake": "Leaving a cut piece unwrapped in the fridge",
+  "why": "The cut end dries and shrivels, and may mold; wrap the root well or keep it in a sealed bag."
+ },
+ "potato": {
+  "mistake": "Keeping them in a clear bag on the counter",
+  "why": "Light turns potatoes green and bitter, which can be harmful in excess; keep them in a dark, cool, airy spot."
+ },
+ "sweet_potato": {
+  "mistake": "Storing them in the fridge",
+  "why": "Cold hardens the center and gives an off taste after cooking; keep them in a cool, dark, dry pantry."
+ },
+ "milk": {
+  "mistake": "Leaving the jug on the table while you eat",
+  "why": "Milk warms up fast out of the fridge and spoils sooner; pour what you need and put it back right away."
+ },
+ "heavy_cream": {
+  "mistake": "Leaving the carton out while you cook",
+  "why": "Cream warms up fast and spoils; keep it cold, return it to the fridge right after pouring, and keep the cap tight."
+ },
+ "sour_cream": {
+  "mistake": "Scooping with a used spoon or a chip",
+  "why": "Crumbs and saliva add bacteria and mold; always use a clean spoon and keep the lid closed tight."
+ },
+ "yogurt": {
+  "mistake": "Dipping a used spoon back into the tub",
+  "why": "Spoon bacteria multiply and spoil the tub fast; scoop with a clean spoon or portion into a bowl instead."
+ },
+ "kefir": {
+  "mistake": "Drinking straight from the bottle",
+  "why": "Mouth bacteria get into the bottle and speed up spoilage; pour what you want into a glass and keep the cap tight."
+ },
+ "butter": {
+  "mistake": "Leaving butter in the door or on the counter uncovered",
+  "why": "Warmth and air turn butter rancid and let it absorb odors; keep it wrapped and cold, with only a little out at a time."
+ },
+ "eggs": {
+  "mistake": "Storing eggs in the fridge door",
+  "why": "The door swings warm each time it opens; keep eggs in their carton on a middle shelf where it stays cold."
+ },
+ "cheddar": {
+  "mistake": "Wrapping a block tight in plastic wrap",
+  "why": "Plastic traps moisture and makes the cheese sweat and mold; wrap it in cheese paper or parchment so it can breathe."
+ },
+ "sliced_cheese": {
+  "mistake": "Leaving the pack open between sandwiches",
+  "why": "Open slices dry out, crack and take on fridge smells; press out the air and seal the bag tight every time."
+ },
+ "mozzarella": {
+  "mistake": "Draining a fresh ball and storing it dry",
+  "why": "Without its liquid, fresh mozzarella dries out and turns rubbery; keep it in its brine in a closed container."
+ },
+ "parmesan": {
+  "mistake": "Grating a lot ahead of time",
+  "why": "Grated cheese dries out and loses flavor, and spoils faster; grate only what you need and keep the wedge wrapped."
+ },
+ "feta": {
+  "mistake": "Pouring off the brine and storing feta dry",
+  "why": "Dry feta turns hard, crumbly and salty, and spoils sooner; keep it covered in brine in a closed container."
+ },
+ "cream_cheese": {
+  "mistake": "Letting the tub sit out to soften for hours",
+  "why": "Soft dairy left at room temperature grows bacteria; soften only what you need briefly, then return the tub to the fridge."
+ },
+ "chicken": {
+  "mistake": "Rinsing raw chicken in the sink",
+  "why": "Rinsing splashes germs onto sinks and counters and does not make chicken safer; skip it and cook chicken fully."
+ },
+ "cooked_chicken": {
+  "mistake": "Leaving the cooked chicken on the table through dinner",
+  "why": "Cooked meat left out grows bacteria quickly; put leftovers in the fridge soon after eating, in a shallow covered container."
+ },
+ "rotisserie_chicken": {
+  "mistake": "Leaving the bird in the hot takeout container",
+  "why": "A warm closed container keeps the meat in the danger zone and breeds bacteria; carve it and chill it in shallow covered containers."
+ },
+ "ground_beef": {
+  "mistake": "Stacking packs on a shelf above ready-to-eat food",
+  "why": "Raw beef juices can drip on food that will not be cooked; keep packs on a plate on the bottom shelf."
+ },
+ "beef_steak": {
+  "mistake": "Thawing steak on the counter",
+  "why": "Outer layers warm to unsafe temperatures while the middle stays frozen; thaw in the fridge or in cold water, or cook from frozen."
+ },
+ "pork_chops": {
+  "mistake": "Using the same board and plate for raw and cooked pork",
+  "why": "Raw juices carry germs onto cooked food; use a clean plate and board once the meat is cooked."
+ },
+ "bacon": {
+  "mistake": "Leaving the opened pack loosely folded",
+  "why": "Air dries bacon and speeds spoilage and off smells; seal it tight in a zip bag or wrap it well after opening."
+ },
+ "sausage": {
+  "mistake": "Storing raw sausage on a high shelf above ready-to-eat food",
+  "why": "Raw meat juices can drip onto foods you will not cook; keep it sealed on the bottom shelf, or freeze it if you will not cook it soon."
+ },
+ "ham": {
+  "mistake": "Leaving sliced ham in the open deli paper",
+  "why": "Loose paper lets air in and the slices dry out and spoil; rewrap tight or seal in a container, and keep it cold."
+ },
+ "salmon": {
+  "mistake": "Leaving fish loose in the open store paper",
+  "why": "Loose wrap lets odors and juices leak and fish dries out; rewrap it tightly or seal it in a container on a low shelf."
+ },
+ "cod": {
+  "mistake": "Leaving the fillets in a pool of their own juices",
+  "why": "Liquid around fish speeds spoilage and spreads odors; pat it dry, wrap it tight and keep it in the coldest spot."
+ },
+ "shrimp": {
+  "mistake": "Thawing shrimp in warm water",
+  "why": "Warm water lets bacteria grow on the outside while it thaws; use the fridge or a sealed bag in cold running water."
+ },
+ "bread": {
+  "mistake": "Sealing warm bread in a bag",
+  "why": "Steam from warm bread makes it soggy and moldy; let it cool fully on a rack before bagging or boxing it."
+ },
+ "tortillas": {
+  "mistake": "Leaving the bag open on the counter",
+  "why": "Open air dries them out until they crack, and invites mold; press out the air and reseal the bag tight."
+ },
+ "pita": {
+  "mistake": "Storing pita in a closed bag while still warm",
+  "why": "Steam trapped in the bag makes pita damp and moldy; let it cool completely, then seal the bag."
+ },
+ "buns": {
+  "mistake": "Refrigerating them to keep them fresh",
+  "why": "Fridge air makes buns dry and stale faster; keep them closed in a cool, dry spot, or freeze them for long storage."
+ },
+ "tofu": {
+  "mistake": "Leaving opened tofu in its original package",
+  "why": "Leftover tofu in an open pack gets slimy and sour; move it to a clean container with fresh water and change the water often."
+ },
+ "hummus": {
+  "mistake": "Leaving the tub out during a party",
+  "why": "Dips left out grow bacteria and spoil fast; serve a small bowl and keep the main tub cold with the lid on."
+ },
+ "pesto": {
+  "mistake": "Leaving the opened jar uncovered by oil",
+  "why": "Air turns pesto dark and lets mold grow; press it flat, cover the top with a thin layer of oil, and seal it."
+ },
+ "peas": {
+  "mistake": "Letting the bag thaw and refreeze",
+  "why": "Thawing and refreezing makes peas mushy and grows ice crystals; keep the bag sealed in the freezer and pour out only what you need."
+ }
+}

@@ -24,6 +24,7 @@
 <meta name="twitter:title" content="How long does deli ham last in the fridge? | Spoiled">
 <meta name="twitter:description" content="Deli ham lasts about 5 days in the fridge, and is best within 3 days. How to tell if it has gone bad, how to store it, and whether you can freeze it.">
 <meta name="twitter:image" content="https://tryspoiled.com/assets/food/ham.webp">
+<script src="/assets/js/food-calc.js" defer></script>
 <style>/* Food guide styles, inlined after /style.css (which holds the palettes, header and footer). */
 @font-face { font-family: Outfit; font-weight: 400; font-display: swap; src: url(/assets/fonts/outfit-400regular.woff2) format("woff2"); }
 @font-face { font-family: Outfit; font-weight: 600; font-display: swap; src: url(/assets/fonts/outfit-600semibold.woff2) format("woff2"); }
@@ -73,13 +74,30 @@ tr.main td:nth-child(2) { font-weight: 600; }
 .card .tiles a { background: var(--bg); }
 .jump ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
 .jump a { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 15px; text-decoration: none; }
+.calc { background: var(--note); border: 1px solid var(--line); border-radius: 22px; padding: 6px 18px 16px; margin: 16px 0 0; }
+.calc h2 { border: 0; padding-top: 10px; margin: 0 0 6px; }
+.calc fieldset { border: 0; padding: 0; margin: 0 0 10px; }
+.calc legend { font-weight: 600; font-size: 15.5px; padding: 0; margin-bottom: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; }
+.chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.chip span { display: inline-block; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 8px 14px; font-size: 15px; line-height: 1.2; min-height: 36px; }
+.chip input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.chip input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pick { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 6px 10px; min-height: 36px; }
+.calc-out { display: block; background: var(--surface); border-radius: 16px; padding: 12px 14px; margin-top: 4px; font-size: 17px; }
+.calc-out strong { font-weight: 600; }
+.calc-cta { margin: 12px 0 0; }
+.mistake { border-left: 4px solid var(--accent); padding: 2px 0 2px 14px; margin: 14px 0; }
+.mistake h3 { margin-top: 0; }
+.video video { width: 100%; max-width: 360px; height: auto; border-radius: 18px; background: #000; }
 @media (max-width: 560px) {
 .card { padding: 20px 16px 24px; border-radius: 22px; }
 .hero { grid-template-columns: 76px 1fr; gap: 14px; margin-bottom: 12px; }
 .hero img { width: 76px; height: 76px; }
 h1 { font-size: 26px; }
 }</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tryspoiled.com/food/deli-ham/#article","headline":"How long does deli ham last in the fridge?","description":"Deli ham lasts about 5 days in the fridge, and is best within 3 days. How to tell if it has gone bad, how to store it, and whether you can freeze it.","image":"https://tryspoiled.com/assets/food/ham.webp","inLanguage":"en-US","datePublished":"2026-12-11","dateModified":"2026-12-11","mainEntityOfPage":"https://tryspoiled.com/food/deli-ham/","about":{"@type":"Thing","name":"Deli Ham"},"author":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/"},"publisher":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/","logo":{"@type":"ImageObject","url":"https://tryspoiled.com/favicon.svg"}},"citation":["https://www.foodsafety.gov/keep-food-safe/foodkeeper-app","https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely"]},{"@type":"FAQPage","@id":"https://tryspoiled.com/food/deli-ham/#faq","mainEntity":[{"@type":"Question","name":"How long does deli ham last?","acceptedAnswer":{"@type":"Answer","text":"Deli ham lasts about 5 days in the fridge, and is best within 3 days. These are estimates based on USDA FoodKeeper and FDA guidance. When in doubt, throw it out."}},{"@type":"Question","name":"How can you tell if deli ham has gone bad?","acceptedAnswer":{"@type":"Answer","text":"Throw it out if you notice any of these: sour or off smell; slimy or sticky surface; dull, gray, green or iridescent patches; puffy or leaking packaging."}},{"@type":"Question","name":"How should you store deli ham?","acceptedAnswer":{"@type":"Answer","text":"Keep it in its sealed package or well wrapped, in the coldest part of the fridge. Use clean hands and utensils when handling it. Keep it away from raw meat."}},{"@type":"Question","name":"Can you freeze deli ham?","acceptedAnswer":{"@type":"Answer","text":"Yes, but the texture changes. Ham can be frozen but turns watery and a bit dry when thawed. Freeze it in small, well-wrapped portions, thaw in the fridge, and use it in cooked dishes."}},{"@type":"Question","name":"What changes once deli ham is opened?","acceptedAnswer":{"@type":"Answer","text":"Once opened or sliced, ham spoils faster, so reseal it well and use it soon. Dry-cured types like prosciutto follow the label."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tryspoiled.com/"},{"@type":"ListItem","position":2,"name":"Food storage guide","item":"https://tryspoiled.com/food/"},{"@type":"ListItem","position":3,"name":"Deli Ham","item":"https://tryspoiled.com/food/deli-ham/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tryspoiled.com/food/deli-ham/#article","headline":"How long does deli ham last in the fridge?","description":"Deli ham lasts about 5 days in the fridge, and is best within 3 days. How to tell if it has gone bad, how to store it, and whether you can freeze it.","image":"https://tryspoiled.com/assets/food/ham.webp","inLanguage":"en-US","datePublished":"2026-12-11","dateModified":"2026-12-11","mainEntityOfPage":"https://tryspoiled.com/food/deli-ham/","about":{"@type":"Thing","name":"Deli Ham"},"author":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/"},"publisher":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/","logo":{"@type":"ImageObject","url":"https://tryspoiled.com/favicon.svg"}},"citation":["https://www.foodsafety.gov/keep-food-safe/foodkeeper-app","https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely"]},{"@type":"FAQPage","@id":"https://tryspoiled.com/food/deli-ham/#faq","mainEntity":[{"@type":"Question","name":"How long does deli ham last?","acceptedAnswer":{"@type":"Answer","text":"Deli ham lasts about 5 days in the fridge, and is best within 3 days. These are estimates based on USDA FoodKeeper and FDA guidance. When in doubt, throw it out."}},{"@type":"Question","name":"How can you tell if deli ham has gone bad?","acceptedAnswer":{"@type":"Answer","text":"Throw it out if you notice any of these: sour or off smell; slimy or sticky surface; dull, gray, green or iridescent patches; puffy or leaking packaging."}},{"@type":"Question","name":"How should you store deli ham?","acceptedAnswer":{"@type":"Answer","text":"Keep it in its sealed package or well wrapped, in the coldest part of the fridge. Use clean hands and utensils when handling it. Keep it away from raw meat."}},{"@type":"Question","name":"Can you freeze deli ham?","acceptedAnswer":{"@type":"Answer","text":"Yes, but the texture changes. Ham can be frozen but turns watery and a bit dry when thawed. Freeze it in small, well-wrapped portions, thaw in the fridge, and use it in cooked dishes."}},{"@type":"Question","name":"What is the most common mistake when storing deli ham?","acceptedAnswer":{"@type":"Answer","text":"Leaving sliced ham in the open deli paper. Loose paper lets air in and the slices dry out and spoil; rewrap tight or seal in a container, and keep it cold."}},{"@type":"Question","name":"What changes once deli ham is opened?","acceptedAnswer":{"@type":"Answer","text":"Once opened or sliced, ham spoils faster, so reseal it well and use it soon. Dry-cured types like prosciutto follow the label."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tryspoiled.com/"},{"@type":"ListItem","position":2,"name":"Food storage guide","item":"https://tryspoiled.com/food/"},{"@type":"ListItem","position":3,"name":"Deli Ham","item":"https://tryspoiled.com/food/deli-ham/"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -105,6 +123,20 @@ h1 { font-size: 26px; }
 <h1>How long does deli ham last in the fridge?</h1>
 </div>
 <p class="answer"><strong>Deli ham lasts about 5 days in the fridge, and is best within 3 days.</strong> Deli ham and cooked or cured ham keep longer than raw meat, but they still spoil, especially once sliced or opened.</p>
+<section class="calc" id="still-good" aria-labelledby="calc-h" data-shelf="5" data-prime="3" data-place="fridge" data-freeze="texture" data-sealed="0" data-cold="1" data-fresh="0" data-opened="Once opened or sliced, ham spoils faster, so reseal it well and use it soon. Dry-cured types like prosciutto follow the label." data-name="deli ham" data-many="0">
+<h2 id="calc-h">Is it still good?</h2>
+<fieldset><legend>When did you buy or cook it?</legend>
+<div class="chips"><label class="chip"><input type="radio" name="bought" value="0" checked><span>Today</span></label><label class="chip"><input type="radio" name="bought" value="1"><span>Yesterday</span></label><label class="chip"><input type="radio" name="bought" value="2"><span>2 days ago</span></label><label class="chip"><input type="radio" name="bought" value="3"><span>3 days ago</span></label><label class="chip"><input type="radio" name="bought" value="5"><span>5 days ago</span></label><label class="chip"><input type="radio" name="bought" value="7"><span>A week ago</span></label><label class="chip date"><input type="radio" name="bought" value="date"><span>Pick a date</span></label><input type="date" class="pick" aria-label="Date you got it" hidden></div>
+</fieldset>
+<fieldset><legend>Where is it?</legend>
+<div class="chips"><label class="chip"><input type="radio" name="place" value="fridge" checked><span>Fridge</span></label><label class="chip"><input type="radio" name="place" value="freezer"><span>Freezer</span></label><label class="chip"><input type="radio" name="place" value="pantry"><span>Pantry</span></label></div>
+</fieldset>
+<fieldset><legend>Opened?</legend>
+<div class="chips"><label class="chip"><input type="radio" name="opened" value="0" checked><span>Unopened</span></label><label class="chip"><input type="radio" name="opened" value="1"><span>Opened</span></label></div>
+</fieldset>
+<output class="calc-out" aria-live="polite"><strong>Deli ham lasts about 5 days in the fridge, and is best within 3 days.</strong> Choose when you got it to see a date.</output>
+<p class="calc-cta"><a class="button" href="/">Track it and get a reminder in Spoiled</a></p>
+</section>
 <p class="meta">Updated <time datetime="2026-12-11">December 11, 2026</time>. Based on USDA FoodKeeper and FDA guidance.</p>
 
 <h2 id="how-long">Deli Ham storage times</h2>
@@ -126,7 +158,7 @@ h1 { font-size: 26px; }
 <li>Dull, gray, green or iridescent patches</li>
 <li>Puffy or leaking packaging</li>
 </ul>
-<p class="safety"><strong>When in doubt, throw it out.</strong> Storage times are estimates, and a food can spoil sooner if it was left out, kept too warm or handled with dirty hands. Never taste food to check if it is safe. Follow the package label if it says something different.</p>
+<p class="safety"><strong>When in doubt, throw it out.</strong> Storage times are estimates, and a food can spoil sooner if it was left out, kept too warm or handled with dirty hands. USDA advises not leaving perishable food at room temperature for more than 2 hours (1 hour above 90°F). Never taste food to check if it is safe. Follow the package label if it says something different.</p>
 
 <h2 id="store">How to store deli ham so it lasts longer</h2>
 <ul>
@@ -135,17 +167,21 @@ h1 { font-size: 26px; }
 <li>Keep it away from raw meat</li>
 </ul>
 <p>Once opened or sliced, ham spoils faster, so reseal it well and use it soon. Dry-cured types like prosciutto follow the label.</p>
+<div class="mistake">
+<h3>One storage mistake to avoid</h3>
+<p><strong>Leaving sliced ham in the open deli paper.</strong> Loose paper lets air in and the slices dry out and spoil; rewrap tight or seal in a container, and keep it cold.</p>
+</div>
 <p><strong>Use it up:</strong> Dice leftover ham into omelets, fried rice or a pot of bean soup.</p>
+<p><strong>Cook it safely:</strong> Cook it to a safe internal temperature and check with a food thermometer; color is not a reliable test. See <a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart" rel="noopener">USDA's safe minimum temperature chart</a>.</p>
 
 <h2 id="freeze">Can you freeze deli ham?</h2>
 <p><strong>Yes, but the texture changes.</strong> Ham can be frozen but turns watery and a bit dry when thawed. Freeze it in small, well-wrapped portions, thaw in the fridge, and use it in cooked dishes.</p>
 
-<h2 id="recipes">Recipes that use deli ham</h2>
+<h2 id="recipes">Rescue recipes that use deli ham</h2>
 <ul class="recipes">
 <li><strong>Egg Muffin Cups</strong> <span class="soft">25 min · easy</span><br><span class="soft">Eggs baked in a muffin tin with ham, pepper, spinach and cheese. Make twelve on Sunday and reheat them all week or freeze for later.</span></li>
 <li><strong>Ham and Cheese Wraps</strong> <span class="soft">10 min · easy</span><br><span class="soft">Soft tortillas rolled around ham, cheese, lettuce and tomato with a swipe of mustard. A no-cook lunch that packs easily.</span></li>
 <li><strong>Ham and Pea Cream Pasta</strong> <span class="soft">25 min · easy</span><br><span class="soft">A quick creamy pasta with diced ham, sweet peas and parmesan. It is a good way to use up leftover ham, and it is on the table in twenty-five minutes.</span></li>
-<li><strong>Ham and Cheese Croissant Melts</strong> <span class="soft">20 min · easy</span><br><span class="soft">Warm croissants filled with sliced ham, Swiss cheese, tomato and a little mustard, baked until the cheese melts. A quick lunch that feels special.</span></li>
 </ul>
 <p class="soft">These recipes are in the Spoiled app.</p>
 
@@ -164,6 +200,8 @@ h1 { font-size: 26px; }
 <p>Keep it in its sealed package or well wrapped, in the coldest part of the fridge. Use clean hands and utensils when handling it. Keep it away from raw meat.</p>
 <h3>Can you freeze deli ham?</h3>
 <p>Yes, but the texture changes. Ham can be frozen but turns watery and a bit dry when thawed. Freeze it in small, well-wrapped portions, thaw in the fridge, and use it in cooked dishes.</p>
+<h3>What is the most common mistake when storing deli ham?</h3>
+<p>Leaving sliced ham in the open deli paper. Loose paper lets air in and the slices dry out and spoil; rewrap tight or seal in a container, and keep it cold.</p>
 <h3>What changes once deli ham is opened?</h3>
 <p>Once opened or sliced, ham spoils faster, so reseal it well and use it soon. Dry-cured types like prosciutto follow the label.</p>
 
@@ -173,6 +211,7 @@ h1 { font-size: 26px; }
 <li><a href="https://www.foodsafety.gov/keep-food-safe/foodkeeper-app" rel="noopener">USDA FoodKeeper (FoodSafety.gov)</a></li>
 <li><a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/food-product-dating" rel="noopener">USDA FSIS: Food Product Dating</a></li>
 <li><a href="https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely" rel="noopener">FDA: Are You Storing Food Safely?</a></li>
+<li><a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart" rel="noopener">USDA FSIS: Safe Minimum Internal Temperature Chart</a></li>
 </ul>
 </section>
 <p class="meta fine">Storage times are estimates based on USDA FoodKeeper and FDA guidance, not a guarantee that a food is safe. Always check the date on the package. When in doubt, throw it out. <a href="/terms">Terms</a> &middot; Food icons: <a href="/assets/food/LICENSE.md">credits</a></p>
@@ -181,12 +220,12 @@ h1 { font-size: 26px; }
 <section class="related" aria-labelledby="rel-h">
 <h2 id="rel-h">Related foods</h2>
 <ul class="tiles">
-<li><a href="/food/corned-beef/"><img src="/assets/food/corned_beef.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Corned Beef</strong><span>5 days, fridge</span></span></a></li>
-<li><a href="/food/deli-roast-beef/"><img src="/assets/food/deli_roast_beef.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Deli Roast Beef</strong><span>5 days, fridge</span></span></a></li>
-<li><a href="/food/deli-turkey/"><img src="/assets/food/turkey.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Deli Turkey</strong><span>5 days, fridge</span></span></a></li>
-<li><a href="/food/cooked-meat/"><img src="/assets/food/cooked_meat.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Cooked Meat</strong><span>4 days, fridge</span></span></a></li>
-<li><a href="/food/smoked-sausage/"><img src="/assets/food/smoked_sausage.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Smoked Sausage</strong><span>7 days, fridge</span></span></a></li>
-<li><a href="/food/beef-roast/"><img src="/assets/food/beef_roast.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Beef Roast</strong><span>3 days, fridge</span></span></a></li>
+<li><a href="/food/cooked-chicken/"><img src="/assets/food/cooked_chicken.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Cooked Chicken</strong><span>3 days, fridge</span></span></a></li>
+<li><a href="/food/pork-chops/"><img src="/assets/food/pork_chops.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Pork Chops</strong><span>3 days, fridge</span></span></a></li>
+<li><a href="/food/raw-steak/"><img src="/assets/food/steak.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Raw Steak</strong><span>3 days, fridge</span></span></a></li>
+<li><a href="/food/rotisserie-chicken/"><img src="/assets/food/rotisserie_chicken.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Rotisserie Chicken</strong><span>3 days, fridge</span></span></a></li>
+<li><a href="/food/fresh-sausage/"><img src="/assets/food/sausage.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Fresh Sausage</strong><span>2 days, fridge</span></span></a></li>
+<li><a href="/food/ground-beef/"><img src="/assets/food/ground_beef.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Ground Beef</strong><span>2 days, fridge</span></span></a></li>
 </ul>
 </section>
 </main>

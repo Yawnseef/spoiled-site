@@ -1,11 +1,14 @@
-// Builds the food storage guide: food/<slug>/index.html for every catalog food, food/index.html and llms.txt, then
-// runs scripts/sitemap.mjs. Usage: node scripts/build-food-pages.mjs
+// Builds the food storage guide: food/<slug>/index.html for each food in the current batch, food/index.html and
+// llms.txt, then runs scripts/sitemap.mjs. Usage: node scripts/build-food-pages.mjs
 //
 // Inputs (all in this repo):
 //   food-data/catalog.json, recipes.json  app data, refreshed by scripts/sync-food-data.mjs (never edit by hand)
 //   food-data/notes/*.json                 plain-word notes per food (spoil signs, storage, freezing). No numbers.
 //   food-data/page-names.json              the page name per food (H1, title, URL). Missing keys use the app's shortName.
-//   food-data/config.json                  site URL, App Store link, first publish date
+//   food-data/mistakes.json                one storage mistake to avoid per food. No numbers.
+//   food-data/pilot.json                   the foods in batch 1, and recipe stand-ins for foods with no recipe
+//   food-data/videos.json                  optional short video per food (empty until videos exist)
+//   food-data/config.json                  site URL, App Store id/link, batch ("pilot" or "all"), first publish date
 // Every number on a page comes from the catalog. Where the catalog has none, the page says "Varies".
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -18,10 +21,18 @@ const config = readJson('food-data/config.json');
 const { foods, commit, commitDate } = readJson('food-data/catalog.json');
 const { recipes } = readJson('food-data/recipes.json');
 const pageNames = readJson('food-data/page-names.json');
+const mistakes = readJson('food-data/mistakes.json');
+const pilot = readJson('food-data/pilot.json');
+const videos = readJson('food-data/videos.json');
+const KEEP_COLD = new Set(readJson('food-data/keep-cold.json').foods);
 const notes = Object.assign({}, ...readdirSync(join(root, 'food-data/notes')).filter((f) => f.endsWith('.json'))
   .map((f) => readJson(`food-data/notes/${f}`)));
 
 const SITE = config.siteUrl.replace(/\/$/, '');
+const BATCH = config.batch === 'all' ? null : new Set(pilot.foods);
+// One value to fill once the app is live: the App Store id. It turns on Safari's Smart App Banner and the store links.
+const APP_ID = String(config.appStoreId || '').trim();
+const STORE_URL = config.appStoreUrl || (APP_ID ? `https://apps.apple.com/app/id${APP_ID}` : '');
 const MODIFIED = commitDate || config.published;
 const CSS = readFileSync(join(root, 'scripts/food.css'), 'utf8').replace(/\s*\n\s*/g, '\n').trim();
 
@@ -58,20 +69,29 @@ function span(d) {
 
 // ── Model ───────────────────────────────────────────────────────────────────
 const PERISHABLE = new Set(['dairy', 'eggs', 'meat', 'seafood', 'other']);
+/** Must stay refrigerated: perishable groups, plus cut or bagged produce and fresh-made foods (food-data/keep-cold.json). */
+const COLD = (f) => PERISHABLE.has(f.category) || KEEP_COLD.has(f.key);
+/** Fresh produce: "opened" means cut, and cut produce goes sooner than the catalog's whole-food time. */
+const FRESH = (f) => ['produce', 'herbs'].includes(f.category);
+/** Pages that get the food-thermometer line and USDA's temperature chart. */
+const COOK = (f) => ['meat', 'seafood', 'eggs'].includes(f.category) || ['cooked_chicken', 'rotisserie_chicken', 'prepared_meals', 'cooked_meat'].includes(f.key);
+const REHEAT = (f) => /cooked|rotisserie|prepared/.test(f.key);
 const SEALED = (f) => f.storage === 'pantry' && !['produce', 'herbs', 'bakery'].includes(f.category);
 
-const pages = foods.map((f) => {
+// allPages: every catalog food (for comparisons and recipe families). pages: the ones built in this batch.
+const allPages = foods.map((f) => {
   const name = pageNames[f.key] ?? f.shortName;
   const n = notes[f.key];
   if (!n) throw new Error(`no notes for ${f.key}: add them to food-data/notes/`);
-  return { ...f, name, low: lower(name), slug: slugify(name), many: plural(name), n, url: `${SITE}/food/${slugify(name)}/` };
+  return { ...f, name, low: lower(name), slug: slugify(name), many: plural(name), n, mistake: mistakes[f.key] ?? null,
+    video: videos[f.key] ?? null, url: `${SITE}/food/${slugify(name)}/` };
 });
+const pages = allPages.filter((p) => !BATCH || BATCH.has(p.key));
 const bySlug = new Map();
-for (const p of pages) {
+for (const p of allPages) {
   if (bySlug.has(p.slug)) throw new Error(`two foods share the URL /food/${p.slug}/: ${bySlug.get(p.slug).key}, ${p.key}`);
   bySlug.set(p.slug, p);
 }
-const byKey = new Map(pages.map((p) => [p.key, p]));
 
 const verb = (p, one, many) => (p.many ? many : one);
 function answer(p) {
@@ -83,7 +103,7 @@ function answer(p) {
 
 function rows(p) {
   const v = p.n.freeze.verdict;
-  const main = { time: span(p.shelfLifeDays), note: `Best within ${span(p.primeDays)}${SEALED(p) ? ' (unopened)' : ''}` };
+  const main = { time: span(p.shelfLifeDays), note: `Best within ${span(p.primeDays)}${SEALED(p) ? ' (unopened)' : FRESH(p) ? '. Once cut, use it sooner' : ''}` };
   const out = {};
   out[p.storage] = main;
   if (p.storage !== 'freezer') {
@@ -99,7 +119,7 @@ function rows(p) {
       : { time: 'Varies', note: 'Not needed for most' };
   }
   if (p.storage !== 'pantry') {
-    out.pantry = PERISHABLE.has(p.category) || p.storage === 'freezer'
+    out.pantry = COLD(p) || p.storage === 'freezer'
       ? { time: 'Keep it cold', note: 'Do not store at room temperature' }
       : { time: 'Varies', note: 'Not the best place for it' };
   }
@@ -110,7 +130,7 @@ const FREEZE_ANSWER = { yes: 'Yes.', texture: 'Yes, but the texture changes.', n
   frozen: 'Yes, it is sold frozen.', 'not-needed': 'There is no need.' };
 
 function compare(p) {
-  const same = pages.filter((q) => q.category === p.category && q.key !== p.key);
+  const same = allPages.filter((q) => q.category === p.category && q.key !== p.key);
   if (same.length < 3) return null;
   const shorter = same.filter((q) => q.shelfLifeDays < p.shelfLifeDays).length;
   const share = shorter / same.length;
@@ -132,9 +152,10 @@ function recipesFor(p) {
   const uses = (x, key) => x.ings.some((i) => i.key === key && fits(p, i));
   const direct = recipeUses.filter((x) => uses(x, p.key)).sort(pop);
   if (direct.length >= 3) return { kind: 'direct', list: direct.slice(0, 5) };
-  const fam = new Set(pages.filter((q) => q.key !== p.key && ((p.family && (q.family === p.family || q.key === p.family))
+  const fam = new Set(allPages.filter((q) => q.key !== p.key && ((p.family && (q.family === p.family || q.key === p.family))
     || q.family === p.key)).map((q) => q.key));
   if (p.family) fam.add(p.family);
+  for (const k of pilot.recipeAliases?.[p.key] ?? []) fam.add(k);
   const near = recipeUses.filter((x) => !direct.includes(x) && [...fam].some((k) => uses(x, k))).sort(pop);
   const list = [...direct, ...near].slice(0, 5);
   return { kind: near.length && list.length > direct.length ? (direct.length ? 'mixed' : 'family') : 'direct', list };
@@ -152,7 +173,7 @@ function related(p) {
 
 // ── HTML ────────────────────────────────────────────────────────────────────
 const FONT = '/assets/fonts/outfit-400regular.woff2';
-function head({ title, description, url, image, type = 'article', jsonld }) {
+function head({ title, description, url, image, type = 'article', jsonld, scripts = '' }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -179,7 +200,7 @@ function head({ title, description, url, image, type = 'article', jsonld }) {
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${image}">
-<style>${CSS}</style>
+${APP_ID ? `<meta name="apple-itunes-app" content="app-id=${esc(APP_ID)}, app-argument=${url}">\n` : ''}${scripts}<style>${CSS}</style>
 <script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>
 </head>
 <body>
@@ -210,8 +231,8 @@ const FOOT = `<footer class="site">
 `;
 
 function cta(p) {
-  const url = config.appStoreUrl || '/';
-  const label = config.appStoreUrl ? 'Download on the App Store' : 'Coming soon to the App Store';
+  const url = STORE_URL || '/';
+  const label = STORE_URL ? 'Download on the App Store' : 'Coming soon to the App Store';
   const what = p ? `Scan your grocery receipt and Spoiled adds ${p.low} to your fridge, freezer or pantry by itself, then reminds you before ${verb(p, 'it goes', 'they go')} bad.`
     : 'Scan your grocery receipt and Spoiled fills your fridge, freezer and pantry by itself, then reminds you before food goes bad.';
   return `<section class="cta" aria-labelledby="cta-h">
@@ -222,6 +243,7 @@ function cta(p) {
 `;
 }
 
+const TEMP_CHART = 'https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart';
 const SOURCES = `<section aria-labelledby="src-h">
 <h2 id="src-h">Sources</h2>
 <ul class="sources">
@@ -231,6 +253,51 @@ const SOURCES = `<section aria-labelledby="src-h">
 </ul>
 </section>
 `;
+
+// "Is it still good?" calculator. The page works without JavaScript (the answer box says the same thing in words);
+// /assets/js/food-calc.js turns the choices into dates. It only ever uses the catalog's two numbers for the food's own
+// storage place; every other place gets words, not a made-up number.
+const CHIPS = [[0, 'Today'], [1, 'Yesterday'], [2, '2 days ago'], [3, '3 days ago'], [5, '5 days ago'], [7, 'A week ago'],
+  [14, '2 weeks ago'], [30, 'A month ago'], [90, '3 months ago'], [180, '6 months ago']];
+function chipsFor(days) {
+  const want = days <= 14 ? [0, 1, 2, 3, 5, 7] : days <= 60 ? [0, 3, 7, 14, 30] : [0, 7, 30, 90, 180];
+  return CHIPS.filter(([d]) => want.includes(d));
+}
+function calcSection(p) {
+  const id = (s) => `calc-${s}`;
+  const radio = (name, value, label, checked) => `<label class="chip"><input type="radio" name="${name}" value="${value}"${checked ? ' checked' : ''}><span>${esc(label)}</span></label>`;
+  const verbNoun = ['meat', 'seafood', 'other'].includes(p.category) ? 'buy or cook' : 'buy';
+  return `<section class="calc" id="still-good" aria-labelledby="${id('h')}" data-shelf="${p.shelfLifeDays}" data-prime="${p.primeDays}" data-place="${p.storage}" data-freeze="${p.n.freeze.verdict}" data-sealed="${SEALED(p) ? 1 : 0}" data-cold="${COLD(p) ? 1 : 0}" data-fresh="${FRESH(p) ? 1 : 0}" data-opened="${esc(p.n.opened ?? '')}" data-name="${esc(p.low)}" data-many="${p.many ? 1 : 0}">
+<h2 id="${id('h')}">Is it still good?</h2>
+<fieldset><legend>When did you ${verbNoun} ${verb(p, 'it', 'them')}?</legend>
+<div class="chips">${chipsFor(p.shelfLifeDays).map(([d, l], i) => radio('bought', d, l, i === 0)).join('')}<label class="chip date"><input type="radio" name="bought" value="date"><span>Pick a date</span></label><input type="date" class="pick" aria-label="Date you got it" hidden></div>
+</fieldset>
+<fieldset><legend>Where ${verb(p, 'is it', 'are they')}?</legend>
+<div class="chips">${['fridge', 'freezer', 'pantry'].map((k) => radio('place', k, cap(k), k === p.storage)).join('')}</div>
+</fieldset>
+<fieldset><legend>${FRESH(p) ? 'Whole or cut?' : 'Opened?'}</legend>
+<div class="chips">${radio('opened', 0, FRESH(p) ? 'Whole' : 'Unopened', true)}${radio('opened', 1, FRESH(p) ? 'Cut' : 'Opened', false)}</div>
+</fieldset>
+<output class="calc-out" aria-live="polite"><strong>${esc(answer(p))}</strong> Choose when you got ${verb(p, 'it', 'them')} to see a date.</output>
+<p class="calc-cta"><a class="button" href="${STORE_URL || '/'}">Track ${verb(p, 'it', 'them')} and get a reminder in Spoiled</a></p>
+</section>
+`;
+}
+
+// Optional short video (food-data/videos.json). Self-hosted mp4 only, so the page makes no third-party request.
+function videoSection(p) {
+  const v = p.video;
+  if (!v?.src) return '';
+  return `<section class="video" aria-labelledby="vid-h">
+<h2 id="vid-h">${esc(v.title || `${p.name} in under a minute`)}</h2>
+<video controls preload="none" playsinline width="${v.width || 360}" height="${v.height || 640}"${v.poster ? ` poster="${esc(v.poster)}"` : ''}><source src="${esc(v.src)}" type="video/mp4"></video>
+${v.description ? `<p class="soft">${esc(v.description)}</p>` : ''}
+</section>
+`;
+}
+const videoLd = (p) => (p.video?.src ? [{ '@type': 'VideoObject', name: p.video.title || `${p.name} in under a minute`,
+  description: p.video.description || answer(p), thumbnailUrl: `${SITE}${p.video.poster || `/assets/food/${p.art}.webp`}`,
+  uploadDate: p.video.uploadDate || MODIFIED, contentUrl: `${SITE}${p.video.src}`, ...(p.video.duration ? { duration: p.video.duration } : {}) }] : []);
 
 function foodPage(p) {
   const ans = answer(p);
@@ -252,6 +319,7 @@ function foodPage(p) {
     [`How can you tell if ${p.low} ${verb(p, 'has', 'have')} gone bad?`, `Throw ${it} out if you notice any of these: ${n.signs.map((s) => s.replace(/\.$/, '').toLowerCase()).join('; ')}.`],
     [`How should you store ${p.low}?`, n.store.map((s) => s.replace(/\.?$/, '.')).join(' ')],
     [freezeQ, freezeA],
+    ...(p.mistake ? [[`What is the most common mistake when storing ${p.low}?`, `${p.mistake.mistake.replace(/\.?$/, '.')} ${p.mistake.why}`]] : []),
     ...(n.opened ? [[`What changes once ${p.low} ${verb(p, 'is', 'are')} opened?`, n.opened]] : []),
   ];
   const jsonld = {
@@ -268,12 +336,13 @@ function foodPage(p) {
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
         { '@type': 'ListItem', position: 2, name: 'Food storage guide', item: `${SITE}/food/` },
         { '@type': 'ListItem', position: 3, name: p.name, item: p.url }] },
+      ...videoLd(p),
     ],
   };
-  const recHead = rec.kind === 'direct' ? `Recipes that use ${esc(p.low)}`
-    : rec.kind === 'family' ? `Recipes with foods like ${esc(p.low)}` : `Recipes with ${esc(p.low)} and similar foods`;
+  const recHead = rec.kind === 'direct' ? `Rescue recipes that use ${esc(p.low)}`
+    : rec.kind === 'family' ? `Rescue recipes with foods like ${esc(p.low)}` : `Rescue recipes with ${esc(p.low)} and similar foods`;
 
-  return `${head({ title, description, url: p.url, image: img, jsonld })}<main id="main">
+  return `${head({ title, description, url: p.url, image: img, jsonld, scripts: '<script src="/assets/js/food-calc.js" defer></script>\n' })}<main id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><ol>
 <li><a href="/">Home</a></li>
 <li><a href="/food/">Food storage guide</a></li>
@@ -285,7 +354,7 @@ ${CAT[p.category] === p.name ? '' : `<li><a href="/food/#${p.category}">${esc(CA
 <h1>${esc(cap(h1))}</h1>
 </div>
 <p class="answer"><strong>${esc(ans)}</strong> ${esc(n.about)}</p>
-<p class="meta">Updated <time datetime="${MODIFIED}">${new Date(`${MODIFIED}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time>. Based on USDA FoodKeeper and FDA guidance.</p>
+${calcSection(p)}<p class="meta">Updated <time datetime="${MODIFIED}">${new Date(`${MODIFIED}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time>. Based on USDA FoodKeeper and FDA guidance.</p>
 
 <h2 id="how-long">${esc(p.name)} storage times</h2>
 <div class="table"><table>
@@ -300,20 +369,24 @@ ${cmp ? `<p>${esc(cmp)}</p>\n` : ''}
 <ul>
 ${n.signs.map((s) => `<li>${esc(s)}</li>`).join('\n')}
 </ul>
-<p class="safety"><strong>When in doubt, throw it out.</strong> Storage times are estimates, and a food can spoil sooner if it was left out, kept too warm or handled with dirty hands. Never taste food to check if it is safe. Follow the package label if it says something different.</p>
+<p class="safety"><strong>When in doubt, throw it out.</strong> Storage times are estimates, and a food can spoil sooner if it was left out, kept too warm or handled with dirty hands.${COLD(p) ? ' USDA advises not leaving perishable food at room temperature for more than 2 hours (1 hour above 90°F).' : ''} Never taste food to check if it is safe. Follow the package label if it says something different.</p>
 
 <h2 id="store">How to store ${esc(p.low)} so ${verb(p, 'it lasts', 'they last')} longer</h2>
 <ul>
 ${n.store.map((s) => `<li>${esc(s)}</li>`).join('\n')}
 </ul>
-${n.opened ? `<p>${esc(n.opened)}</p>\n` : ''}<p><strong>Use it up:</strong> ${esc(p.rescueTip)}</p>
-
+${n.opened ? `<p>${esc(n.opened)}</p>\n` : ''}${p.mistake ? `<div class="mistake">
+<h3>One storage mistake to avoid</h3>
+<p><strong>${esc(p.mistake.mistake.replace(/\.?$/, '.'))}</strong> ${esc(p.mistake.why)}</p>
+</div>
+` : ''}<p><strong>Use it up:</strong> ${esc(p.rescueTip)}</p>
+${COOK(p) ? `<p><strong>Cook it safely:</strong> ${REHEAT(p) ? 'Reheat leftovers' : `Cook ${verb(p, 'it', 'them')}`} to a safe internal temperature and check with a food thermometer; color is not a reliable test. See <a href="${TEMP_CHART}" rel="noopener">USDA's safe minimum temperature chart</a>.</p>\n` : ''}${videoSection(p)}
 <h2 id="freeze">${esc(freezeQ.replace(/^./, (c) => c.toUpperCase()))}</h2>
 <p><strong>${esc(FREEZE_ANSWER[n.freeze.verdict])}</strong> ${esc(n.freeze.text)}</p>
 
 ${rec.list.length ? `<h2 id="recipes">${recHead}</h2>
 <ul class="recipes">
-${rec.list.map(({ r }) => `<li><strong>${esc(r.title)}</strong> <span class="soft">${r.minutes} min${r.difficulty ? ` · ${esc(r.difficulty)}` : ''}</span><br><span class="soft">${esc(r.description)}</span></li>`).join('\n')}
+${rec.list.slice(0, 3).map(({ r }) => `<li><strong>${esc(r.title)}</strong> <span class="soft">${r.minutes} min${r.difficulty ? ` · ${esc(r.difficulty)}` : ''}</span><br><span class="soft">${esc(r.description)}</span></li>`).join('\n')}
 </ul>
 <p class="soft">These recipes are in the Spoiled app.</p>
 ` : ''}
@@ -321,7 +394,7 @@ ${cta(p)}
 <h2 id="faq">Questions people ask</h2>
 ${faq.map(([q, a]) => `<h3>${esc(cap(q))}</h3>\n<p>${esc(a)}</p>`).join('\n')}
 
-${SOURCES}${NOTE}</article>
+${COOK(p) ? SOURCES.replace('</ul>', `<li><a href="${TEMP_CHART}" rel="noopener">USDA FSIS: Safe Minimum Internal Temperature Chart</a></li>\n</ul>`) : SOURCES}${NOTE}</article>
 
 ${rel.length ? `<section class="related" aria-labelledby="rel-h">
 <h2 id="rel-h">Related foods</h2>
@@ -376,6 +449,13 @@ ${FOOT}`;
 }
 
 // ── Write ───────────────────────────────────────────────────────────────────
+// A page must carry real, food-specific data: table, spoil signs, one storage mistake and at least 2 rescue recipes.
+const thin = pages.filter((p) => !p.mistake || recipesFor(p).list.length < 2).map((p) => p.key);
+if (thin.length) {
+  const msg = `missing a storage mistake or 2 recipes: ${thin.join(', ')}`;
+  if (BATCH) throw new Error(msg);
+  console.warn(`warning: ${thin.length} pages ${msg}`);
+}
 rmSync(join(root, 'food'), { recursive: true, force: true });
 for (const p of pages) {
   mkdirSync(join(root, 'food', p.slug), { recursive: true });

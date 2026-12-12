@@ -24,6 +24,7 @@
 <meta name="twitter:title" content="How long do carrots last in the fridge? | Spoiled">
 <meta name="twitter:description" content="Carrots last about 24 days in the fridge, and are best within 18 days. How to tell if they have gone bad, how to store them, and whether you can freeze them.">
 <meta name="twitter:image" content="https://tryspoiled.com/assets/food/carrot.webp">
+<script src="/assets/js/food-calc.js" defer></script>
 <style>/* Food guide styles, inlined after /style.css (which holds the palettes, header and footer). */
 @font-face { font-family: Outfit; font-weight: 400; font-display: swap; src: url(/assets/fonts/outfit-400regular.woff2) format("woff2"); }
 @font-face { font-family: Outfit; font-weight: 600; font-display: swap; src: url(/assets/fonts/outfit-600semibold.woff2) format("woff2"); }
@@ -73,13 +74,30 @@ tr.main td:nth-child(2) { font-weight: 600; }
 .card .tiles a { background: var(--bg); }
 .jump ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
 .jump a { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 15px; text-decoration: none; }
+.calc { background: var(--note); border: 1px solid var(--line); border-radius: 22px; padding: 6px 18px 16px; margin: 16px 0 0; }
+.calc h2 { border: 0; padding-top: 10px; margin: 0 0 6px; }
+.calc fieldset { border: 0; padding: 0; margin: 0 0 10px; }
+.calc legend { font-weight: 600; font-size: 15.5px; padding: 0; margin-bottom: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; }
+.chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.chip span { display: inline-block; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 8px 14px; font-size: 15px; line-height: 1.2; min-height: 36px; }
+.chip input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.chip input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pick { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 6px 10px; min-height: 36px; }
+.calc-out { display: block; background: var(--surface); border-radius: 16px; padding: 12px 14px; margin-top: 4px; font-size: 17px; }
+.calc-out strong { font-weight: 600; }
+.calc-cta { margin: 12px 0 0; }
+.mistake { border-left: 4px solid var(--accent); padding: 2px 0 2px 14px; margin: 14px 0; }
+.mistake h3 { margin-top: 0; }
+.video video { width: 100%; max-width: 360px; height: auto; border-radius: 18px; background: #000; }
 @media (max-width: 560px) {
 .card { padding: 20px 16px 24px; border-radius: 22px; }
 .hero { grid-template-columns: 76px 1fr; gap: 14px; margin-bottom: 12px; }
 .hero img { width: 76px; height: 76px; }
 h1 { font-size: 26px; }
 }</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tryspoiled.com/food/carrots/#article","headline":"How long do carrots last in the fridge?","description":"Carrots last about 24 days in the fridge, and are best within 18 days. How to tell if they have gone bad, how to store them, and whether you can freeze them.","image":"https://tryspoiled.com/assets/food/carrot.webp","inLanguage":"en-US","datePublished":"2026-12-11","dateModified":"2026-12-11","mainEntityOfPage":"https://tryspoiled.com/food/carrots/","about":{"@type":"Thing","name":"Carrots"},"author":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/"},"publisher":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/","logo":{"@type":"ImageObject","url":"https://tryspoiled.com/favicon.svg"}},"citation":["https://www.foodsafety.gov/keep-food-safe/foodkeeper-app","https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely"]},{"@type":"FAQPage","@id":"https://tryspoiled.com/food/carrots/#faq","mainEntity":[{"@type":"Question","name":"How long do carrots last?","acceptedAnswer":{"@type":"Answer","text":"Carrots last about 24 days in the fridge, and are best within 18 days. These are estimates based on USDA FoodKeeper and FDA guidance. When in doubt, throw it out."}},{"@type":"Question","name":"How can you tell if carrots have gone bad?","acceptedAnswer":{"@type":"Answer","text":"Throw them out if you notice any of these: slimy or mushy texture; black, soft or moldy spots; white, dry film that is hard and peels away (just dry, often fine to peel); sour or musty smell."}},{"@type":"Question","name":"How should you store carrots?","acceptedAnswer":{"@type":"Answer","text":"Trim any green tops and store in the crisper drawer. Store them dry in a bag, or peeled carrots fully covered in water in a sealed container, changing the water often. Keep them away from apples and other ripening fruit, which can make them bitter."}},{"@type":"Question","name":"Can you freeze carrots?","acceptedAnswer":{"@type":"Answer","text":"Yes, but the texture changes. Carrots freeze well if blanched first, though they go soft when thawed. Use them in soups, stews and stir-fries."}},{"@type":"Question","name":"What changes once carrots are opened?","acceptedAnswer":{"@type":"Answer","text":"Peeled or baby carrots in an open bag should be kept dry or in fresh water and used sooner."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tryspoiled.com/"},{"@type":"ListItem","position":2,"name":"Food storage guide","item":"https://tryspoiled.com/food/"},{"@type":"ListItem","position":3,"name":"Carrots","item":"https://tryspoiled.com/food/carrots/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tryspoiled.com/food/carrots/#article","headline":"How long do carrots last in the fridge?","description":"Carrots last about 24 days in the fridge, and are best within 18 days. How to tell if they have gone bad, how to store them, and whether you can freeze them.","image":"https://tryspoiled.com/assets/food/carrot.webp","inLanguage":"en-US","datePublished":"2026-12-11","dateModified":"2026-12-11","mainEntityOfPage":"https://tryspoiled.com/food/carrots/","about":{"@type":"Thing","name":"Carrots"},"author":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/"},"publisher":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/","logo":{"@type":"ImageObject","url":"https://tryspoiled.com/favicon.svg"}},"citation":["https://www.foodsafety.gov/keep-food-safe/foodkeeper-app","https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely"]},{"@type":"FAQPage","@id":"https://tryspoiled.com/food/carrots/#faq","mainEntity":[{"@type":"Question","name":"How long do carrots last?","acceptedAnswer":{"@type":"Answer","text":"Carrots last about 24 days in the fridge, and are best within 18 days. These are estimates based on USDA FoodKeeper and FDA guidance. When in doubt, throw it out."}},{"@type":"Question","name":"How can you tell if carrots have gone bad?","acceptedAnswer":{"@type":"Answer","text":"Throw them out if you notice any of these: slimy or mushy texture; black, soft or moldy spots; white, dry film that is hard and peels away (just dry, often fine to peel); sour or musty smell."}},{"@type":"Question","name":"How should you store carrots?","acceptedAnswer":{"@type":"Answer","text":"Trim any green tops and store in the crisper drawer. Store them dry in a bag, or peeled carrots fully covered in water in a sealed container, changing the water often. Keep them away from apples and other ripening fruit, which can make them bitter."}},{"@type":"Question","name":"Can you freeze carrots?","acceptedAnswer":{"@type":"Answer","text":"Yes, but the texture changes. Carrots freeze well if blanched first, though they go soft when thawed. Use them in soups, stews and stir-fries."}},{"@type":"Question","name":"What is the most common mistake when storing carrots?","acceptedAnswer":{"@type":"Answer","text":"Leaving the leafy tops on. Tops pull moisture out of the roots and leave them limp; cut the greens off before storing and keep roots dry or in clean water."}},{"@type":"Question","name":"What changes once carrots are opened?","acceptedAnswer":{"@type":"Answer","text":"Peeled or baby carrots in an open bag should be kept dry or in fresh water and used sooner."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tryspoiled.com/"},{"@type":"ListItem","position":2,"name":"Food storage guide","item":"https://tryspoiled.com/food/"},{"@type":"ListItem","position":3,"name":"Carrots","item":"https://tryspoiled.com/food/carrots/"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -105,6 +123,20 @@ h1 { font-size: 26px; }
 <h1>How long do carrots last in the fridge?</h1>
 </div>
 <p class="answer"><strong>Carrots last about 24 days in the fridge, and are best within 18 days.</strong> Carrots keep for a long time, but they go bendy and dry, and can turn slimy if stored wet.</p>
+<section class="calc" id="still-good" aria-labelledby="calc-h" data-shelf="24" data-prime="18" data-place="fridge" data-freeze="texture" data-sealed="0" data-cold="0" data-fresh="1" data-opened="Peeled or baby carrots in an open bag should be kept dry or in fresh water and used sooner." data-name="carrots" data-many="1">
+<h2 id="calc-h">Is it still good?</h2>
+<fieldset><legend>When did you buy them?</legend>
+<div class="chips"><label class="chip"><input type="radio" name="bought" value="0" checked><span>Today</span></label><label class="chip"><input type="radio" name="bought" value="3"><span>3 days ago</span></label><label class="chip"><input type="radio" name="bought" value="7"><span>A week ago</span></label><label class="chip"><input type="radio" name="bought" value="14"><span>2 weeks ago</span></label><label class="chip"><input type="radio" name="bought" value="30"><span>A month ago</span></label><label class="chip date"><input type="radio" name="bought" value="date"><span>Pick a date</span></label><input type="date" class="pick" aria-label="Date you got it" hidden></div>
+</fieldset>
+<fieldset><legend>Where are they?</legend>
+<div class="chips"><label class="chip"><input type="radio" name="place" value="fridge" checked><span>Fridge</span></label><label class="chip"><input type="radio" name="place" value="freezer"><span>Freezer</span></label><label class="chip"><input type="radio" name="place" value="pantry"><span>Pantry</span></label></div>
+</fieldset>
+<fieldset><legend>Whole or cut?</legend>
+<div class="chips"><label class="chip"><input type="radio" name="opened" value="0" checked><span>Whole</span></label><label class="chip"><input type="radio" name="opened" value="1"><span>Cut</span></label></div>
+</fieldset>
+<output class="calc-out" aria-live="polite"><strong>Carrots last about 24 days in the fridge, and are best within 18 days.</strong> Choose when you got them to see a date.</output>
+<p class="calc-cta"><a class="button" href="/">Track them and get a reminder in Spoiled</a></p>
+</section>
 <p class="meta">Updated <time datetime="2026-12-11">December 11, 2026</time>. Based on USDA FoodKeeper and FDA guidance.</p>
 
 <h2 id="how-long">Carrots storage times</h2>
@@ -112,7 +144,7 @@ h1 { font-size: 26px; }
 <caption>How long carrots keep in each place</caption>
 <thead><tr><th scope="col">Where</th><th scope="col">How long</th><th scope="col">Notes</th></tr></thead>
 <tbody>
-<tr class="main"><th scope="row">Fridge</th><td>24 days</td><td>Best within 18 days</td></tr>
+<tr class="main"><th scope="row">Fridge</th><td>24 days</td><td>Best within 18 days. Once cut, use it sooner</td></tr>
 <tr><th scope="row">Freezer</th><td>Varies</td><td>Safe to freeze, but the texture changes</td></tr>
 <tr><th scope="row">Pantry</th><td>Varies</td><td>Not the best place for it</td></tr>
 </tbody>
@@ -135,18 +167,20 @@ h1 { font-size: 26px; }
 <li>Keep them away from apples and other ripening fruit, which can make them bitter</li>
 </ul>
 <p>Peeled or baby carrots in an open bag should be kept dry or in fresh water and used sooner.</p>
+<div class="mistake">
+<h3>One storage mistake to avoid</h3>
+<p><strong>Leaving the leafy tops on.</strong> Tops pull moisture out of the roots and leave them limp; cut the greens off before storing and keep roots dry or in clean water.</p>
+</div>
 <p><strong>Use it up:</strong> Bendy carrots still make great soup, stir-fries and roasted carrots.</p>
 
 <h2 id="freeze">Can you freeze carrots?</h2>
 <p><strong>Yes, but the texture changes.</strong> Carrots freeze well if blanched first, though they go soft when thawed. Use them in soups, stews and stir-fries.</p>
 
-<h2 id="recipes">Recipes that use carrots</h2>
+<h2 id="recipes">Rescue recipes that use carrots</h2>
 <ul class="recipes">
 <li><strong>Teriyaki Chicken Stir-Fry</strong> <span class="soft">25 min · easy</span><br><span class="soft">Juicy chicken and crisp-tender broccoli tossed in a quick homemade teriyaki glaze, faster than takeout.</span></li>
 <li><strong>Weeknight Meat Sauce Spaghetti</strong> <span class="soft">35 min · easy</span><br><span class="soft">A rich, slow-tasting meat sauce built from ground beef, carrot and crushed tomatoes in about thirty-five minutes, tossed with spaghetti and parmesan.</span></li>
 <li><strong>Classic Chicken Noodle Soup</strong> <span class="soft">40 min · easy</span><br><span class="soft">The soup everyone wants when they feel under the weather: a clear, savory broth with tender chicken, vegetables and soft noodles.</span></li>
-<li><strong>Egg Fried Rice</strong> <span class="soft">15 min · easy</span><br><span class="soft">Day-old rice, a few eggs and whatever vegetables are left, tossed in a hot pan with soy sauce. Faster than ordering in.</span></li>
-<li><strong>Shrimp Fried Rice</strong> <span class="soft">20 min · easy</span><br><span class="soft">Cold rice fried hot with shrimp, scrambled egg, peas and soy sauce. A better answer to takeout, ready in twenty minutes.</span></li>
 </ul>
 <p class="soft">These recipes are in the Spoiled app.</p>
 
@@ -165,6 +199,8 @@ h1 { font-size: 26px; }
 <p>Trim any green tops and store in the crisper drawer. Store them dry in a bag, or peeled carrots fully covered in water in a sealed container, changing the water often. Keep them away from apples and other ripening fruit, which can make them bitter.</p>
 <h3>Can you freeze carrots?</h3>
 <p>Yes, but the texture changes. Carrots freeze well if blanched first, though they go soft when thawed. Use them in soups, stews and stir-fries.</p>
+<h3>What is the most common mistake when storing carrots?</h3>
+<p>Leaving the leafy tops on. Tops pull moisture out of the roots and leave them limp; cut the greens off before storing and keep roots dry or in clean water.</p>
 <h3>What changes once carrots are opened?</h3>
 <p>Peeled or baby carrots in an open bag should be kept dry or in fresh water and used sooner.</p>
 
@@ -185,9 +221,9 @@ h1 { font-size: 26px; }
 <li><a href="/food/cabbage/"><img src="/assets/food/cabbage.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Cabbage</strong><span>3 weeks, fridge</span></span></a></li>
 <li><a href="/food/fresh-ginger/"><img src="/assets/food/ginger.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Fresh Ginger</strong><span>3 weeks, fridge</span></span></a></li>
 <li><a href="/food/lemons/"><img src="/assets/food/lemon.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Lemons</strong><span>3 weeks, fridge</span></span></a></li>
-<li><a href="/food/oranges/"><img src="/assets/food/orange.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Oranges</strong><span>3 weeks, fridge</span></span></a></li>
-<li><a href="/food/fresh-cranberries/"><img src="/assets/food/cranberries.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Fresh Cranberries</strong><span>4 weeks, fridge</span></span></a></li>
 <li><a href="/food/sweet-potatoes/"><img src="/assets/food/sweet_potato.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Sweet Potatoes</strong><span>4 weeks, pantry</span></span></a></li>
+<li><a href="/food/apples/"><img src="/assets/food/apple.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Apples</strong><span>30 days, fridge</span></span></a></li>
+<li><a href="/food/onions/"><img src="/assets/food/onion.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Onions</strong><span>30 days, pantry</span></span></a></li>
 </ul>
 </section>
 </main>

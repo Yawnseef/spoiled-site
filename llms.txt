@@ -1,6 +1,6 @@
 # Spoiled
 
-> Spoiled is an iPhone app that scans grocery receipts, tracks what is in your fridge, freezer and pantry, and reminds you before food goes bad. This site has a free food storage guide: how long 292 everyday foods last, how to tell when they have gone bad, how to store them, and whether they freeze.
+> Spoiled is an iPhone app that scans grocery receipts, tracks what is in your fridge, freezer and pantry, and reminds you before food goes bad. This site has a free food storage guide: how long 70 everyday foods last, how to tell when they have gone bad, how to store them, and whether they freeze.
 
 Storage times are estimates based on USDA FoodKeeper and FDA guidance. They are not a guarantee that a food is safe: when in doubt, throw it out. Each page gives the time for the place the food is usually kept; "Varies" means we do not give a number for that place.
 
@@ -11,65 +11,29 @@ Storage times are estimates based on USDA FoodKeeper and FDA guidance. They are 
 ### Fruits and vegetables
 
 - [Apples](https://tryspoiled.com/food/apples/): Apples last about 30 days in the fridge, and are best within 3 weeks.
-- [Artichokes](https://tryspoiled.com/food/artichokes/): Artichokes last about 7 days in the fridge, and are best within 5 days.
 - [Arugula](https://tryspoiled.com/food/arugula/): Arugula lasts about 3 days in the fridge, and is best within 2 days.
-- [Asparagus](https://tryspoiled.com/food/asparagus/): Asparagus lasts about 5 days in the fridge, and is best within 3 days.
 - [Avocados](https://tryspoiled.com/food/avocados/): Avocados last about 5 days in the fridge, and are best within 3 days.
 - [Bananas](https://tryspoiled.com/food/bananas/): Bananas last about 6 days in the pantry, and are best within 4 days.
-- [Bean Sprouts](https://tryspoiled.com/food/bean-sprouts/): Bean sprouts last about 2 days in the fridge, and are best within 1 day.
-- [Beets](https://tryspoiled.com/food/beets/): Beets last about 7 days in the fridge, and are best within 5 days.
 - [Bell Peppers](https://tryspoiled.com/food/bell-peppers/): Bell peppers last about 10 days in the fridge, and are best within 7 days.
 - [Blueberries](https://tryspoiled.com/food/blueberries/): Blueberries last about 8 days in the fridge, and are best within 5 days.
-- [Bok Choy](https://tryspoiled.com/food/bok-choy/): Bok choy lasts about 2 days in the fridge, and is best within 1 day.
 - [Broccoli](https://tryspoiled.com/food/broccoli/): Broccoli lasts about 7 days in the fridge, and is best within 4 days.
-- [Brussels Sprouts](https://tryspoiled.com/food/brussels-sprouts/): Brussels sprouts last about 8 days in the fridge, and are best within 5 days.
-- [Butternut Squash](https://tryspoiled.com/food/butternut-squash/): Butternut squash lasts about 2 months in the pantry, and is best within 30 days.
 - [Cabbage](https://tryspoiled.com/food/cabbage/): Cabbage lasts about 3 weeks in the fridge, and is best within 2 weeks.
-- [Cantaloupe](https://tryspoiled.com/food/cantaloupe/): Cantaloupe lasts about 7 days in the pantry, and is best within 5 days.
 - [Carrots](https://tryspoiled.com/food/carrots/): Carrots last about 24 days in the fridge, and are best within 18 days.
 - [Cauliflower](https://tryspoiled.com/food/cauliflower/): Cauliflower lasts about 7 days in the fridge, and is best within 5 days.
 - [Celery](https://tryspoiled.com/food/celery/): Celery lasts about 2 weeks in the fridge, and is best within 10 days.
-- [Cherries](https://tryspoiled.com/food/cherries/): Cherries last about 7 days in the fridge, and are best within 4 days.
-- [Coleslaw Mix](https://tryspoiled.com/food/coleslaw-mix/): Coleslaw mix lasts about 3 days in the fridge, and is best within 2 days.
-- [Collard Greens](https://tryspoiled.com/food/collard-greens/): Collard greens last about 5 days in the fridge, and are best within 3 days.
 - [Cucumbers](https://tryspoiled.com/food/cucumbers/): Cucumbers last about 7 days in the fridge, and are best within 5 days.
-- [Cut Fruit](https://tryspoiled.com/food/cut-fruit/): Cut fruit lasts about 2 days in the fridge, and is best within 1 day.
-- [Cut Vegetables](https://tryspoiled.com/food/cut-vegetables/): Cut vegetables last about 3 days in the fridge, and are best within 2 days.
-- [Eggplant](https://tryspoiled.com/food/eggplant/): Eggplant lasts about 7 days in the fridge, and is best within 5 days.
-- [Fennel](https://tryspoiled.com/food/fennel/): Fennel lasts about 7 days in the fridge, and is best within 5 days.
-- [Fresh Coconut](https://tryspoiled.com/food/fresh-coconut/): Fresh coconut lasts about 7 days in the pantry, and is best within 5 days.
-- [Fresh Cranberries](https://tryspoiled.com/food/fresh-cranberries/): Fresh cranberries last about 4 weeks in the fridge, and are best within 3 weeks.
-- [Fresh Figs](https://tryspoiled.com/food/fresh-figs/): Fresh figs last about 2 days in the fridge, and are best within 1 day.
 - [Fresh Ginger](https://tryspoiled.com/food/fresh-ginger/): Fresh ginger lasts about 3 weeks in the fridge, and is best within 2 weeks.
 - [Garlic](https://tryspoiled.com/food/garlic/): Garlic lasts about 2 months in the pantry, and is best within 45 days.
-- [Grapefruit](https://tryspoiled.com/food/grapefruit/): Grapefruit lasts about 10 days in the fridge, and is best within 7 days.
-- [Grapes](https://tryspoiled.com/food/grapes/): Grapes last about 10 days in the fridge, and are best within 7 days.
 - [Green Beans](https://tryspoiled.com/food/green-beans/): Green beans last about 6 days in the fridge, and are best within 4 days.
 - [Green Onions](https://tryspoiled.com/food/green-onions/): Green onions last about 9 days in the fridge, and are best within 5 days.
 - [Jalapeños](https://tryspoiled.com/food/jalapenos/): Jalapeños last about 12 days in the fridge, and are best within 7 days.
 - [Kale](https://tryspoiled.com/food/kale/): Kale lasts about 7 days in the fridge, and is best within 5 days.
-- [Kiwi](https://tryspoiled.com/food/kiwi/): Kiwi lasts about 2 weeks in the fridge, and is best within 7 days.
-- [Leeks](https://tryspoiled.com/food/leeks/): Leeks last about 7 days in the fridge, and are best within 5 days.
 - [Lemons](https://tryspoiled.com/food/lemons/): Lemons last about 3 weeks in the fridge, and are best within 2 weeks.
 - [Lettuce](https://tryspoiled.com/food/lettuce/): Lettuce lasts about 7 days in the fridge, and is best within 5 days.
 - [Limes](https://tryspoiled.com/food/limes/): Limes last about 18 days in the fridge, and are best within 10 days.
-- [Mangoes](https://tryspoiled.com/food/mangoes/): Mangoes last about 6 days in the pantry, and are best within 4 days.
-- [Minced Garlic](https://tryspoiled.com/food/minced-garlic/): Minced garlic lasts about 30 days in the fridge, and is best within 3 weeks.
 - [Mushrooms](https://tryspoiled.com/food/mushrooms/): Mushrooms last about 6 days in the fridge, and are best within 4 days.
-- [Okra](https://tryspoiled.com/food/okra/): Okra lasts about 2 days in the fridge, and is best within 1 day.
 - [Onions](https://tryspoiled.com/food/onions/): Onions last about 30 days in the pantry, and are best within 3 weeks.
-- [Oranges](https://tryspoiled.com/food/oranges/): Oranges last about 3 weeks in the fridge, and are best within 2 weeks.
-- [Papaya](https://tryspoiled.com/food/papaya/): Papaya lasts about 3 days in the pantry, and is best within 2 days.
-- [Parsnips](https://tryspoiled.com/food/parsnips/): Parsnips last about 2 weeks in the fridge, and are best within 10 days.
-- [Peaches](https://tryspoiled.com/food/peaches/): Peaches last about 5 days in the pantry, and are best within 3 days.
-- [Pears](https://tryspoiled.com/food/pears/): Pears last about 12 days in the fridge, and are best within 7 days.
-- [Peeled Garlic](https://tryspoiled.com/food/peeled-garlic/): Peeled garlic lasts about 7 days in the fridge, and is best within 5 days.
-- [Pineapple](https://tryspoiled.com/food/pineapple/): Pineapple lasts about 5 days in the pantry, and is best within 3 days.
-- [Plantains](https://tryspoiled.com/food/plantains/): Plantains last about 3 days in the pantry, and are best within 2 days.
-- [Plums](https://tryspoiled.com/food/plums/): Plums last about 3 days in the pantry, and are best within 2 days.
-- [Pomegranate](https://tryspoiled.com/food/pomegranate/): Pomegranate lasts about 30 days in the fridge, and is best within 3 weeks.
 - [Potatoes](https://tryspoiled.com/food/potatoes/): Potatoes last about 5 weeks in the pantry, and are best within 3 weeks.
-- [Radishes](https://tryspoiled.com/food/radishes/): Radishes last about 7 days in the fridge, and are best within 5 days.
 - [Raspberries](https://tryspoiled.com/food/raspberries/): Raspberries last about 3 days in the fridge, and are best within 2 days.
 - [Red Onions](https://tryspoiled.com/food/red-onions/): Red onions last about 30 days in the pantry, and are best within 3 weeks.
 - [Salad Kits](https://tryspoiled.com/food/salad-kits/): Salad kits last about 3 days in the fridge, and are best within 2 days.
@@ -78,7 +42,6 @@ Storage times are estimates based on USDA FoodKeeper and FDA guidance. They are 
 - [Sweet Corn](https://tryspoiled.com/food/sweet-corn/): Sweet corn lasts about 4 days in the fridge, and is best within 2 days.
 - [Sweet Potatoes](https://tryspoiled.com/food/sweet-potatoes/): Sweet potatoes last about 4 weeks in the pantry, and are best within 2 weeks.
 - [Tomatoes](https://tryspoiled.com/food/tomatoes/): Tomatoes last about 7 days in the fridge, and are best within 5 days.
-- [Watermelon](https://tryspoiled.com/food/watermelon/): Watermelon lasts about 10 days in the pantry, and is best within 7 days.
 - [Zucchini](https://tryspoiled.com/food/zucchini/): Zucchini lasts about 7 days in the fridge, and is best within 5 days.
 
 ### Fresh herbs
@@ -87,263 +50,66 @@ Storage times are estimates based on USDA FoodKeeper and FDA guidance. They are 
 - [Fresh Basil](https://tryspoiled.com/food/fresh-basil/): Fresh basil lasts about 6 days in the pantry, and is best within 3 days.
 - [Fresh Dill](https://tryspoiled.com/food/fresh-dill/): Fresh dill lasts about 7 days in the fridge, and is best within 5 days.
 - [Fresh Parsley](https://tryspoiled.com/food/fresh-parsley/): Fresh parsley lasts about 8 days in the fridge, and is best within 5 days.
-- [Frozen Herb Cubes](https://tryspoiled.com/food/frozen-herb-cubes/): Frozen herb cubes last about 8 months in the freezer, and are best within 6 months.
-- [Herb Paste](https://tryspoiled.com/food/herb-paste/): Herb paste lasts about 2 months in the fridge, and is best within 45 days.
 
 ### Dairy
 
 - [American Cheese Slices](https://tryspoiled.com/food/american-cheese-slices/): American cheese slices last about 3 weeks in the fridge, and are best within 2 weeks.
-- [Brie](https://tryspoiled.com/food/brie/): Brie lasts about 7 days in the fridge, and is best within 5 days.
 - [Butter](https://tryspoiled.com/food/butter/): Butter lasts about 2 months in the fridge, and is best within 45 days.
-- [Buttermilk](https://tryspoiled.com/food/buttermilk/): Buttermilk lasts about 7 days in the fridge, and is best within 5 days.
 - [Cheddar Cheese](https://tryspoiled.com/food/cheddar-cheese/): Cheddar cheese lasts about 4 weeks in the fridge, and is best within 3 weeks.
-- [Coffee Creamer](https://tryspoiled.com/food/coffee-creamer/): Coffee creamer lasts about 3 weeks in the fridge, and is best within 2 weeks.
-- [Cottage Cheese](https://tryspoiled.com/food/cottage-cheese/): Cottage cheese lasts about 10 days in the fridge, and is best within 7 days.
 - [Cream Cheese](https://tryspoiled.com/food/cream-cheese/): Cream cheese lasts about 3 weeks in the fridge, and is best within 2 weeks.
-- [Eggnog](https://tryspoiled.com/food/eggnog/): Eggnog lasts about 3 days in the fridge, and is best within 2 days.
 - [Feta Cheese](https://tryspoiled.com/food/feta-cheese/): Feta cheese lasts about 30 days in the fridge, and is best within 3 weeks.
-- [Goat Cheese](https://tryspoiled.com/food/goat-cheese/): Goat cheese lasts about 2 weeks in the fridge, and is best within 10 days.
 - [Heavy Cream](https://tryspoiled.com/food/heavy-cream/): Heavy cream lasts about 10 days in the fridge, and is best within 7 days.
 - [Kefir](https://tryspoiled.com/food/kefir/): Kefir lasts about 7 days in the fridge, and is best within 5 days.
-- [Margarine](https://tryspoiled.com/food/margarine/): Margarine lasts about 6 months in the fridge, and is best within 4 months.
 - [Milk](https://tryspoiled.com/food/milk/): Milk lasts about 7 days in the fridge, and is best within 5 days.
 - [Mozzarella](https://tryspoiled.com/food/mozzarella/): Mozzarella lasts about 3 weeks in the fridge, and is best within 2 weeks.
 - [Parmesan Cheese](https://tryspoiled.com/food/parmesan-cheese/): Parmesan cheese lasts about 45 days in the fridge, and is best within 30 days.
-- [Plant-Based Yogurt](https://tryspoiled.com/food/plant-based-yogurt/): Plant-based yogurt lasts about 2 weeks in the fridge, and is best within 10 days.
-- [Queso Fresco](https://tryspoiled.com/food/queso-fresco/): Queso fresco lasts about 7 days in the fridge, and is best within 5 days.
 - [Sour Cream](https://tryspoiled.com/food/sour-cream/): Sour cream lasts about 2 weeks in the fridge, and is best within 10 days.
-- [Whipped Cream](https://tryspoiled.com/food/whipped-cream/): Whipped cream lasts about 3 weeks in the fridge, and is best within 2 weeks.
 - [Yogurt](https://tryspoiled.com/food/yogurt/): Yogurt lasts about 2 weeks in the fridge, and is best within 10 days.
 
 ### Eggs
 
 - [Eggs](https://tryspoiled.com/food/eggs/): Eggs last about 4 weeks in the fridge, and are best within 3 weeks.
-- [Liquid Egg Whites](https://tryspoiled.com/food/liquid-egg-whites/): Liquid egg whites last about 10 days in the fridge, and are best within 7 days.
 
 ### Meat and poultry
 
 - [Bacon](https://tryspoiled.com/food/bacon/): Bacon lasts about 2 weeks in the fridge, and is best within 7 days.
-- [Beef Jerky](https://tryspoiled.com/food/beef-jerky/): Beef jerky lasts about 6 months in the pantry, unopened, and is best within 4 months.
-- [Beef Roast](https://tryspoiled.com/food/beef-roast/): Beef roast lasts about 3 days in the fridge, and is best within 2 days.
-- [Beef Stew Meat](https://tryspoiled.com/food/beef-stew-meat/): Beef stew meat lasts about 2 days in the fridge, and is best within 1 day.
-- [Chicken Livers](https://tryspoiled.com/food/chicken-livers/): Chicken livers last about 2 days in the fridge, and are best within 1 day.
 - [Cooked Chicken](https://tryspoiled.com/food/cooked-chicken/): Cooked chicken lasts about 3 days in the fridge, and is best within 2 days.
-- [Cooked Meat](https://tryspoiled.com/food/cooked-meat/): Cooked meat lasts about 4 days in the fridge, and is best within 3 days.
-- [Corned Beef](https://tryspoiled.com/food/corned-beef/): Corned beef lasts about 5 days in the fridge, and is best within 4 days.
 - [Deli Ham](https://tryspoiled.com/food/deli-ham/): Deli ham lasts about 5 days in the fridge, and is best within 3 days.
-- [Deli Roast Beef](https://tryspoiled.com/food/deli-roast-beef/): Deli roast beef lasts about 5 days in the fridge, and is best within 3 days.
-- [Deli Turkey](https://tryspoiled.com/food/deli-turkey/): Deli turkey lasts about 5 days in the fridge, and is best within 3 days.
 - [Fresh Sausage](https://tryspoiled.com/food/fresh-sausage/): Fresh sausage lasts about 2 days in the fridge, and is best within 1 day.
-- [Frozen Chicken Breast](https://tryspoiled.com/food/frozen-chicken-breast/): Frozen chicken breast lasts about 6 months in the freezer, and is best within 5 months.
 - [Ground Beef](https://tryspoiled.com/food/ground-beef/): Ground beef lasts about 2 days in the fridge, and is best within 1 day.
-- [Hot Dogs](https://tryspoiled.com/food/hot-dogs/): Hot dogs last about 2 weeks in the fridge, and are best within 7 days.
-- [Lamb Chops](https://tryspoiled.com/food/lamb-chops/): Lamb chops last about 3 days in the fridge, and are best within 2 days.
-- [Lunch Meat](https://tryspoiled.com/food/lunch-meat/): Lunch meat lasts about 2 weeks in the fridge, and is best within 10 days.
 - [Pork Chops](https://tryspoiled.com/food/pork-chops/): Pork chops last about 3 days in the fridge, and are best within 2 days.
 - [Raw Chicken](https://tryspoiled.com/food/raw-chicken/): Raw chicken lasts about 2 days in the fridge, and is best within 1 day.
 - [Raw Steak](https://tryspoiled.com/food/raw-steak/): Raw steak lasts about 3 days in the fridge, and is best within 2 days.
 - [Rotisserie Chicken](https://tryspoiled.com/food/rotisserie-chicken/): Rotisserie chicken lasts about 3 days in the fridge, and is best within 2 days.
-- [Salami](https://tryspoiled.com/food/salami/): Salami lasts about 3 weeks in the fridge, and is best within 2 weeks.
-- [Smoked Sausage](https://tryspoiled.com/food/smoked-sausage/): Smoked sausage lasts about 7 days in the fridge, and is best within 5 days.
-- [Stuffed Chicken Breast](https://tryspoiled.com/food/stuffed-chicken-breast/): Stuffed chicken breast lasts about 1 day in the fridge, and is best within 0 days.
 
 ### Fish and seafood
 
-- [Cooked Shrimp](https://tryspoiled.com/food/cooked-shrimp/): Cooked shrimp lasts about 2 days in the fridge, and is best within 1 day.
 - [Frozen Shrimp](https://tryspoiled.com/food/frozen-shrimp/): Frozen shrimp lasts about 6 months in the freezer, and is best within 5 months.
-- [Imitation Crab](https://tryspoiled.com/food/imitation-crab/): Imitation crab lasts about 2 days in the fridge, and is best within 1 day.
 - [Raw Cod](https://tryspoiled.com/food/raw-cod/): Raw cod lasts about 2 days in the fridge, and is best within 1 day.
 - [Raw Salmon](https://tryspoiled.com/food/raw-salmon/): Raw salmon lasts about 2 days in the fridge, and is best within 1 day.
-- [Scallops](https://tryspoiled.com/food/scallops/): Scallops last about 2 days in the fridge, and are best within 1 day.
-- [Smoked Salmon](https://tryspoiled.com/food/smoked-salmon/): Smoked salmon lasts about 2 days in the fridge, and is best within 1 day.
-- [Sushi](https://tryspoiled.com/food/sushi/): Sushi lasts about 1 day in the fridge, and is best within 0 days.
 
 ### Deli, tofu and ready meals
 
-- [Baking Powder](https://tryspoiled.com/food/baking-powder/): Baking powder lasts about 18 months in the pantry, unopened, and is best within 1 year.
 - [Basil Pesto](https://tryspoiled.com/food/basil-pesto/): Basil pesto lasts about 30 days in the fridge, and is best within 3 weeks.
-- [Chips](https://tryspoiled.com/food/chips/): Chips last about 2 months in the pantry, unopened, and are best within 45 days.
-- [Deli Salad](https://tryspoiled.com/food/deli-salad/): Deli salad lasts about 3 days in the fridge, and is best within 2 days.
-- [Dried Fruit](https://tryspoiled.com/food/dried-fruit/): Dried fruit lasts about 6 months in the pantry, unopened, and is best within 4 months.
-- [Fresh Guacamole](https://tryspoiled.com/food/fresh-guacamole/): Fresh guacamole lasts about 2 days in the fridge, and is best within 1 day.
-- [Fresh Pasta Sauce](https://tryspoiled.com/food/fresh-pasta-sauce/): Fresh pasta sauce lasts about 3 weeks in the fridge, and is best within 2 weeks.
-- [Fresh Soup](https://tryspoiled.com/food/fresh-soup/): Fresh soup lasts about 3 days in the fridge, and is best within 2 days.
 - [Hummus](https://tryspoiled.com/food/hummus/): Hummus lasts about 2 weeks in the fridge, and is best within 10 days.
-- [Kimchi](https://tryspoiled.com/food/kimchi/): Kimchi lasts about 6 months in the fridge, and is best within 4 months.
-- [Lemon Juice](https://tryspoiled.com/food/lemon-juice/): Lemon juice lasts about 1 year in the pantry, unopened, and is best within 9 months.
-- [Lunch Kits](https://tryspoiled.com/food/lunch-kits/): Lunch kits last about 5 days in the fridge, and are best within 3 days.
-- [Meal Kits](https://tryspoiled.com/food/meal-kits/): Meal kits last about 1 day in the fridge, and are best within 0 days.
-- [Miso Paste](https://tryspoiled.com/food/miso-paste/): Miso paste lasts about 1 year in the fridge, and is best within 9 months.
-- [Packaged Guacamole](https://tryspoiled.com/food/packaged-guacamole/): Packaged guacamole lasts about 2 weeks in the fridge, and is best within 10 days.
-- [Packaged Sandwiches](https://tryspoiled.com/food/packaged-sandwiches/): Packaged sandwiches last about 3 days in the fridge, and are best within 2 days.
-- [Pico de Gallo](https://tryspoiled.com/food/pico-de-gallo/): Pico de gallo lasts about 4 days in the fridge, and is best within 3 days.
-- [Plant-Based Burgers](https://tryspoiled.com/food/plant-based-burgers/): Plant-based burgers last about 7 days in the fridge, and are best within 5 days.
-- [Prepared Meals](https://tryspoiled.com/food/prepared-meals/): Prepared meals last about 3 days in the fridge, and are best within 2 days.
-- [Protein Powder](https://tryspoiled.com/food/protein-powder/): Protein powder lasts about 1 year in the pantry, unopened, and is best within 9 months.
-- [Refrigerated Dip](https://tryspoiled.com/food/refrigerated-dip/): Refrigerated dip lasts about 2 weeks in the fridge, and is best within 10 days.
-- [Seaweed Snacks](https://tryspoiled.com/food/seaweed-snacks/): Seaweed snacks last about 1 year in the pantry, unopened, and are best within 9 months.
-- [Shredded Coconut](https://tryspoiled.com/food/shredded-coconut/): Shredded coconut lasts about 18 months in the pantry, unopened, and is best within 1 year.
-- [Take-and-Bake Pizza](https://tryspoiled.com/food/take-and-bake-pizza/): Take-and-bake pizza lasts about 3 days in the fridge, and is best within 2 days.
-- [Tempeh](https://tryspoiled.com/food/tempeh/): Tempeh lasts about 30 days in the fridge, and is best within 3 weeks.
 - [Tofu](https://tryspoiled.com/food/tofu/): Tofu lasts about 3 weeks in the fridge, and is best within 2 weeks.
 
 ### Bread and bakery
 
-- [Bagels](https://tryspoiled.com/food/bagels/): Bagels last about 7 days in the pantry, and are best within 4 days.
-- [Bakery Muffins](https://tryspoiled.com/food/bakery-muffins/): Bakery muffins last about 2 days in the pantry, and are best within 1 day.
 - [Bread](https://tryspoiled.com/food/bread/): Bread lasts about 6 days in the pantry, and is best within 4 days.
-- [Croissants](https://tryspoiled.com/food/croissants/): Croissants last about 4 days in the pantry, and are best within 2 days.
-- [English Muffins](https://tryspoiled.com/food/english-muffins/): English muffins last about 7 days in the pantry, and are best within 5 days.
 - [Flour Tortillas](https://tryspoiled.com/food/flour-tortillas/): Flour tortillas last about 2 weeks in the pantry, and are best within 10 days.
-- [Gluten-Free Bread](https://tryspoiled.com/food/gluten-free-bread/): Gluten-free bread lasts about 2 weeks in the fridge, and is best within 10 days.
 - [Hamburger Buns](https://tryspoiled.com/food/hamburger-buns/): Hamburger buns last about 6 days in the pantry, and are best within 4 days.
 - [Pita Bread](https://tryspoiled.com/food/pita-bread/): Pita bread lasts about 7 days in the pantry, and is best within 5 days.
-- [Pizza Dough](https://tryspoiled.com/food/pizza-dough/): Pizza dough lasts about 7 days in the fridge, and is best within 5 days.
-- [Refrigerated Dough](https://tryspoiled.com/food/refrigerated-dough/): Refrigerated dough lasts about 30 days in the fridge, and is best within 3 weeks.
-- [Taco Shells](https://tryspoiled.com/food/taco-shells/): Taco shells last about 6 months in the pantry, and are best within about 5 months.
 
-### Grains, pasta, beans and nuts
 
-- [Active Dry Yeast](https://tryspoiled.com/food/active-dry-yeast/): Active dry yeast lasts about 2 years in the pantry, unopened, and is best within 18 months.
-- [Almonds](https://tryspoiled.com/food/almonds/): Almonds last about 6 months in the pantry, unopened, and are best within 4 months.
-- [Boxed Mac and Cheese](https://tryspoiled.com/food/boxed-mac-and-cheese/): Boxed mac and cheese lasts about 1 year in the pantry, unopened, and is best within 9 months.
-- [Boxed Side Dishes](https://tryspoiled.com/food/boxed-side-dishes/): Boxed side dishes last about 10 months in the pantry, unopened, and are best within 7 months.
-- [Breadcrumbs](https://tryspoiled.com/food/breadcrumbs/): Breadcrumbs last about 9 months in the pantry, unopened, and are best within 6 months.
-- [Breakfast Cereal](https://tryspoiled.com/food/breakfast-cereal/): Breakfast cereal lasts about 8 months in the pantry, unopened, and is best within 5 months.
-- [Cake Mix](https://tryspoiled.com/food/cake-mix/): Cake mix lasts about 1 year in the pantry, unopened, and is best within 9 months.
-- [Chia Seeds](https://tryspoiled.com/food/chia-seeds/): Chia seeds last about 1 year in the pantry, unopened, and are best within 9 months.
-- [Crackers](https://tryspoiled.com/food/crackers/): Crackers last about 8 months in the pantry, unopened, and are best within 5 months.
-- [Croutons](https://tryspoiled.com/food/croutons/): Croutons last about 6 months in the pantry, unopened, and are best within 4 months.
-- [Dried Lentils](https://tryspoiled.com/food/dried-lentils/): Dried lentils last about 1 year in the pantry, unopened, and are best within 10 months.
-- [Dry Pasta](https://tryspoiled.com/food/dry-pasta/): Dry pasta lasts about 18 months in the pantry, unopened, and is best within about 13 months.
-- [Flour](https://tryspoiled.com/food/flour/): Flour lasts about 8 months in the pantry, unopened, and is best within 6 months.
-- [Fresh Noodles](https://tryspoiled.com/food/fresh-noodles/): Fresh noodles last about 2 weeks in the fridge, and are best within 10 days.
-- [Fresh Pasta](https://tryspoiled.com/food/fresh-pasta/): Fresh pasta lasts about 2 weeks in the fridge, and is best within 10 days.
-- [Granola Bars](https://tryspoiled.com/food/granola-bars/): Granola bars last about 6 months in the pantry, unopened, and are best within 4 months.
-- [Instant Ramen](https://tryspoiled.com/food/instant-ramen/): Instant ramen lasts about 1 year in the pantry, unopened, and is best within 9 months.
-- [Oats](https://tryspoiled.com/food/oats/): Oats last about 1 year in the pantry, unopened, and are best within 10 months.
-- [Orzo](https://tryspoiled.com/food/orzo/): Orzo lasts about 18 months in the pantry, unopened, and is best within about 13 months.
-- [Pancake Mix](https://tryspoiled.com/food/pancake-mix/): Pancake mix lasts about 9 months in the pantry, unopened, and is best within 6 months.
-- [Popcorn](https://tryspoiled.com/food/popcorn/): Popcorn lasts about 2 months in the pantry, unopened, and is best within 45 days.
-- [Pretzels](https://tryspoiled.com/food/pretzels/): Pretzels last about 4 months in the pantry, unopened, and are best within 3 months.
-- [Quinoa](https://tryspoiled.com/food/quinoa/): Quinoa lasts about 6 months in the pantry, unopened, and is best within about 5 months.
-- [Ready Rice Pouches](https://tryspoiled.com/food/ready-rice-pouches/): Ready rice pouches last about 1 year in the pantry, unopened, and are best within 9 months.
-- [Rice Cakes](https://tryspoiled.com/food/rice-cakes/): Rice cakes last about 6 months in the pantry, unopened, and are best within 4 months.
-- [Uncooked Rice](https://tryspoiled.com/food/uncooked-rice/): Uncooked rice lasts about 24 months in the pantry, unopened, and is best within 18 months.
 
-### Canned and jarred
 
-- [Canned Black Beans](https://tryspoiled.com/food/canned-black-beans/): Canned black beans last about 2 years in the pantry, unopened, and are best within 20 months.
-- [Canned Chickpeas](https://tryspoiled.com/food/canned-chickpeas/): Canned chickpeas last about 2 years in the pantry, unopened, and are best within 20 months.
-- [Canned Chili](https://tryspoiled.com/food/canned-chili/): Canned chili lasts about 2 years in the pantry, unopened, and is best within 18 months.
-- [Canned Coconut Milk](https://tryspoiled.com/food/canned-coconut-milk/): Canned coconut milk lasts about 2 years in the pantry, unopened, and is best within 18 months.
-- [Canned Fruit](https://tryspoiled.com/food/canned-fruit/): Canned fruit lasts about 1 year in the pantry, unopened, and is best within 9 months.
-- [Canned Meat](https://tryspoiled.com/food/canned-meat/): Canned meat lasts about 2 years in the pantry, unopened, and is best within 18 months.
-- [Canned Sardines](https://tryspoiled.com/food/canned-sardines/): Canned sardines last about 2 years in the pantry, unopened, and are best within 18 months.
-- [Canned Soup](https://tryspoiled.com/food/canned-soup/): Canned soup lasts about 2 years in the pantry, unopened, and is best within 18 months.
-- [Canned Tomatoes](https://tryspoiled.com/food/canned-tomatoes/): Canned tomatoes last about about 21 months in the pantry, unopened, and are best within about 17 months.
-- [Canned Tuna](https://tryspoiled.com/food/canned-tuna/): Canned tuna lasts about 3 years in the pantry, unopened, and is best within 2 years.
-- [Canned Vegetables](https://tryspoiled.com/food/canned-vegetables/): Canned vegetables last about 2 years in the pantry, unopened, and are best within 18 months.
-- [Chicken Broth](https://tryspoiled.com/food/chicken-broth/): Chicken broth lasts about 1 year in the pantry, unopened, and is best within 9 months.
-- [Cranberry Sauce](https://tryspoiled.com/food/cranberry-sauce/): Cranberry sauce lasts about 1 year in the pantry, unopened, and is best within 9 months.
-- [Evaporated Milk](https://tryspoiled.com/food/evaporated-milk/): Evaporated milk lasts about 1 year in the pantry, unopened, and is best within 9 months.
-- [Jarred Gravy](https://tryspoiled.com/food/jarred-gravy/): Jarred gravy lasts about 2 years in the pantry, unopened, and is best within 18 months.
-- [Jarred Pasta Sauce](https://tryspoiled.com/food/jarred-pasta-sauce/): Jarred pasta sauce lasts about 15 months in the pantry, unopened, and is best within 10 months.
-- [Jarred Queso Dip](https://tryspoiled.com/food/jarred-queso-dip/): Jarred queso dip lasts about 6 months in the pantry, unopened, and is best within 4 months.
-- [Jarred Salsa](https://tryspoiled.com/food/jarred-salsa/): Jarred salsa lasts about 1 year in the pantry, unopened, and is best within 9 months.
-- [Olives](https://tryspoiled.com/food/olives/): Olives last about 1 year in the pantry, unopened, and are best within 10 months.
-- [Peanut Butter](https://tryspoiled.com/food/peanut-butter/): Peanut butter lasts about 9 months in the pantry, unopened, and is best within 6 months.
-- [Pickles](https://tryspoiled.com/food/pickles/): Pickles last about 1 year in the pantry, unopened, and are best within 9 months.
-- [Refried Beans](https://tryspoiled.com/food/refried-beans/): Refried beans last about 2 years in the pantry, unopened, and are best within 18 months.
-- [Refrigerated Pickles](https://tryspoiled.com/food/refrigerated-pickles/): Refrigerated pickles last about 30 days in the fridge, and are best within 3 weeks.
-- [Sun-Dried Tomatoes](https://tryspoiled.com/food/sun-dried-tomatoes/): Sun-dried tomatoes last about 1 year in the pantry, unopened, and are best within 9 months.
 
-### Oils, sauces and dressings
-
-- [BBQ Sauce](https://tryspoiled.com/food/bbq-sauce/): BBQ sauce lasts about 1 year in the pantry, unopened, and is best within 9 months.
-- [Cooking Sauce](https://tryspoiled.com/food/cooking-sauce/): Cooking sauce lasts about 1 year in the pantry, unopened, and is best within 9 months.
-- [Cooking Spray](https://tryspoiled.com/food/cooking-spray/): Cooking spray lasts about 2 years in the pantry, unopened, and is best within 18 months.
-- [Cooking Wine](https://tryspoiled.com/food/cooking-wine/): Cooking wine lasts about 1 year in the pantry, unopened, and is best within 9 months.
-- [Ghee](https://tryspoiled.com/food/ghee/): Ghee lasts about 1 year in the pantry, unopened, and is best within 9 months.
-- [Ketchup](https://tryspoiled.com/food/ketchup/): Ketchup lasts about 1 year in the pantry, unopened, and is best within 9 months.
-- [Mayonnaise](https://tryspoiled.com/food/mayonnaise/): Mayonnaise lasts about 3 months in the pantry, unopened, and is best within 2 months.
-- [Mustard](https://tryspoiled.com/food/mustard/): Mustard lasts about 1 year in the pantry, unopened, and is best within 10 months.
-- [Olive Oil](https://tryspoiled.com/food/olive-oil/): Olive oil lasts about 1 year in the pantry, unopened, and is best within 10 months.
-- [Refrigerated Dressing](https://tryspoiled.com/food/refrigerated-dressing/): Refrigerated dressing lasts about 30 days in the fridge, and is best within 3 weeks.
-- [Salad Dressing](https://tryspoiled.com/food/salad-dressing/): Salad dressing lasts about 9 months in the pantry, unopened, and is best within 6 months.
-- [Soy Sauce](https://tryspoiled.com/food/soy-sauce/): Soy sauce lasts about 18 months in the pantry, unopened, and is best within 10 months.
-- [Vinegar](https://tryspoiled.com/food/vinegar/): Vinegar lasts about 2 years in the pantry, unopened, and is best within 18 months.
-
-### Spices and baking
-
-- [Dried Oregano](https://tryspoiled.com/food/dried-oregano/): Dried oregano lasts about 1 year in the pantry, unopened, and is best within 10 months.
-- [Nutritional Yeast](https://tryspoiled.com/food/nutritional-yeast/): Nutritional yeast lasts about 1 year in the pantry, unopened, and is best within 9 months.
-- [Spices](https://tryspoiled.com/food/spices/): Spices last about 1 year in the pantry, unopened, and are best within 10 months.
-
-### Sweets and snacks
-
-- [Candy](https://tryspoiled.com/food/candy/): Candy lasts about 1 year in the pantry, unopened, and is best within 9 months.
-- [Cheesecake](https://tryspoiled.com/food/cheesecake/): Cheesecake lasts about 5 days in the fridge, and is best within 3 days.
-- [Chocolate Syrup](https://tryspoiled.com/food/chocolate-syrup/): Chocolate syrup lasts about 2 years in the pantry, unopened, and is best within 18 months.
-- [Cookies](https://tryspoiled.com/food/cookies/): Cookies last about 6 months in the pantry, unopened, and are best within 4 months.
-- [Cream Pie](https://tryspoiled.com/food/cream-pie/): Cream pie lasts about 3 days in the fridge, and is best within 2 days.
-- [Dark Chocolate](https://tryspoiled.com/food/dark-chocolate/): Dark chocolate lasts about 1 year in the pantry, unopened, and is best within 6 months.
-- [Fruit Pie](https://tryspoiled.com/food/fruit-pie/): Fruit pie lasts about 1 day in the pantry, unopened, and is best within 0 days.
-- [Fruit Snacks](https://tryspoiled.com/food/fruit-snacks/): Fruit snacks last about 4 months in the pantry, unopened, and are best within 3 months.
-- [Gum and Mints](https://tryspoiled.com/food/gum-and-mints/): Gum and mints last about 18 months in the pantry, unopened, and are best within 1 year.
-- [Hazelnut Spread](https://tryspoiled.com/food/hazelnut-spread/): Hazelnut spread lasts about 1 year in the pantry, unopened, and is best within 9 months.
-- [Honey](https://tryspoiled.com/food/honey/): Honey lasts about 2 years in the pantry, unopened, and is best within about 23 months.
-- [Jam](https://tryspoiled.com/food/jam/): Jam lasts about 1 year in the pantry, unopened, and is best within 9 months.
-- [Maple Syrup](https://tryspoiled.com/food/maple-syrup/): Maple syrup lasts about 1 year in the pantry, unopened, and is best within 10 months.
-- [Marshmallows](https://tryspoiled.com/food/marshmallows/): Marshmallows last about 1 year in the pantry, unopened, and are best within 9 months.
-- [Molasses](https://tryspoiled.com/food/molasses/): Molasses lasts about 1 year in the pantry, unopened, and is best within 9 months.
-- [Pudding Cups](https://tryspoiled.com/food/pudding-cups/): Pudding cups last about 7 days in the fridge, and are best within 5 days.
-- [Pudding Mix](https://tryspoiled.com/food/pudding-mix/): Pudding mix lasts about 1 year in the pantry, unopened, and is best within 9 months.
-- [Shelf-Stable Pudding Cups](https://tryspoiled.com/food/shelf-stable-pudding-cups/): Shelf-stable pudding cups last about 3 months in the pantry, unopened, and are best within 2 months.
-- [Sugar](https://tryspoiled.com/food/sugar/): Sugar lasts about 2 years in the pantry, unopened, and is best within about 23 months.
-- [Toaster Pastries](https://tryspoiled.com/food/toaster-pastries/): Toaster pastries last about 6 months in the pantry, unopened, and are best within 4 months.
 
 ### Frozen foods
 
-- [Chicken Nuggets](https://tryspoiled.com/food/chicken-nuggets/): Chicken nuggets last about 30 days in the freezer, and are best within 3 weeks.
-- [Edamame](https://tryspoiled.com/food/edamame/): Edamame lasts about 8 months in the freezer, and is best within 6 months.
-- [Frozen Berries](https://tryspoiled.com/food/frozen-berries/): Frozen berries last about 8 months in the freezer, and are best within 6 months.
-- [Frozen Dumplings](https://tryspoiled.com/food/frozen-dumplings/): Frozen dumplings last about 6 months in the freezer, and are best within 4 months.
-- [Frozen Fish](https://tryspoiled.com/food/frozen-fish/): Frozen fish lasts about 6 months in the freezer, and is best within 4 months.
-- [Frozen Fries](https://tryspoiled.com/food/frozen-fries/): Frozen fries last about 1 year in the freezer, and are best within 9 months.
-- [Frozen Garlic Bread](https://tryspoiled.com/food/frozen-garlic-bread/): Frozen garlic bread lasts about 6 months in the freezer, and is best within 4 months.
-- [Frozen Hash Browns](https://tryspoiled.com/food/frozen-hash-browns/): Frozen hash browns last about 3 months in the freezer, and are best within 2 months.
-- [Frozen Meals](https://tryspoiled.com/food/frozen-meals/): Frozen meals last about 3 months in the freezer, and are best within 2 months.
-- [Frozen Meatballs](https://tryspoiled.com/food/frozen-meatballs/): Frozen meatballs last about 3 months in the freezer, and are best within 2 months.
 - [Frozen Peas](https://tryspoiled.com/food/frozen-peas/): Frozen peas last about 8 months in the freezer, and are best within 6 months.
-- [Frozen Pierogies](https://tryspoiled.com/food/frozen-pierogies/): Frozen pierogies last about 6 months in the freezer, and are best within 4 months.
-- [Frozen Pizza](https://tryspoiled.com/food/frozen-pizza/): Frozen pizza lasts about 4 months in the freezer, and is best within 3 months.
-- [Frozen Smoothie Packs](https://tryspoiled.com/food/frozen-smoothie-packs/): Frozen smoothie packs last about 1 year in the freezer, and are best within 9 months.
-- [Frozen Snacks](https://tryspoiled.com/food/frozen-snacks/): Frozen snacks last about 6 months in the freezer, and are best within 4 months.
-- [Frozen Waffles](https://tryspoiled.com/food/frozen-waffles/): Frozen waffles last about 4 months in the freezer, and are best within 3 months.
-- [Ice Cream](https://tryspoiled.com/food/ice-cream/): Ice cream lasts about 2 months in the freezer, and is best within 45 days.
-- [Ice Cream Bars](https://tryspoiled.com/food/ice-cream-bars/): Ice cream bars last about 2 months in the freezer, and are best within 45 days.
-- [Puff Pastry](https://tryspoiled.com/food/puff-pastry/): Puff pastry lasts about 6 months in the freezer, and is best within 5 months.
-- [Veggie Burgers](https://tryspoiled.com/food/veggie-burgers/): Veggie burgers last about 6 months in the freezer, and are best within 4 months.
-- [Whipped Topping](https://tryspoiled.com/food/whipped-topping/): Whipped topping lasts about 6 months in the freezer, and is best within 4 months.
 
-### Drinks
-
-- [Bottled Iced Tea](https://tryspoiled.com/food/bottled-iced-tea/): Bottled iced tea lasts about 4 months in the pantry, unopened, and is best within 3 months.
-- [Bottled Smoothies](https://tryspoiled.com/food/bottled-smoothies/): Bottled smoothies last about 7 days in the fridge, and are best within 5 days.
-- [Bottled Water](https://tryspoiled.com/food/bottled-water/): Bottled water lasts about 1 year in the pantry, unopened, and is best within 9 months.
-- [Coconut Water](https://tryspoiled.com/food/coconut-water/): Coconut water lasts about 1 year in the pantry, unopened, and is best within 9 months.
-- [Cold Brew Coffee](https://tryspoiled.com/food/cold-brew-coffee/): Cold brew coffee lasts about 2 months in the fridge, and is best within 45 days.
-- [Fruit Nectar](https://tryspoiled.com/food/fruit-nectar/): Fruit nectar lasts about 1 year in the pantry, unopened, and is best within 9 months.
-- [Ground Coffee](https://tryspoiled.com/food/ground-coffee/): Ground coffee lasts about 6 months in the pantry, unopened, and is best within 4 months.
-- [Hot Cocoa Mix](https://tryspoiled.com/food/hot-cocoa-mix/): Hot cocoa mix lasts about 18 months in the pantry, unopened, and is best within 1 year.
-- [Kombucha](https://tryspoiled.com/food/kombucha/): Kombucha lasts about 3 months in the fridge, and is best within 2 months.
-- [Orange Juice](https://tryspoiled.com/food/orange-juice/): Orange juice lasts about 10 days in the fridge, and is best within 7 days.
-- [Protein Shakes](https://tryspoiled.com/food/protein-shakes/): Protein shakes last about 9 months in the pantry, unopened, and are best within 6 months.
-- [Soda](https://tryspoiled.com/food/soda/): Soda lasts about 9 months in the pantry, unopened, and is best within 6 months.
-- [Sparkling Water](https://tryspoiled.com/food/sparkling-water/): Sparkling water lasts about 9 months in the pantry, unopened, and is best within 6 months.
-- [Sports Drinks](https://tryspoiled.com/food/sports-drinks/): Sports drinks last about 9 months in the pantry, unopened, and are best within 6 months.
-- [Tea Bags](https://tryspoiled.com/food/tea-bags/): Tea bags last about 18 months in the pantry, unopened, and are best within 1 year.
 
 ## About
 
