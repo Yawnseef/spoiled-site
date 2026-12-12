@@ -1,5 +1,5 @@
 {
- "_note": "Batch 1 (pilot): high-waste everyday foods that have at least 2 recipes in the app. build-food-pages.mjs builds only these while config.batch is \"pilot\"; set it to \"all\" to build every catalog food.",
+ "_note": "Foods built while config.batch is \"pilot\" (batch 1: 67 high-waste foods, live 2026-12-12; batch 2: 26 pantry staples). Each needs a storage mistake and 2+ recipes. Set config.batch to \"all\" to build every catalog food.",
  "foods": [
   "spinach",
   "lettuce",
@@ -74,5 +74,33 @@
   "cooked_chicken": [
    "rotisserie_chicken"
   ]
- }
+ },
+ "batch2": [
+  "olive_oil",
+  "soy_sauce",
+  "olives",
+  "orzo",
+  "pasta",
+  "rice",
+  "oats",
+  "flour",
+  "lentils",
+  "chickpeas",
+  "tuna",
+  "canned_tomatoes",
+  "oregano",
+  "spices",
+  "honey",
+  "black_beans",
+  "peanut_butter",
+  "sugar",
+  "maple_syrup",
+  "ketchup",
+  "mustard",
+  "mayonnaise",
+  "salsa",
+  "pasta_sauce",
+  "almonds",
+  "margarine"
+ ]
 }

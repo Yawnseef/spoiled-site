@@ -1,6 +1,6 @@
 # Spoiled
 
-> Spoiled is an iPhone app that scans grocery receipts, tracks what is in your fridge, freezer and pantry, and reminds you before food goes bad. This site has a free food storage guide: how long 67 everyday foods last, how to tell when they have gone bad, how to store them, and whether they freeze.
+> Spoiled is an iPhone app that scans grocery receipts, tracks what is in your fridge, freezer and pantry, and reminds you before food goes bad. This site has a free food storage guide: how long 93 everyday foods last, how to tell when they have gone bad, how to store them, and whether they freeze.
 
 Storage times are estimates based on USDA FoodKeeper and FDA guidance. They are not a guarantee that a food is safe: when in doubt, throw it out. Each page gives the time for the place the food is usually kept; "Varies" means we do not give a number for that place.
 
@@ -58,6 +58,7 @@ Storage times are estimates based on USDA FoodKeeper and FDA guidance. They are 
 - [Cream Cheese](https://tryspoiled.com/food/cream-cheese/): Cream cheese lasts about 3 weeks in the fridge, and is best within 2 weeks.
 - [Feta Cheese](https://tryspoiled.com/food/feta-cheese/): Feta cheese lasts about 30 days in the fridge, and is best within 3 weeks.
 - [Heavy Cream](https://tryspoiled.com/food/heavy-cream/): Heavy cream lasts about 10 days in the fridge, and is best within 7 days.
+- [Margarine](https://tryspoiled.com/food/margarine/): Margarine lasts about 6 months in the fridge, and is best within 4 months.
 - [Milk](https://tryspoiled.com/food/milk/): Milk lasts about 7 days in the fridge, and is best within 5 days.
 - [Mozzarella](https://tryspoiled.com/food/mozzarella/): Mozzarella lasts about 3 weeks in the fridge, and is best within 2 weeks.
 - [Parmesan Cheese](https://tryspoiled.com/food/parmesan-cheese/): Parmesan cheese lasts about 45 days in the fridge, and is best within 30 days.
@@ -98,10 +99,45 @@ Storage times are estimates based on USDA FoodKeeper and FDA guidance. They are 
 - [Hamburger Buns](https://tryspoiled.com/food/hamburger-buns/): Hamburger buns last about 6 days in the pantry, and are best within 4 days.
 - [Pita Bread](https://tryspoiled.com/food/pita-bread/): Pita bread lasts about 7 days in the pantry, and is best within 5 days.
 
+### Grains, pasta, beans and nuts
 
+- [Almonds](https://tryspoiled.com/food/almonds/): Almonds last about 6 months in the pantry, unopened.
+- [Dried Lentils](https://tryspoiled.com/food/dried-lentils/): Dried lentils last about 1 year in the pantry, unopened.
+- [Dry Pasta](https://tryspoiled.com/food/dry-pasta/): Dry pasta lasts about 18 months in the pantry, unopened.
+- [Flour](https://tryspoiled.com/food/flour/): Flour lasts about 8 months in the pantry, unopened.
+- [Oats](https://tryspoiled.com/food/oats/): Oats last about 1 year in the pantry, unopened.
+- [Orzo](https://tryspoiled.com/food/orzo/): Orzo lasts about 18 months in the pantry, unopened.
+- [Uncooked White Rice](https://tryspoiled.com/food/uncooked-white-rice/): Uncooked white rice lasts about 24 months in the pantry, unopened.
 
+### Canned and jarred
 
+- [Canned Black Beans](https://tryspoiled.com/food/canned-black-beans/): Canned black beans last about 2 years in the pantry, unopened.
+- [Canned Chickpeas](https://tryspoiled.com/food/canned-chickpeas/): Canned chickpeas last about 2 years in the pantry, unopened.
+- [Canned Tomatoes](https://tryspoiled.com/food/canned-tomatoes/): Canned tomatoes last about about 21 months in the pantry, unopened.
+- [Canned Tuna](https://tryspoiled.com/food/canned-tuna/): Canned tuna lasts about 3 years in the pantry, unopened.
+- [Jarred Pasta Sauce](https://tryspoiled.com/food/jarred-pasta-sauce/): Jarred pasta sauce lasts about 15 months in the pantry, unopened.
+- [Jarred Salsa](https://tryspoiled.com/food/jarred-salsa/): Jarred salsa lasts about 1 year in the pantry, unopened.
+- [Olives](https://tryspoiled.com/food/olives/): Olives last about 1 year in the pantry, unopened.
+- [Peanut Butter](https://tryspoiled.com/food/peanut-butter/): Peanut butter lasts about 9 months in the pantry, unopened.
 
+### Oils, sauces and dressings
+
+- [Ketchup](https://tryspoiled.com/food/ketchup/): Ketchup lasts about 1 year in the pantry, unopened.
+- [Mayonnaise](https://tryspoiled.com/food/mayonnaise/): Mayonnaise lasts about 3 months in the pantry, unopened.
+- [Mustard](https://tryspoiled.com/food/mustard/): Mustard lasts about 1 year in the pantry, unopened.
+- [Olive Oil](https://tryspoiled.com/food/olive-oil/): Olive oil lasts about 1 year in the pantry, unopened.
+- [Soy Sauce](https://tryspoiled.com/food/soy-sauce/): Soy sauce lasts about 18 months in the pantry, unopened.
+
+### Spices and baking
+
+- [Dried Oregano](https://tryspoiled.com/food/dried-oregano/): Dried oregano lasts about 1 year in the pantry, unopened.
+- [Spices](https://tryspoiled.com/food/spices/): Spices last about 1 year in the pantry, unopened.
+
+### Sweets and snacks
+
+- [Honey](https://tryspoiled.com/food/honey/): Honey lasts about 2 years in the pantry, unopened.
+- [Maple Syrup](https://tryspoiled.com/food/maple-syrup/): Maple syrup lasts about 1 year in the pantry, unopened.
+- [Sugar](https://tryspoiled.com/food/sugar/): Sugar lasts about 2 years in the pantry, unopened.
 
 ### Frozen foods
 
