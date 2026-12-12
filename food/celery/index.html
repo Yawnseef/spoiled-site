@@ -6,12 +6,11 @@
 <title>How long does celery last in the fridge? | Spoiled</title>
 <meta name="description" content="Celery lasts about 2 weeks in the fridge, and is best within 10 days. How to tell if it has gone bad, how to store it, and whether you can freeze it.">
 <link rel="canonical" href="https://tryspoiled.com/food/celery/">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#E2EBD5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0D1714" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080A">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/outfit-600semibold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
-<link rel="preload" href="/assets/fonts/outfit-400regular.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Spoiled">
 <meta property="og:title" content="How long does celery last in the fridge? | Spoiled">
@@ -25,105 +24,139 @@
 <meta name="twitter:description" content="Celery lasts about 2 weeks in the fridge, and is best within 10 days. How to tell if it has gone bad, how to store it, and whether you can freeze it.">
 <meta name="twitter:image" content="https://tryspoiled.com/assets/food/celery.webp">
 <script src="/assets/js/food-calc.js" defer></script>
-<style>/* Food guide styles, inlined after /style.css (which holds the palettes, header and footer). */
-@font-face { font-family: Outfit; font-weight: 400; font-display: swap; src: url(/assets/fonts/outfit-400regular.woff2) format("woff2"); }
-@font-face { font-family: Outfit; font-weight: 600; font-display: swap; src: url(/assets/fonts/outfit-600semibold.woff2) format("woff2"); }
-body { font: 17px/1.6 Outfit, ui-rounded, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
-a { color: var(--ink); text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
-a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
-.crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 2px 8px; padding: 0; margin: 14px 0 10px; font-size: 14.5px; color: var(--soft); }
-.crumbs a { color: var(--soft); text-decoration: none; }
+<style>/* Food guide styles, inlined into each food page after /style.css (tokens, light, header, footer, cards).
+Layout from the research playbook: a 1080 px, 12-column page. The guide takes 7 columns; the calculator and
+the food's tick ring take 5 and stay in view. On a phone the answer and the calculator come first. */
+:root { --wrap: 1080px; --light-h: 720px; }
+main { padding-top: 24px; }
+h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.08; letter-spacing: -.03em; }
+.crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0 8px; padding: 0; margin: 0 0 16px; font-size: .875rem; color: var(--ink-3); }
+.crumbs a { color: var(--ink-2); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; margin: 0 -8px; }
+.crumbs li { display: inline-flex; align-items: center; min-height: 44px; }
 .crumbs a:hover { color: var(--ink); text-decoration: underline; }
-.crumbs li + li::before { content: "/"; margin-right: 8px; opacity: .6; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: 26px 26px 30px; }
-.hero { display: grid; grid-template-columns: 132px 1fr; gap: 20px; align-items: center; margin-bottom: 16px; }
-.hero img { width: 132px; height: 132px; }
-h1 { font-size: 32px; line-height: 1.15; letter-spacing: -0.4px; margin: 0; font-weight: 600; }
-h2 { font-size: 22px; line-height: 1.25; margin: 30px 0 10px; padding-top: 20px; border-top: 1px solid var(--line); font-weight: 600; }
-h3 { font-size: 17px; margin: 18px 0 4px; font-weight: 600; }
-p, li { margin: 0 0 9px; }
-ul { padding-left: 22px; }
-.answer { background: var(--note); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 16px; padding: 12px 16px; margin: 0; }
-.answer strong { font-weight: 600; }
-.meta, .soft { color: var(--soft); font-size: 15px; }
-.fine { margin-top: 26px; font-size: 14px; }
-.meta { margin: 14px 0 0; }
+.crumbs li + li::before { content: "/"; margin-right: 8px; }
+.fgrid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
+.fhead { grid-column: 1 / span 7; padding-bottom: 40px; }
+.fgrid > article { grid-column: 1 / span 7; }
+.fgrid > .calc { grid-column: 8 / span 5; grid-row: 1 / span 2; position: sticky; top: calc(var(--bar-h) + 24px); }
+.answer { font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.5; margin: 20px 0 0; max-width: 50ch; }
+.meta { margin: 16px 0 0; font-size: .875rem; }
+.soft { font-size: .9375rem; }
+.fine { margin-top: 24px; font-size: .875rem; }
+/* lifespan bar: best-quality stretch, then the rest of the safe time */
+.lifebar { height: 12px; border-radius: 6px; margin: 28px 0 0; background: var(--surface-hover); overflow: hidden; }
+.lifebar i { display: block; height: 100%; border-radius: 6px 0 0 6px; background: var(--fresh); }
+.lifekey { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; margin: 8px 0 0; font-size: .875rem; color: var(--ink-2); max-width: none; }
+.lifekey span:first-child { color: var(--ink); }
+h2 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.02em; margin: 40px 0 12px; padding-top: 32px; border-top: 1px solid var(--border-hairline); }
+h2.first, .calc h2, .cta h2, .related h2, .group h2 { margin-top: 0; padding-top: 0; border: 0; }
+h3 { font-size: 1.0625rem; letter-spacing: 0; margin: 20px 0 4px; }
+li { margin: 0 0 8px; }
+article p, article li { max-width: 68ch; }
 .table { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 16px; margin: 4px 0 14px; }
-caption { text-align: left; color: var(--soft); font-size: 15px; padding-bottom: 6px; }
-th, td { text-align: left; vertical-align: top; padding: 10px 10px 10px 0; border-bottom: 1px solid var(--line); }
-thead th { font-weight: 600; color: var(--soft); font-size: 14.5px; }
-tbody th { font-weight: 600; }
-tr.main td:nth-child(2) { font-weight: 600; }
-.safety { background: var(--note); border-radius: 16px; padding: 12px 16px; font-size: 16px; }
+caption { text-align: left; color: var(--ink-3); font-size: .875rem; padding-bottom: 8px; }
+thead th { font-size: .875rem; color: var(--ink-2); font-weight: 400; }
+tr.main td:nth-child(2) { font-weight: 600; color: var(--ink); }
+.safety, .mistake, .twohour { background: var(--surface-1); border: 1px solid var(--border-hairline); border-radius: var(--r-in); padding: 16px 20px; margin: 16px 0; }
+.safety { font-size: .9375rem; max-width: none; }
+.mistake { padding-bottom: 4px; }
+.mistake h3 { margin-top: 0; font-family: var(--head); }
+.twohour p { margin: 0; }
+.twohour .bar { height: 8px; border-radius: 4px; margin: 14px 0 0; background: var(--late); overflow: hidden; }
+.twohour .bar i { display: block; width: 50%; height: 100%; background: var(--soon); }
+.twohour .key { display: flex; justify-content: space-between; margin-top: 6px; font-size: .8125rem; color: var(--ink-3); max-width: none; }
 .recipes { list-style: none; padding: 0; }
-.recipes li { padding: 10px 0; border-bottom: 1px solid var(--line); }
-.cta { background: var(--note); border: 1px solid var(--line); border-radius: 22px; padding: 4px 20px 16px; margin-top: 30px; }
-.cta h2 { border: 0; padding-top: 12px; margin-top: 4px; }
-.button { display: inline-block; background: var(--accent); color: var(--on-accent); padding: 12px 22px; border-radius: 999px; text-decoration: none; font-weight: 600; }
-.sources { font-size: 16px; }
-.related { margin-top: 10px; }
-.related h2 { border: 0; }
-.tiles { list-style: none; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
-.tiles li { margin: 0; }
-.tiles a { display: flex; gap: 10px; align-items: center; background: var(--note); border: 1px solid var(--line); border-radius: 18px; padding: 8px 12px; text-decoration: none; min-height: 64px; }
-.tiles a:hover { border-color: var(--accent); }
-.tiles img { width: 44px; height: 44px; flex: none; }
-.tiles strong { display: block; font-weight: 600; line-height: 1.25; }
-.tiles span span { color: var(--soft); font-size: 14.5px; }
-.card .tiles a { background: var(--bg); }
-.jump ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
-.jump a { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 15px; text-decoration: none; }
-.calc { background: var(--note); border: 1px solid var(--line); border-radius: 22px; padding: 6px 18px 16px; margin: 16px 0 0; }
-.calc h2 { border: 0; padding-top: 10px; margin: 0 0 6px; }
-.calc fieldset { border: 0; padding: 0; margin: 0 0 10px; }
-.calc legend { font-weight: 600; font-size: 15.5px; padding: 0; margin-bottom: 6px; }
+.recipes li { padding: 12px 0; border-bottom: 1px solid var(--border-hairline); max-width: none; }
+.sources { font-size: .9375rem; }
+/* "Is it still good?": the ring on top, then the three choices, then the verdict */
+.calc { background-color: var(--surface-1); border: 1px solid var(--border-hairline); border-radius: var(--r); box-shadow: var(--card-shadow); padding: 12px 24px 24px; background-image: var(--spot); background-size: 100% 300px; background-repeat: no-repeat; }
+.calc-art { display: flex; flex-direction: column; align-items: center; padding: 16px 0 20px; }
+.calc-art .shelf { --shelf-w: 240px; --shelf-rise: 96px; --shelf-fall: 44px; margin-top: -3px; }
+.calc-art .fr { --s: 184px; }
+@keyframes ringin { from { opacity: 0; } to { opacity: 1; } }
+.calc-art .ring { animation: ringin .26s var(--ease); }
+.calc h2 { font-size: 1.5rem; margin-bottom: 16px; }
+.calc fieldset { border: 0; padding: 0; margin: 0 0 16px; }
+.calc legend { font-size: .875rem; color: var(--ink-2); padding: 0; margin-bottom: 8px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { position: relative; }
 .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.chip span { display: inline-block; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 8px 14px; font-size: 15px; line-height: 1.2; min-height: 36px; }
-.chip input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
-.chip input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
-.pick { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 6px 10px; min-height: 36px; }
-.calc-out { display: block; background: var(--surface); border-radius: 16px; padding: 12px 14px; margin-top: 4px; font-size: 17px; }
-.calc-out strong { font-weight: 600; }
-.calc-cta { margin: 12px 0 0; }
-.mistake { border-left: 4px solid var(--accent); padding: 2px 0 2px 14px; margin: 14px 0; }
-.mistake h3 { margin-top: 0; }
-.video video { width: 100%; max-width: 360px; height: auto; border-radius: 18px; background: #000; }
-@media (max-width: 560px) {
-.card { padding: 20px 16px 24px; border-radius: 22px; }
-.hero { grid-template-columns: 76px 1fr; gap: 14px; margin-bottom: 12px; }
-.hero img { width: 76px; height: 76px; }
-h1 { font-size: 26px; }
+.chip span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 9999px; background: var(--surface-2); border: 1px solid var(--border-hairline); color: var(--ink-2); font-size: .9375rem; }
+.chip:hover span { background: var(--surface-hover); }
+.chip input:checked + span { background: var(--surface-hover); border-color: var(--accent); color: var(--ink); }
+.chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+.pick { font: inherit; color: var(--ink); background: var(--surface-2); border: 1px solid var(--border-hairline); border-radius: var(--r-in); padding: 0 12px; min-height: 44px; color-scheme: dark; }
+.calc-out { display: block; background: var(--surface-2); border-radius: var(--r-in); padding: 16px; min-height: 96px; line-height: 1.5; color: var(--ink-2); }
+.calc-out strong { font: 600 1.125rem/1.3 var(--body); display: block; margin-bottom: 4px; }
+.calc-cta { margin: 16px 0 0; font-size: .9375rem; }
+/* app card after the guide: one calm card, straight-on phone */
+.cta { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; margin: 40px 0 0; padding: 0 0 0 28px; overflow: hidden; }
+.cta > div:first-child { padding: 28px 0; }
+.cta .shot { height: 260px; padding: 28px 28px 0 0; overflow: hidden; }
+.cta .phone { --pw: 190px; }
+main > .cta { margin: 16px 0 40px; }
+/* tiles: related foods and the index */
+.related { margin-top: 72px; }
+.related h2 { margin-bottom: 20px; }
+.tiles { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(208px, 1fr)); }
+.related .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tiles li { margin: 0; }
+.tiles a { display: flex; gap: 12px; align-items: center; background: var(--surface-1); border: 1px solid var(--border-hairline); border-radius: var(--r-in); padding: 8px 12px; text-decoration: none; min-height: 64px; }
+.tiles a:hover { background: var(--surface-hover); }
+.tiles img { width: 44px; height: 44px; flex: none; }
+.tiles strong { display: block; line-height: 1.25; font-family: var(--head); }
+.tiles span span { color: var(--ink-2); font-size: .875rem; }
+.ihero { padding: 16px 0 56px; max-width: 760px; }
+.group { margin-bottom: 48px; }
+.group h2 { font-size: 1.375rem; margin-bottom: 16px; }
+.jump ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0 8px; margin: 24px 0 0 -8px; }
+.jump li { margin: 0; }
+.jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; font-size: .9375rem; color: var(--ink-2); }
+.jump a:hover { color: var(--ink); }
+.video video { width: 100%; max-width: 360px; height: auto; border-radius: var(--r-in); background: var(--bg-canvas); }
+@media (max-width: 920px) {
+main { padding-top: 8px; }
+.fgrid { display: block; }
+.fhead { padding-bottom: 24px; }
+.fgrid > .calc { position: static; margin-bottom: 40px; padding: 8px 16px 20px; }
+.calc-art { padding: 8px 0 16px; }
+.calc-art .fr { --s: 132px; }
+.cta { grid-template-columns: 1fr; padding: 0 20px; }
+.cta > div:first-child { padding: 24px 0 0; }
+.cta .shot { height: 220px; padding: 16px 0 0; display: flex; justify-content: center; }
+.related { margin-top: 48px; }
+.related .tiles { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.ihero { padding-bottom: 40px; }
 }</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tryspoiled.com/food/celery/#article","headline":"How long does celery last in the fridge?","description":"Celery lasts about 2 weeks in the fridge, and is best within 10 days. How to tell if it has gone bad, how to store it, and whether you can freeze it.","image":"https://tryspoiled.com/assets/food/celery.webp","inLanguage":"en-US","datePublished":"2026-12-11","dateModified":"2026-12-11","mainEntityOfPage":"https://tryspoiled.com/food/celery/","about":{"@type":"Thing","name":"Celery"},"author":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/"},"publisher":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/","logo":{"@type":"ImageObject","url":"https://tryspoiled.com/favicon.svg"}},"citation":["https://www.foodsafety.gov/keep-food-safe/foodkeeper-app","https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely"]},{"@type":"FAQPage","@id":"https://tryspoiled.com/food/celery/#faq","mainEntity":[{"@type":"Question","name":"How long does celery last?","acceptedAnswer":{"@type":"Answer","text":"Celery lasts about 2 weeks in the fridge, and is best within 10 days. These are estimates based on USDA FoodKeeper and FDA guidance. When in doubt, throw it out."}},{"@type":"Question","name":"How can you tell if celery has gone bad?","acceptedAnswer":{"@type":"Answer","text":"Throw it out if you notice any of these: slimy, mushy stalks; brown, black or moldy patches; bendy, rubbery stalks that will not crisp up; sour or rotten smell."}},{"@type":"Question","name":"How should you store celery?","acceptedAnswer":{"@type":"Answer","text":"Keep the whole bunch in the crisper drawer, wrapped in foil or a loose bag. Or stand cut stalks in a container of water. Wash it only as you use it."}},{"@type":"Question","name":"Can you freeze celery?","acceptedAnswer":{"@type":"Answer","text":"Yes, but the texture changes. Celery can be frozen chopped, but turns soft and watery when thawed. Use it in soups, stews and stock, not raw."}},{"@type":"Question","name":"What is the most common mistake when storing celery?","acceptedAnswer":{"@type":"Answer","text":"Leaving it loose and uncovered in the crisper. Open air makes stalks go limp and rubbery; wrap it in foil or keep cut sticks in water to keep it crisp."}},{"@type":"Question","name":"What changes once celery is opened?","acceptedAnswer":{"@type":"Answer","text":"Once cut, keep the sticks in water or wrapped, and use them soon."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tryspoiled.com/"},{"@type":"ListItem","position":2,"name":"Food storage guide","item":"https://tryspoiled.com/food/"},{"@type":"ListItem","position":3,"name":"Celery","item":"https://tryspoiled.com/food/celery/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tryspoiled.com/#org","name":"Spoiled","url":"https://tryspoiled.com/","logo":{"@type":"ImageObject","url":"https://tryspoiled.com/favicon.svg"}},{"@type":"WebSite","@id":"https://tryspoiled.com/#site","url":"https://tryspoiled.com/","name":"Spoiled","publisher":{"@id":"https://tryspoiled.com/#org"}},{"@type":"Article","@id":"https://tryspoiled.com/food/celery/#article","headline":"How long does celery last in the fridge?","description":"Celery lasts about 2 weeks in the fridge, and is best within 10 days. How to tell if it has gone bad, how to store it, and whether you can freeze it.","image":"https://tryspoiled.com/assets/food/celery.webp","inLanguage":"en-US","datePublished":"2026-12-11","dateModified":"2026-12-11","mainEntityOfPage":"https://tryspoiled.com/food/celery/","about":{"@type":"Thing","name":"Celery"},"author":{"@id":"https://tryspoiled.com/#org"},"publisher":{"@id":"https://tryspoiled.com/#org"},"isPartOf":{"@id":"https://tryspoiled.com/#site"},"citation":["https://www.foodsafety.gov/keep-food-safe/foodkeeper-app","https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tryspoiled.com/"},{"@type":"ListItem","position":2,"name":"Food storage guide","item":"https://tryspoiled.com/food/"},{"@type":"ListItem","position":3,"name":"Fruits and vegetables","item":"https://tryspoiled.com/food/#produce"},{"@type":"ListItem","position":4,"name":"Celery","item":"https://tryspoiled.com/food/celery/"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site">
-  <a class="brand" href="/">Spoiled<span>.</span></a>
+<header class="site"><div>
+  <a class="brand" href="/" aria-label="Spoiled home">Spoiled</a>
   <nav class="site" aria-label="Pages">
-    <a href="/food/">Food</a>
+    <a href="/food/" aria-current="page">Food guide</a>
     <a href="/support">Support</a>
-    <a href="/privacy">Privacy</a>
-    <a href="/terms">Terms</a>
+    <a class="get" href="/#get">Get the app</a>
   </nav>
-</header>
-<main id="main">
+</div></header>
+<main id="main" class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><ol>
 <li><a href="/">Home</a></li>
 <li><a href="/food/">Food storage guide</a></li>
 <li><a href="/food/#produce">Fruits and vegetables</a></li>
 <li aria-current="page">Celery</li>
 </ol></nav>
-<article class="card">
-<div class="hero">
-<img src="/assets/food/celery.webp" width="256" height="256" alt="3D illustration of celery" fetchpriority="high" decoding="async">
+<div class="fgrid">
+<div class="fhead">
 <h1>How long does celery last in the fridge?</h1>
-</div>
 <p class="answer"><strong>Celery lasts about 2 weeks in the fridge, and is best within 10 days.</strong> Celery stays crisp for a good while in the fridge, but goes limp, rubbery and eventually slimy if it dries out or gets wet.</p>
-<section class="calc" id="still-good" aria-labelledby="calc-h" data-shelf="14" data-prime="10" data-place="fridge" data-freeze="texture" data-sealed="0" data-cold="0" data-fresh="1" data-opened="Once cut, keep the sticks in water or wrapped, and use them soon." data-name="celery" data-many="0">
+<div class="lifebar" role="img" aria-label="Best within 10 days, lasts about 2 weeks in the fridge"><i style="width:71.4%"></i></div>
+<p class="lifekey"><span>Best within 10 days</span><span>Lasts about 2 weeks in the fridge</span></p>
+<p class="meta">Updated <time datetime="2026-12-11">December 11, 2026</time>. Source: USDA FoodKeeper and FDA guidance. Fridge at or below 40°F (4°C), freezer at 0°F (-18°C).</p>
+</div>
+<section class="calc" id="still-good" aria-labelledby="calc-h" data-shelf="14" data-prime="10" data-place="fridge" data-freeze="texture" data-sealed="0" data-cold="0" data-fresh="1" data-opened="Once cut, keep the sticks in water or wrapped, and use them soon." data-name="celery" data-many="0" data-art="/assets/food/celery.webp">
+<div class="calc-art"><span class="fr"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 2.8L50.0 12.8" style="stroke:rgb(91,212,154)"/><path d="M63.9 4.9L61.0 14.5" style="stroke:rgb(91,212,154)"/><path d="M76.6 11.0L71.0 19.3" style="stroke:rgb(91,212,154)"/><path d="M86.9 20.6L79.1 26.8" style="stroke:rgb(91,212,154)"/><path d="M93.9 32.8L84.6 36.4" style="stroke:rgb(91,212,154)"/><path d="M97.1 46.5L87.1 47.2" style="stroke:rgb(91,212,154)"/><path d="M96.0 60.5L86.3 58.3" style="stroke:rgb(91,212,154)"/><path d="M90.9 73.6L82.2 68.6" style="stroke:rgb(91,212,154)"/><path d="M82.1 84.6L75.3 77.3" style="stroke:rgb(91,212,154)"/><path d="M70.5 92.5L66.1 83.5" style="stroke:rgb(91,212,154)"/><path d="M57.0 96.7L55.5 86.8" style="stroke:rgb(91,212,154)"/><path d="M43.0 96.7L44.5 86.8" style="stroke:rgb(91,212,154)"/><path d="M29.5 92.5L33.9 83.5" style="stroke:rgb(91,212,154)"/><path d="M17.9 84.6L24.7 77.3" style="stroke:rgb(91,212,154)"/><path d="M9.1 73.6L17.8 68.6" style="stroke:rgb(91,212,154)"/><path d="M4.0 60.5L13.7 58.3" style="stroke:rgb(91,212,154)"/><path d="M2.9 46.5L12.9 47.2" style="stroke:rgb(91,212,154)"/><path d="M6.1 32.8L15.4 36.4" style="stroke:rgb(91,212,154)"/><path d="M13.1 20.6L20.9 26.8" style="stroke:rgb(91,212,154)"/><path d="M23.4 11.0L29.0 19.3" style="stroke:rgb(91,212,154)"/><path d="M36.1 4.9L39.0 14.5" style="stroke:rgb(91,212,154)"/></svg><img src="/assets/food/celery.webp" width="256" height="256" alt="3D illustration of celery" fetchpriority="high" decoding="async" style="view-transition-name:food-icon-celery"></span><i class="shelf"></i></div>
 <h2 id="calc-h">Is it still good?</h2>
 <fieldset><legend>When did you buy it?</legend>
 <div class="chips"><label class="chip"><input type="radio" name="bought" value="0" checked><span>Today</span></label><label class="chip"><input type="radio" name="bought" value="1"><span>Yesterday</span></label><label class="chip"><input type="radio" name="bought" value="2"><span>2 days ago</span></label><label class="chip"><input type="radio" name="bought" value="3"><span>3 days ago</span></label><label class="chip"><input type="radio" name="bought" value="5"><span>5 days ago</span></label><label class="chip"><input type="radio" name="bought" value="7"><span>A week ago</span></label><label class="chip date"><input type="radio" name="bought" value="date"><span>Pick a date</span></label><input type="date" class="pick" aria-label="Date you got it" hidden></div>
@@ -134,12 +167,11 @@ h1 { font-size: 26px; }
 <fieldset><legend>Whole or cut?</legend>
 <div class="chips"><label class="chip"><input type="radio" name="opened" value="0" checked><span>Whole</span></label><label class="chip"><input type="radio" name="opened" value="1"><span>Cut</span></label></div>
 </fieldset>
-<output class="calc-out" aria-live="polite"><strong>Celery lasts about 2 weeks in the fridge, and is best within 10 days.</strong> Choose when you got it to see a date.</output>
-<p class="calc-cta"><a class="button" href="/">Track it and get a reminder in Spoiled</a></p>
+<output class="calc-out" role="status" aria-live="polite"><span><strong>Celery lasts about 2 weeks in the fridge, and is best within 10 days.</strong> Choose when you got it to see a date.</span></output>
+<p class="calc-cta"><a href="/#get">Get a reminder in Spoiled</a></p>
 </section>
-<p class="meta">Updated <time datetime="2026-12-11">December 11, 2026</time>. Based on USDA FoodKeeper and FDA guidance.</p>
-
-<h2 id="how-long">Celery storage times</h2>
+<article>
+<h2 id="how-long" class="first">Celery storage times</h2>
 <div class="table"><table>
 <caption>How long celery keeps in each place</caption>
 <thead><tr><th scope="col">Where</th><th scope="col">How long</th><th scope="col">Notes</th></tr></thead>
@@ -175,6 +207,7 @@ h1 { font-size: 26px; }
 
 <h2 id="freeze">Can you freeze celery?</h2>
 <p><strong>Yes, but the texture changes.</strong> Celery can be frozen chopped, but turns soft and watery when thawed. Use it in soups, stews and stock, not raw.</p>
+<p class="soft">Freezer times are about quality. Food kept frozen at 0°F (-18°C) stays safe, but its texture and flavor slowly drop.</p>
 
 <h2 id="recipes">Rescue recipes that use celery</h2>
 <ul class="recipes">
@@ -184,10 +217,13 @@ h1 { font-size: 26px; }
 </ul>
 <p class="soft">These recipes are in the Spoiled app.</p>
 
-<section class="cta" aria-labelledby="cta-h">
+<section class="cta card" aria-labelledby="cta-h">
+<div>
 <h2 id="cta-h">Track celery in Spoiled</h2>
 <p>Scan your grocery receipt and Spoiled adds celery to your fridge, freezer or pantry by itself, then reminds you before it goes bad. It also suggests recipes that use up what is about to spoil.</p>
-<a class="button" href="/">Coming soon to the App Store</a>
+<p><a class="btn" href="/#get">Get Spoiled</a></p>
+</div>
+<div class="shot" aria-hidden="true"><span class="phone"><img src="/assets/app/fridge.webp" srcset="/assets/app/fridge-s.webp 468w, /assets/app/fridge.webp 780w" sizes="200px" width="780" height="1688" alt="" loading="lazy" decoding="async"></span></div>
 </section>
 
 <h2 id="faq">Questions people ask</h2>
@@ -214,6 +250,7 @@ h1 { font-size: 26px; }
 </section>
 <p class="meta fine">Storage times are estimates based on USDA FoodKeeper and FDA guidance, not a guarantee that a food is safe. Always check the date on the package. When in doubt, throw it out. <a href="/terms">Terms</a> &middot; Food icons: <a href="/assets/food/LICENSE.md">credits</a></p>
 </article>
+</div>
 
 <section class="related" aria-labelledby="rel-h">
 <h2 id="rel-h">Related foods</h2>
@@ -227,11 +264,12 @@ h1 { font-size: 26px; }
 </ul>
 </section>
 </main>
-<footer class="site">
-  <span>Spoiled</span>
-  <a href="/support">Support</a>
-  <a href="/privacy">Privacy Policy</a>
-  <a href="/terms">Terms of Use</a>
-</footer>
+<footer class="site"><div>
+  <div><h2>Spoiled</h2><ul><li><a href="/#get">Get the app</a></li><li><a href="/#how">How it works</a></li><li><a href="/support">Support</a></li><li><a href="mailto:support@tryspoiled.com">support@tryspoiled.com</a></li></ul></div>
+  <div><h2>Storage guides</h2><ul><li><a href="/food/#produce">Fruits and vegetables</a></li><li><a href="/food/#herbs">Fresh herbs</a></li><li><a href="/food/#dairy">Dairy</a></li><li><a href="/food/#eggs">Eggs</a></li><li><a href="/food/#meat">Meat and poultry</a></li></ul></div>
+  <div><h2>Tools</h2><ul><li><a href="#still-good">Is it still good? calculator</a></li><li><a href="/food/">All foods A to Z</a></li></ul></div>
+  <div><h2>Legal</h2><ul><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms of Use</a></li><li><a href="/terms">Food safety notice</a></li></ul></div>
+  <p class="fine">Storage times on this site are estimates based on USDA FoodKeeper and FDA guidance. When in doubt, throw it out.</p>
+</div></footer>
 </body>
 </html>
