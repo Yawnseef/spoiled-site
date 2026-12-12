@@ -249,7 +249,7 @@ function calcSection(p) {
   const radio = (name, value, label, checked) => `<label class="chip"><input type="radio" name="${name}" value="${value}"${checked ? ' checked' : ''}><span>${esc(label)}</span></label>`;
   const verbNoun = ['meat', 'seafood', 'other'].includes(p.category) ? 'buy or cook' : 'buy';
   return `<section class="calc" id="still-good" aria-labelledby="${id('h')}" data-shelf="${p.shelfLifeDays}" data-prime="${p.primeDays}" data-place="${p.storage}" data-freeze="${p.n.freeze.verdict}" data-sealed="${SEALED(p) ? 1 : 0}" data-cold="${COLD(p) ? 1 : 0}" data-fresh="${FRESH(p) ? 1 : 0}" data-opened="${esc(p.n.opened ?? '')}" data-name="${esc(p.low)}" data-many="${p.many ? 1 : 0}" data-art="/assets/food/${p.art}.webp">
-<div class="calc-art"><span class="fr">${ring(p.shelfLifeDays, p.shelfLifeDays)}<img src="/assets/food/${p.art}.webp" width="256" height="256" alt="3D illustration of ${esc(p.low)}" fetchpriority="high" decoding="async" style="view-transition-name:food-icon-${p.slug}"></span></div>
+<div class="calc-art"><span class="fr">${ring(p.shelfLifeDays, p.shelfLifeDays)}<img src="/assets/food/${p.art}.webp" width="256" height="256" alt="3D illustration of ${esc(p.low)}" fetchpriority="high" decoding="async" style="view-transition-name:food-icon-${p.slug}"></span><i class="shelf"></i></div>
 <h2 id="${id('h')}">Is it still good?</h2>
 <fieldset><legend>When did you ${verbNoun} ${verb(p, 'it', 'them')}?</legend>
 <div class="chips">${chipsFor(p.shelfLifeDays).map(([d, l], i) => radio('bought', d, l, i === 0)).join('')}<label class="chip date"><input type="radio" name="bought" value="date"><span>Pick a date</span></label><input type="date" class="pick" aria-label="Date you got it" hidden></div>

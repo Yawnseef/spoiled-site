@@ -28,15 +28,18 @@
 .head{max-width:680px;margin-bottom:48px}
 .head .lead{margin:16px 0 0}
 /* 1 hero: one lamp, one line, one phone. The only centred block besides the closing call. */
-.hero{padding:72px 0 0;text-align:center;overflow:hidden}
+.hero{position:relative;padding:72px 0 0;text-align:center}
+.hero::after{content:"";position:absolute;left:0;right:0;top:35%;bottom:-420px;z-index:-1;pointer-events:none;background:var(--shelf-pools)}
+.hero .shelf{--shelf-w:1160px;--shelf-rise:320px;--shelf-fall:170px}
 .hero h1{max-width:17em;margin:0 auto}
 .hero .lead{margin:24px auto 0;max-width:33em}
 .cta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;margin-top:24px}
 .tiny{font-size:.875rem;color:var(--ink-3);margin:4px auto 0}
-.stage{position:relative;height:560px;margin-top:40px}
-.stage::before{content:"";position:absolute;left:50%;top:-140px;width:1100px;height:760px;margin-left:-550px;background:var(--halo);pointer-events:none}
+.stage{--stage-h:540px;position:relative;height:var(--stage-h);margin-top:40px;overflow:hidden}
+.stage::before{content:"";position:absolute;left:50%;top:-60px;width:1000px;height:640px;margin-left:-500px;background:var(--halo);pointer-events:none}
 .stage .phone{--pw:340px;position:absolute;left:50%;top:0;margin-left:-170px}
-.stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(transparent,var(--bg-canvas) 88%);pointer-events:none}
+.stage .phone img{position:relative}
+.stage .phone::after{content:"";position:absolute;left:0;right:0;top:calc(var(--stage-h) - 150px);height:150px;background:linear-gradient(transparent,var(--bg-canvas));opacity:.78;pointer-events:none}
 .lift{position:absolute;z-index:2;text-align:left;display:flex;gap:12px;align-items:center;padding:12px 16px 12px 12px;border-radius:var(--r);background:var(--surface-2);border:1px solid var(--border-hairline);box-shadow:var(--card-shadow);-webkit-backdrop-filter:blur(12px) saturate(135%);backdrop-filter:blur(12px) saturate(135%);font-size:.875rem;line-height:1.35}
 .lift b{display:block;font:600 1rem/1.25 var(--head)}
 .lift img.app{width:40px;height:40px;border-radius:10px;flex:none}
@@ -69,6 +72,7 @@ em{font-style:normal}em.soon{color:var(--soon)}em.late{color:var(--late)}em.ok{c
 .picks img{width:32px;height:32px}
 .dial{display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--halo);background-size:100% 320px;background-repeat:no-repeat;padding-top:8px}
 .dial .fr{--s:232px}
+.dial .shelf{--shelf-w:280px;--shelf-rise:110px;--shelf-fall:56px;margin-top:-3px}
 .dial .ring path[style]{transition:opacity .14s var(--ease);transition-delay:calc(var(--i)*5ms)}
 .dial .ring.reset path[style]{opacity:0;transition:none}
 .dial p{margin:16px 0 0;max-width:24em}
@@ -99,15 +103,16 @@ em{font-style:normal}em.soon{color:var(--soon)}em.late{color:var(--late)}em.ok{c
 .lib{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 .lib a{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 8px 20px;text-decoration:none;background-image:var(--spot)}
 .lib a:hover{background-color:var(--surface-hover)}
-.lib img{width:84px;height:84px;margin-bottom:16px;filter:drop-shadow(0 12px 10px var(--shade))}
+.lib img{width:84px;height:84px;margin-bottom:2px;filter:drop-shadow(0 12px 10px var(--shade))}
+.lib .shelf{--shelf-w:112px;--shelf-rise:70px;--shelf-fall:34px;margin-bottom:20px}
 .lib b{font:600 1.0625rem var(--head)}
 .lib span{font-size:.875rem;color:var(--ink-2)}
 .more{margin-top:32px}
-@keyframes drift{from{transform:translateY(-18px)}to{transform:translateY(18px)}}
-@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){.lib img{animation:drift 1ms linear both;animation-timeline:view()}}}
 main>section.last{padding-bottom:0}
 /* 7 closing call: the lamp again */
-main>.close{position:relative;isolation:isolate;text-align:center;padding:128px 0 32px}
+main>.close{position:relative;isolation:isolate;text-align:center;padding:128px 0 0}
+.close .shelf{--shelf-w:1160px;--shelf-rise:260px;--shelf-fall:150px;margin-top:96px}
+footer.site{border-top:0;margin-top:0}
 .close::before{content:"";position:absolute;left:0;right:0;top:0;height:600px;z-index:-1;pointer-events:none;background:var(--light-core),var(--light-cone);-webkit-mask-image:linear-gradient(transparent,black 26%);mask-image:linear-gradient(transparent,black 26%)}
 .close h2{max-width:16em;margin:0 auto}
 .close .lead{margin:16px auto 0}
@@ -118,7 +123,7 @@ main>.close{position:relative;isolation:isolate;text-align:center;padding:128px 
 main>section{padding:72px 0}
 .head{margin-bottom:32px}
 .hero{padding-top:32px}
-.stage{height:400px;margin-top:32px}.stage .phone{--pw:264px;margin-left:-132px}.stage::before{width:640px;height:560px;margin-left:-320px;top:-170px}
+.stage{--stage-h:390px;margin-top:32px}.hero .shelf{--shelf-rise:210px;--shelf-fall:110px}.stage .phone{--pw:264px;margin-left:-132px}.stage::before{width:100%;left:0;height:460px;margin-left:0;top:-40px}
 .lift{display:none}
 .how .grid2{grid-template-columns:1fr}.pin{display:none}
 .step{min-height:0;max-width:none;padding:24px 20px 0;margin-bottom:12px;overflow:hidden;background:var(--surface-1);border:1px solid var(--border-hairline);border-radius:var(--r);box-shadow:var(--card-shadow)}
@@ -131,7 +136,7 @@ main>section{padding:72px 0}
 .dish{width:190px}
 .proof{grid-template-columns:1fr;gap:40px}
 .lib{grid-template-columns:repeat(2,minmax(0,1fr))}
-main>.close{padding:88px 0 16px}
+main>.close{padding:88px 0 0}.close .shelf{margin-top:64px;--shelf-rise:180px;--shelf-fall:100px}
 }
 @media (min-width:600px) and (max-width:920px){
 .step{display:grid;grid-template-columns:minmax(0,1fr) 264px;column-gap:24px;align-items:center;padding:0 0 0 28px}
@@ -163,7 +168,8 @@ main>.close{padding:88px 0 16px}
     <div class="lift l2"><img class="app" src="/assets/app/icon.png" width="192" height="192" alt=""><span><b>Your chicken thighs go bad in 2 days</b>Tonight: Sheet-Pan Chicken Fajitas</span></div>
     <span class="phone"><img src="/assets/app/fridge.webp" srcset="/assets/app/fridge-s.webp 468w, /assets/app/fridge.webp 780w" sizes="340px" width="780" height="1688" alt="The Fridge screen in Spoiled: milk, chicken thighs and strawberries stand on the top shelf, each in a ring that shows the days it has left" fetchpriority="high" decoding="async"></span>
   </div>
-</div></div>
+</div>
+<i class="shelf"></i></div>
 
 <section class="how" id="how" data-step="0" aria-labelledby="how-h"><div class="wrap">
   <div class="head"><h2 id="how-h">From receipt to dinner in three steps.</h2><p class="lead">You shop like always. Spoiled does the remembering.</p></div>
@@ -182,7 +188,7 @@ main>.close{padding:88px 0 16px}
     <div><h2 id="ring-h">Every food gets a ring.</h2><p class="lead" style="margin-top:16px">The ring empties as the food ages. Pick one to see its ring and a recipe for it.</p>
       <div class="picks" role="group" aria-label="Pick a food"><button type="button" aria-pressed="true"><img src="/assets/food/spinach.webp" width="256" height="256" alt="" loading="lazy" decoding="async">Spinach</button><button type="button" aria-pressed="false"><img src="/assets/food/chicken.webp" width="256" height="256" alt="" loading="lazy" decoding="async">Chicken</button><button type="button" aria-pressed="false"><img src="/assets/food/strawberry.webp" width="256" height="256" alt="" loading="lazy" decoding="async">Strawberries</button><button type="button" aria-pressed="false"><img src="/assets/food/milk.webp" width="256" height="256" alt="" loading="lazy" decoding="async">Milk</button></div></div>
     <div class="dial" role="status" aria-live="polite">
-      <span class="fr"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 2.8L50.0 12.8" style="stroke:rgb(243,180,67)"/><path d="M65.3 5.4L62.1 14.8" style="stroke:rgb(243,180,67)"/><path d="M79.0 12.8L72.8 20.6" style="stroke:rgb(243,180,67)"/><path d="M89.5 24.2L81.1 29.7" style="stroke:rgb(243,180,67)"/><path d="M95.8 38.4L86.1 40.9" style="stroke:rgb(243,180,67)"/><path d="M97.0 53.9L87.1 53.1"/><path d="M93.2 69.0L84.1 64.9"/><path d="M84.7 82.0L77.4 75.2"/><path d="M72.5 91.5L67.7 82.7"/><path d="M57.8 96.6L56.1 86.7"/><path d="M42.2 96.6L43.9 86.7"/><path d="M27.5 91.5L32.3 82.7"/><path d="M15.3 82.0L22.6 75.2"/><path d="M6.8 69.0L15.9 64.9"/><path d="M3.0 53.9L12.9 53.1"/><path d="M4.2 38.4L13.9 40.9"/><path d="M10.5 24.2L18.9 29.7"/><path d="M21.0 12.8L27.2 20.6"/><path d="M34.7 5.4L37.9 14.8"/></svg><img src="/assets/food/spinach.webp" width="256" height="256" alt="" loading="lazy" decoding="async"></span>
+      <span class="fr"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 2.8L50.0 12.8" style="stroke:rgb(243,180,67)"/><path d="M65.3 5.4L62.1 14.8" style="stroke:rgb(243,180,67)"/><path d="M79.0 12.8L72.8 20.6" style="stroke:rgb(243,180,67)"/><path d="M89.5 24.2L81.1 29.7" style="stroke:rgb(243,180,67)"/><path d="M95.8 38.4L86.1 40.9" style="stroke:rgb(243,180,67)"/><path d="M97.0 53.9L87.1 53.1"/><path d="M93.2 69.0L84.1 64.9"/><path d="M84.7 82.0L77.4 75.2"/><path d="M72.5 91.5L67.7 82.7"/><path d="M57.8 96.6L56.1 86.7"/><path d="M42.2 96.6L43.9 86.7"/><path d="M27.5 91.5L32.3 82.7"/><path d="M15.3 82.0L22.6 75.2"/><path d="M6.8 69.0L15.9 64.9"/><path d="M3.0 53.9L12.9 53.1"/><path d="M4.2 38.4L13.9 40.9"/><path d="M10.5 24.2L18.9 29.7"/><path d="M21.0 12.8L27.2 20.6"/><path d="M34.7 5.4L37.9 14.8"/></svg><img src="/assets/food/spinach.webp" width="256" height="256" alt="" loading="lazy" decoding="async"></span><i class="shelf"></i>
       <p class="left">Spinach: 3 days left</p>
       <p class="rec">Rescue recipe: Creamy Tuscan Chicken Spinach Pasta, 30 min. <a href="/food/spinach/">How long spinach lasts</a></p>
     </div>
@@ -213,7 +219,7 @@ main>.close{padding:88px 0 16px}
 
 <section class="last" aria-labelledby="lib-h" style="padding-top:0"><div class="wrap">
   <div class="head"><h2 id="lib-h">How long does it really last?</h2><p class="lead">Look up any of 67 everyday foods. Every page gives the time, the signs it has gone bad, and how to store it.</p></div>
-  <div class="lib"><a class="card" href="/food/milk/"><img src="/assets/food/milk.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><b>Milk</b><span>7 days, fridge</span></a><a class="card" href="/food/raw-chicken/"><img src="/assets/food/chicken.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><b>Raw Chicken</b><span>2 days, fridge</span></a><a class="card" href="/food/strawberries/"><img src="/assets/food/strawberry.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><b>Strawberries</b><span>4 days, fridge</span></a><a class="card" href="/food/spinach/"><img src="/assets/food/spinach.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><b>Spinach</b><span>6 days, fridge</span></a><a class="card" href="/food/eggs/"><img src="/assets/food/eggs.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><b>Eggs</b><span>4 weeks, fridge</span></a><a class="card" href="/food/bread/"><img src="/assets/food/bread.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><b>Bread</b><span>6 days, pantry</span></a></div>
+  <div class="lib"><a class="card" href="/food/milk/"><img src="/assets/food/milk.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><i class="shelf"></i><b>Milk</b><span>7 days, fridge</span></a><a class="card" href="/food/raw-chicken/"><img src="/assets/food/chicken.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><i class="shelf"></i><b>Raw Chicken</b><span>2 days, fridge</span></a><a class="card" href="/food/strawberries/"><img src="/assets/food/strawberry.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><i class="shelf"></i><b>Strawberries</b><span>4 days, fridge</span></a><a class="card" href="/food/spinach/"><img src="/assets/food/spinach.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><i class="shelf"></i><b>Spinach</b><span>6 days, fridge</span></a><a class="card" href="/food/eggs/"><img src="/assets/food/eggs.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><i class="shelf"></i><b>Eggs</b><span>4 weeks, fridge</span></a><a class="card" href="/food/bread/"><img src="/assets/food/bread.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><i class="shelf"></i><b>Bread</b><span>6 days, pantry</span></a></div>
   <p class="more"><a href="/food/">See all 67 foods</a></p>
 </div></section>
 
@@ -221,7 +227,8 @@ main>.close{padding:88px 0 16px}
   <h2>Tonight, cook what you already bought.</h2>
   <p class="lead">Scan one receipt and see what to use first.</p>
   <div class="cta"><a class="btn" href="#get">Get Spoiled</a></div>
-</div></div>
+</div>
+<i class="shelf"></i></div>
 </main>
 <footer class="site"><div>
   <div><h2>Spoiled</h2><ul><li><a href="/#get">Get the app</a></li><li><a href="/#how">How it works</a></li><li><a href="/support">Support</a></li><li><a href="mailto:support@tryspoiled.com">support@tryspoiled.com</a></li></ul></div>

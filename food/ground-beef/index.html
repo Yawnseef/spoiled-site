@@ -70,7 +70,8 @@ tr.main td:nth-child(2) { font-weight: 600; color: var(--ink); }
 .sources { font-size: .9375rem; }
 /* "Is it still good?": the ring on top, then the three choices, then the verdict */
 .calc { background-color: var(--surface-1); border: 1px solid var(--border-hairline); border-radius: var(--r); box-shadow: var(--card-shadow); padding: 12px 24px 24px; background-image: var(--spot); background-size: 100% 300px; background-repeat: no-repeat; }
-.calc-art { display: grid; place-items: center; padding: 16px 0 12px; }
+.calc-art { display: flex; flex-direction: column; align-items: center; padding: 16px 0 20px; }
+.calc-art .shelf { --shelf-w: 240px; --shelf-rise: 96px; --shelf-fall: 44px; margin-top: -3px; }
 .calc-art .fr { --s: 184px; }
 @keyframes ringin { from { opacity: 0; } to { opacity: 1; } }
 .calc-art .ring { animation: ringin .26s var(--ease); }
@@ -118,7 +119,7 @@ main { padding-top: 8px; }
 .fgrid { display: block; }
 .fhead { padding-bottom: 24px; }
 .fgrid > .calc { position: static; margin-bottom: 40px; padding: 8px 16px 20px; }
-.calc-art { padding: 8px 0 4px; }
+.calc-art { padding: 8px 0 16px; }
 .calc-art .fr { --s: 132px; }
 .cta { grid-template-columns: 1fr; padding: 0 20px; }
 .cta > div:first-child { padding: 24px 0 0; }
@@ -155,7 +156,7 @@ main { padding-top: 8px; }
 <p class="meta">Updated <time datetime="2026-12-11">December 11, 2026</time>. Source: USDA FoodKeeper and FDA guidance. Fridge at or below 40°F (4°C), freezer at 0°F (-18°C).</p>
 </div>
 <section class="calc" id="still-good" aria-labelledby="calc-h" data-shelf="2" data-prime="1" data-place="fridge" data-freeze="yes" data-sealed="0" data-cold="1" data-fresh="0" data-opened="Once you open the package, cook or freeze it right away. Color is not a safe test of doneness: check it with a food thermometer." data-name="ground beef" data-many="0" data-art="/assets/food/ground_beef.webp">
-<div class="calc-art"><span class="fr"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 2.8L50.0 12.8" style="stroke:rgb(243,164,80)"/><path d="M68.1 6.4L64.2 15.6" style="stroke:rgb(243,164,80)"/><path d="M83.4 16.6L76.3 23.7" style="stroke:rgb(243,164,80)"/><path d="M93.6 31.9L84.4 35.8"/><path d="M97.2 50.0L87.2 50.0"/><path d="M93.6 68.1L84.4 64.2"/><path d="M83.4 83.4L76.3 76.3"/><path d="M68.1 93.6L64.2 84.4"/><path d="M50.0 97.2L50.0 87.2"/><path d="M31.9 93.6L35.8 84.4"/><path d="M16.6 83.4L23.7 76.3"/><path d="M6.4 68.1L15.6 64.2"/><path d="M2.8 50.0L12.8 50.0"/><path d="M6.4 31.9L15.6 35.8"/><path d="M16.6 16.6L23.7 23.7"/><path d="M31.9 6.4L35.8 15.6"/></svg><img src="/assets/food/ground_beef.webp" width="256" height="256" alt="3D illustration of ground beef" fetchpriority="high" decoding="async" style="view-transition-name:food-icon-ground-beef"></span></div>
+<div class="calc-art"><span class="fr"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 2.8L50.0 12.8" style="stroke:rgb(243,164,80)"/><path d="M68.1 6.4L64.2 15.6" style="stroke:rgb(243,164,80)"/><path d="M83.4 16.6L76.3 23.7" style="stroke:rgb(243,164,80)"/><path d="M93.6 31.9L84.4 35.8"/><path d="M97.2 50.0L87.2 50.0"/><path d="M93.6 68.1L84.4 64.2"/><path d="M83.4 83.4L76.3 76.3"/><path d="M68.1 93.6L64.2 84.4"/><path d="M50.0 97.2L50.0 87.2"/><path d="M31.9 93.6L35.8 84.4"/><path d="M16.6 83.4L23.7 76.3"/><path d="M6.4 68.1L15.6 64.2"/><path d="M2.8 50.0L12.8 50.0"/><path d="M6.4 31.9L15.6 35.8"/><path d="M16.6 16.6L23.7 23.7"/><path d="M31.9 6.4L35.8 15.6"/></svg><img src="/assets/food/ground_beef.webp" width="256" height="256" alt="3D illustration of ground beef" fetchpriority="high" decoding="async" style="view-transition-name:food-icon-ground-beef"></span><i class="shelf"></i></div>
 <h2 id="calc-h">Is it still good?</h2>
 <fieldset><legend>When did you buy or cook it?</legend>
 <div class="chips"><label class="chip"><input type="radio" name="bought" value="0" checked><span>Today</span></label><label class="chip"><input type="radio" name="bought" value="1"><span>Yesterday</span></label><label class="chip"><input type="radio" name="bought" value="2"><span>2 days ago</span></label><label class="chip"><input type="radio" name="bought" value="3"><span>3 days ago</span></label><label class="chip"><input type="radio" name="bought" value="5"><span>5 days ago</span></label><label class="chip"><input type="radio" name="bought" value="7"><span>A week ago</span></label><label class="chip date"><input type="radio" name="bought" value="date"><span>Pick a date</span></label><input type="date" class="pick" aria-label="Date you got it" hidden></div>

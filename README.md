@@ -88,6 +88,11 @@ vault: `Research/2026-12-12 Marketing site - design spec (from research).md`. In
 - **Light**: one lamp above the page, drawn as three layered multi-stop radial gradients anchored at `50% -10%`
   (`--light-wash`, `--light-cone`, `--light-core`), plus a soft halo behind a lit object (`--halo`) and a small cone on
   the top edge of a card (`--spot`). No blurred layers. Film grain is one 128 px tile at 3% (`assets/grain.png`).
+- **The shelf (second light)**: warm, from below. In the app, foods stand on a thin line of light in the colour of their
+  place; the site uses the pantry's warm tone (`--side`) for it. `.shelf` is that line with its glow (`--shelf-line`,
+  `--shelf-up`, `--shelf-down`); `--shelf-pools` spreads it out at both ends of the hero. The hero phone, the ring
+  demo food, the six food cards, the closing call and each food page's ring stand on it. Cool lamp above, warm shelf
+  below: the warm tone is light only, never a button or text colour (owner's pick, 2026-12-12).
 - **Glass**: one level of cards (never a card in a card): surface, 1 px hairline, a top rim highlight, 24 px radius
   outside and 12 px inside. `backdrop-filter` only on the sticky bar and the two lifted chips in the hero.
 - **Buttons**: pills are for the primary button and for toggles only. The App Store badge is Apple's own artwork,

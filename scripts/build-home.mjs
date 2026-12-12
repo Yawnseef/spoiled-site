@@ -56,15 +56,18 @@ main>section{padding:112px 0}
 .head{max-width:680px;margin-bottom:48px}
 .head .lead{margin:16px 0 0}
 /* 1 hero: one lamp, one line, one phone. The only centred block besides the closing call. */
-.hero{padding:72px 0 0;text-align:center;overflow:hidden}
+.hero{position:relative;padding:72px 0 0;text-align:center}
+.hero::after{content:"";position:absolute;left:0;right:0;top:35%;bottom:-420px;z-index:-1;pointer-events:none;background:var(--shelf-pools)}
+.hero .shelf{--shelf-w:1160px;--shelf-rise:320px;--shelf-fall:170px}
 .hero h1{max-width:17em;margin:0 auto}
 .hero .lead{margin:24px auto 0;max-width:33em}
 .cta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;margin-top:24px}
 .tiny{font-size:.875rem;color:var(--ink-3);margin:4px auto 0}
-.stage{position:relative;height:560px;margin-top:40px}
-.stage::before{content:"";position:absolute;left:50%;top:-140px;width:1100px;height:760px;margin-left:-550px;background:var(--halo);pointer-events:none}
+.stage{--stage-h:540px;position:relative;height:var(--stage-h);margin-top:40px;overflow:hidden}
+.stage::before{content:"";position:absolute;left:50%;top:-60px;width:1000px;height:640px;margin-left:-500px;background:var(--halo);pointer-events:none}
 .stage .phone{--pw:340px;position:absolute;left:50%;top:0;margin-left:-170px}
-.stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(transparent,var(--bg-canvas) 88%);pointer-events:none}
+.stage .phone img{position:relative}
+.stage .phone::after{content:"";position:absolute;left:0;right:0;top:calc(var(--stage-h) - 150px);height:150px;background:linear-gradient(transparent,var(--bg-canvas));opacity:.78;pointer-events:none}
 .lift{position:absolute;z-index:2;text-align:left;display:flex;gap:12px;align-items:center;padding:12px 16px 12px 12px;border-radius:var(--r);background:var(--surface-2);border:1px solid var(--border-hairline);box-shadow:var(--card-shadow);-webkit-backdrop-filter:blur(12px) saturate(135%);backdrop-filter:blur(12px) saturate(135%);font-size:.875rem;line-height:1.35}
 .lift b{display:block;font:600 1rem/1.25 var(--head)}
 .lift img.app{width:40px;height:40px;border-radius:10px;flex:none}
@@ -97,6 +100,7 @@ em{font-style:normal}em.soon{color:var(--soon)}em.late{color:var(--late)}em.ok{c
 .picks img{width:32px;height:32px}
 .dial{display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--halo);background-size:100% 320px;background-repeat:no-repeat;padding-top:8px}
 .dial .fr{--s:232px}
+.dial .shelf{--shelf-w:280px;--shelf-rise:110px;--shelf-fall:56px;margin-top:-3px}
 .dial .ring path[style]{transition:opacity .14s var(--ease);transition-delay:calc(var(--i)*5ms)}
 .dial .ring.reset path[style]{opacity:0;transition:none}
 .dial p{margin:16px 0 0;max-width:24em}
@@ -127,15 +131,16 @@ em{font-style:normal}em.soon{color:var(--soon)}em.late{color:var(--late)}em.ok{c
 .lib{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 .lib a{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 8px 20px;text-decoration:none;background-image:var(--spot)}
 .lib a:hover{background-color:var(--surface-hover)}
-.lib img{width:84px;height:84px;margin-bottom:16px;filter:drop-shadow(0 12px 10px var(--shade))}
+.lib img{width:84px;height:84px;margin-bottom:2px;filter:drop-shadow(0 12px 10px var(--shade))}
+.lib .shelf{--shelf-w:112px;--shelf-rise:70px;--shelf-fall:34px;margin-bottom:20px}
 .lib b{font:600 1.0625rem var(--head)}
 .lib span{font-size:.875rem;color:var(--ink-2)}
 .more{margin-top:32px}
-@keyframes drift{from{transform:translateY(-18px)}to{transform:translateY(18px)}}
-@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){.lib img{animation:drift 1ms linear both;animation-timeline:view()}}}
 main>section.last{padding-bottom:0}
 /* 7 closing call: the lamp again */
-main>.close{position:relative;isolation:isolate;text-align:center;padding:128px 0 32px}
+main>.close{position:relative;isolation:isolate;text-align:center;padding:128px 0 0}
+.close .shelf{--shelf-w:1160px;--shelf-rise:260px;--shelf-fall:150px;margin-top:96px}
+footer.site{border-top:0;margin-top:0}
 .close::before{content:"";position:absolute;left:0;right:0;top:0;height:600px;z-index:-1;pointer-events:none;background:var(--light-core),var(--light-cone);-webkit-mask-image:linear-gradient(transparent,black 26%);mask-image:linear-gradient(transparent,black 26%)}
 .close h2{max-width:16em;margin:0 auto}
 .close .lead{margin:16px auto 0}
@@ -146,7 +151,7 @@ main>.close{position:relative;isolation:isolate;text-align:center;padding:128px 
  main>section{padding:72px 0}
  .head{margin-bottom:32px}
  .hero{padding-top:32px}
- .stage{height:400px;margin-top:32px}.stage .phone{--pw:264px;margin-left:-132px}.stage::before{width:640px;height:560px;margin-left:-320px;top:-170px}
+ .stage{--stage-h:390px;margin-top:32px}.hero .shelf{--shelf-rise:210px;--shelf-fall:110px}.stage .phone{--pw:264px;margin-left:-132px}.stage::before{width:100%;left:0;height:460px;margin-left:0;top:-40px}
  .lift{display:none}
  .how .grid2{grid-template-columns:1fr}.pin{display:none}
  .step{min-height:0;max-width:none;padding:24px 20px 0;margin-bottom:12px;overflow:hidden;background:var(--surface-1);border:1px solid var(--border-hairline);border-radius:var(--r);box-shadow:var(--card-shadow)}
@@ -159,7 +164,7 @@ main>.close{position:relative;isolation:isolate;text-align:center;padding:128px 
  .dish{width:190px}
  .proof{grid-template-columns:1fr;gap:40px}
  .lib{grid-template-columns:repeat(2,minmax(0,1fr))}
- main>.close{padding:88px 0 16px}
+ main>.close{padding:88px 0 0}.close .shelf{margin-top:64px;--shelf-rise:180px;--shelf-fall:100px}
 }
 @media (min-width:600px) and (max-width:920px){
  .step{display:grid;grid-template-columns:minmax(0,1fr) 264px;column-gap:24px;align-items:center;padding:0 0 0 28px}
@@ -223,7 +228,8 @@ ${header('/')}<main id="main">
     <div class="lift l2"><img class="app" src="/assets/app/icon.png" width="192" height="192" alt=""><span><b>Your chicken thighs go bad in 2 days</b>Tonight: Sheet-Pan Chicken Fajitas</span></div>
     ${phone('fridge', 'The Fridge screen in Spoiled: milk, chicken thighs and strawberries stand on the top shelf, each in a ring that shows the days it has left', { css: 340, lazy: false })}
   </div>
-</div></div>
+</div>
+<i class="shelf"></i></div>
 
 <section class="how" id="how" data-step="0" aria-labelledby="how-h"><div class="wrap">
   <div class="head"><h2 id="how-h">From receipt to dinner in three steps.</h2><p class="lead">You shop like always. Spoiled does the remembering.</p></div>
@@ -240,7 +246,7 @@ ${STEPS.map(([shot, h, p, alt], i) => `      <li class="step" data-i="${i}"><h3>
     <div><h2 id="ring-h">Every food gets a ring.</h2><p class="lead" style="margin-top:16px">The ring empties as the food ages. Pick one to see its ring and a recipe for it.</p>
       <div class="picks" role="group" aria-label="Pick a food">${DEMO.map((f, i) => `<button type="button" aria-pressed="${i === 0}"><img src="/assets/food/${f.art}.webp" width="256" height="256" alt="" loading="lazy" decoding="async">${f.name}</button>`).join('')}</div></div>
     <div class="dial" role="status" aria-live="polite">
-      ${food(d0.art, d0.left, d0.shelf)}
+      ${food(d0.art, d0.left, d0.shelf)}<i class="shelf"></i>
       <p class="left">${d0.name}: ${leftWord(d0.left).toLowerCase()}</p>
       <p class="rec">Rescue recipe: ${esc(d0.recipe)}, ${d0.minutes} min. <a href="/food/${d0.slug}/">How long ${d0.low} lasts</a></p>
     </div>
@@ -271,7 +277,7 @@ ${STEPS.map(([shot, h, p, alt], i) => `      <li class="step" data-i="${i}"><h3>
 
 <section class="last" aria-labelledby="lib-h" style="padding-top:0"><div class="wrap">
   <div class="head"><h2 id="lib-h">How long does it really last?</h2><p class="lead">Look up any of ${slugs.length} everyday foods. Every page gives the time, the signs it has gone bad, and how to store it.</p></div>
-  <div class="lib">${library.map((g) => `<a class="card" href="/food/${g.slug}/"><img src="/assets/food/${g.art}.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><b>${esc(g.name)}</b><span>${esc(g.time)}</span></a>`).join('')}</div>
+  <div class="lib">${library.map((g) => `<a class="card" href="/food/${g.slug}/"><img src="/assets/food/${g.art}.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><i class="shelf"></i><b>${esc(g.name)}</b><span>${esc(g.time)}</span></a>`).join('')}</div>
   <p class="more"><a href="/food/">See all ${slugs.length} foods</a></p>
 </div></section>
 
@@ -279,7 +285,8 @@ ${STEPS.map(([shot, h, p, alt], i) => `      <li class="step" data-i="${i}"><h3>
   <h2>Tonight, cook what you already bought.</h2>
   <p class="lead">Scan one receipt and see what to use first.</p>
   <div class="cta"><a class="btn" href="${STORE_URL || '#get'}">Get Spoiled</a></div>
-</div></div>
+</div>
+<i class="shelf"></i></div>
 </main>
 ${footer(groups)}<script>${JS}</script>
 </body>

@@ -69,7 +69,8 @@ tr.main td:nth-child(2) { font-weight: 600; color: var(--ink); }
 .sources { font-size: .9375rem; }
 /* "Is it still good?": the ring on top, then the three choices, then the verdict */
 .calc { background-color: var(--surface-1); border: 1px solid var(--border-hairline); border-radius: var(--r); box-shadow: var(--card-shadow); padding: 12px 24px 24px; background-image: var(--spot); background-size: 100% 300px; background-repeat: no-repeat; }
-.calc-art { display: grid; place-items: center; padding: 16px 0 12px; }
+.calc-art { display: flex; flex-direction: column; align-items: center; padding: 16px 0 20px; }
+.calc-art .shelf { --shelf-w: 240px; --shelf-rise: 96px; --shelf-fall: 44px; margin-top: -3px; }
 .calc-art .fr { --s: 184px; }
 @keyframes ringin { from { opacity: 0; } to { opacity: 1; } }
 .calc-art .ring { animation: ringin .26s var(--ease); }
@@ -117,7 +118,7 @@ main { padding-top: 8px; }
 .fgrid { display: block; }
 .fhead { padding-bottom: 24px; }
 .fgrid > .calc { position: static; margin-bottom: 40px; padding: 8px 16px 20px; }
-.calc-art { padding: 8px 0 4px; }
+.calc-art { padding: 8px 0 16px; }
 .calc-art .fr { --s: 132px; }
 .cta { grid-template-columns: 1fr; padding: 0 20px; }
 .cta > div:first-child { padding: 24px 0 0; }
