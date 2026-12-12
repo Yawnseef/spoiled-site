@@ -278,5 +278,109 @@
  "peas": {
   "mistake": "Letting the bag thaw and refreeze",
   "why": "Thawing and refreezing makes peas mushy and grows ice crystals; keep the bag sealed in the freezer and pour out only what you need."
+ },
+ "olive_oil": {
+  "mistake": "Pouring from a bottle left on the counter beside the stove",
+  "why": "Heat and light make oil turn rancid sooner; keep the bottle in a cool, dark cupboard and pour a small amount into a dish for cooking."
+ },
+ "soy_sauce": {
+  "mistake": "Pouring it back into the bottle after it touched food",
+  "why": "Leftover sauce that touched food can carry germs and spoil the bottle; discard any extra instead of returning it."
+ },
+ "olives": {
+  "mistake": "Leaving olives out of their brine once the jar is open",
+  "why": "Olives that stick out of the liquid dry out and can grow mold; press them down so they stay covered, or add fresh brine."
+ },
+ "orzo": {
+  "mistake": "Pouring new orzo on top of old orzo in the same jar",
+  "why": "Old pasta at the bottom can harbor pantry bugs that spread to fresh pasta; finish the old batch and wash and dry the jar first."
+ },
+ "pasta": {
+  "mistake": "Keeping the box open on the shelf with the flap tucked in",
+  "why": "A loose flap lets in damp air and pantry bugs; pour the pasta into a sealed jar or bin and keep it dry."
+ },
+ "rice": {
+  "mistake": "Scooping rice with a wet cup or spoon",
+  "why": "Water drops make rice clump and attract mold and bugs in the container; always use a dry scoop and keep the lid tight."
+ },
+ "oats": {
+  "mistake": "Leaving the canister lid loose after pouring a bowl",
+  "why": "Loose lids let in humid air, which makes oats stale and can bring pests; snap the lid on tight after every use."
+ },
+ "flour": {
+  "mistake": "Leaving the paper bag open or rolled shut in the pantry",
+  "why": "Paper lets in moisture, smells and bugs; pour flour into a sealed container as soon as you get home."
+ },
+ "lentils": {
+  "mistake": "Rinsing the whole bag of lentils before putting it away",
+  "why": "Wet lentils sprout or mold in storage; keep them dry in the jar and rinse only what you plan to cook."
+ },
+ "chickpeas": {
+  "mistake": "Leaving the leftover chickpeas in the opened can in the fridge",
+  "why": "Opened metal cans can give food a tinny taste and spoil faster; drain leftovers into a covered container and chill them right away."
+ },
+ "tuna": {
+  "mistake": "Putting the opened can back in the fridge with the lid pressed on",
+  "why": "Leftover fish in a metal can spoils quickly and picks up a tinny flavor; move it to a covered glass dish and chill it promptly."
+ },
+ "canned_tomatoes": {
+  "mistake": "Leaving leftover tomatoes in the open can in the fridge",
+  "why": "Acidic tomatoes can pick up a metallic taste from the open can; spoon leftovers into a covered glass jar and chill them."
+ },
+ "oregano": {
+  "mistake": "Keeping the jar on a rack above the stove",
+  "why": "Steam and heat make dried herbs lose flavor and clump; keep the jar in a cupboard away from cooking."
+ },
+ "spices": {
+  "mistake": "Storing spices in a rack on the wall near the oven",
+  "why": "Heat, light and steam wear out flavor fast; keep jars in a drawer or cupboard away from the stove and sunlight."
+ },
+ "honey": {
+  "mistake": "Stirring it with a spoon you just licked or used in tea",
+  "why": "Moisture and crumbs from a used spoon can make honey ferment; always use a clean, dry spoon and close the lid."
+ },
+ "black_beans": {
+  "mistake": "Letting cooked or opened beans sit out on the counter",
+  "why": "Soft, moist beans spoil fast at room temperature; cool leftovers quickly, cover them, and put them in the fridge soon."
+ },
+ "peanut_butter": {
+  "mistake": "Dipping a knife in jelly and then back into the jar",
+  "why": "Jelly and crumbs bring moisture and germs into the jar and can cause mold; use a clean knife each time or a separate spoon."
+ },
+ "sugar": {
+  "mistake": "Leaving the bag open next to the sink or stove",
+  "why": "Humid air makes sugar clump and open bags draw ants; pour it into an airtight container in a dry spot."
+ },
+ "maple_syrup": {
+  "mistake": "Leaving an opened bottle in the cupboard",
+  "why": "Pure syrup can grow mold once opened, since it has no preservatives; keep opened bottles in the fridge with the cap shut."
+ },
+ "ketchup": {
+  "mistake": "Leaving the bottle out near the stove or window all day",
+  "why": "Heat and sunlight dull the color and flavor and spoil it faster; once opened, keep it in the fridge or at least in a cool cupboard."
+ },
+ "mustard": {
+  "mistake": "Leaving a crusty, dried-out rim on the jar",
+  "why": "Dried bits on the rim let air in and can grow mold; wipe the rim clean and close the lid firmly after each use."
+ },
+ "mayonnaise": {
+  "mistake": "Leaving the jar out on the table during a meal",
+  "why": "Mayonnaise can spoil quickly when it sits warm for long; put the jar back in the fridge right after you serve."
+ },
+ "salsa": {
+  "mistake": "Dipping a chip into the jar and then taking another dip",
+  "why": "Saliva and crumbs bring germs into the jar and speed spoilage; spoon out a portion into a bowl and keep the jar closed."
+ },
+ "pasta_sauce": {
+  "mistake": "Leaving an opened jar in the pantry for later",
+  "why": "Opened sauce is moist and can grow mold and bacteria at room temperature; put the jar in the fridge as soon as you are done."
+ },
+ "almonds": {
+  "mistake": "Storing nuts in a clear bag on the counter",
+  "why": "Light, warmth and air turn nut oils rancid; keep them in a sealed, opaque container in a cool cupboard, or chill them for long storage."
+ },
+ "margarine": {
+  "mistake": "Leaving the tub out on the counter all day",
+  "why": "Warm room air makes margarine soft, greasy and quicker to spoil; keep the tub in the fridge and take out only what you need."
  }
 }

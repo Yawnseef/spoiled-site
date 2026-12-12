@@ -75,6 +75,22 @@
     var left = Math.round((last - today) / DAY);
     var N = esc(cap(name));
 
+    // Sealed shelf-stable foods (cans, jars, dry goods): opened or not decides where they belong, before any date.
+    if (d.sealed === '1') {
+      var them1 = many ? 'them' : 'it';
+      var tip = d.opened ? ' ' + esc(d.opened) : '';
+      if (opened && d.openCold === '1') {
+        if (place === 'freezer' && (d.freeze === 'yes' || d.freeze === 'texture')) return say('<strong>You can freeze opened ' + esc(name) + '.</strong> Move ' + them1 + ' into a freezer-safe container (not the can or glass jar), and thaw in the fridge.');
+        return say('<strong>Once opened, keep ' + them1 + ' in the fridge.</strong>' + (place === 'pantry' ? ' Do not store opened ' + esc(name) + ' at room temperature.' : '') + tip + ' We do not give an opened time: follow the label, and when in doubt, throw it out.');
+      }
+      if (opened) {
+        if (place === 'pantry') return say('<strong>' + N + ' can stay in the pantry once opened.</strong>' + tip + ' Quality fades sooner than in a sealed pack, so we do not give a date.');
+        return say('<strong>It varies.</strong>' + tip);
+      }
+      if (place === 'fridge') return say('<strong>No need to refrigerate sealed ' + esc(name) + '.</strong> Keep ' + them1 + ' in a cool, dry pantry.');
+      if (place === 'freezer') return say('<strong>No need to freeze sealed ' + esc(name) + '.</strong> ' + cap(it) + ' keep' + (many ? '' : 's') + ' in the pantry.');
+    }
+
     if (place !== home) {
       if (place === 'freezer') {
         if (d.freeze === 'no') return say('<strong>Freezing is not recommended for ' + esc(name) + '.</strong> Keep ' + (many ? 'them' : 'it') + ' in the ' + home + '.');

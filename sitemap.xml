@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://tryspoiled.com/</loc></url>
   <url><loc>https://tryspoiled.com/food/</loc></url>
+  <url><loc>https://tryspoiled.com/food/almonds/</loc></url>
   <url><loc>https://tryspoiled.com/food/apples/</loc></url>
   <url><loc>https://tryspoiled.com/food/arugula/</loc></url>
   <url><loc>https://tryspoiled.com/food/avocados/</loc></url>
@@ -13,6 +14,10 @@
   <url><loc>https://tryspoiled.com/food/broccoli/</loc></url>
   <url><loc>https://tryspoiled.com/food/butter/</loc></url>
   <url><loc>https://tryspoiled.com/food/cabbage/</loc></url>
+  <url><loc>https://tryspoiled.com/food/canned-black-beans/</loc></url>
+  <url><loc>https://tryspoiled.com/food/canned-chickpeas/</loc></url>
+  <url><loc>https://tryspoiled.com/food/canned-tomatoes/</loc></url>
+  <url><loc>https://tryspoiled.com/food/canned-tuna/</loc></url>
   <url><loc>https://tryspoiled.com/food/carrots/</loc></url>
   <url><loc>https://tryspoiled.com/food/cauliflower/</loc></url>
   <url><loc>https://tryspoiled.com/food/celery/</loc></url>
@@ -22,9 +27,13 @@
   <url><loc>https://tryspoiled.com/food/cream-cheese/</loc></url>
   <url><loc>https://tryspoiled.com/food/cucumbers/</loc></url>
   <url><loc>https://tryspoiled.com/food/deli-ham/</loc></url>
+  <url><loc>https://tryspoiled.com/food/dried-lentils/</loc></url>
+  <url><loc>https://tryspoiled.com/food/dried-oregano/</loc></url>
+  <url><loc>https://tryspoiled.com/food/dry-pasta/</loc></url>
   <url><loc>https://tryspoiled.com/food/eggs/</loc></url>
   <url><loc>https://tryspoiled.com/food/feta-cheese/</loc></url>
   <url><loc>https://tryspoiled.com/food/flour-tortillas/</loc></url>
+  <url><loc>https://tryspoiled.com/food/flour/</loc></url>
   <url><loc>https://tryspoiled.com/food/fresh-basil/</loc></url>
   <url><loc>https://tryspoiled.com/food/fresh-dill/</loc></url>
   <url><loc>https://tryspoiled.com/food/fresh-ginger/</loc></url>
@@ -38,17 +47,30 @@
   <url><loc>https://tryspoiled.com/food/ground-beef/</loc></url>
   <url><loc>https://tryspoiled.com/food/hamburger-buns/</loc></url>
   <url><loc>https://tryspoiled.com/food/heavy-cream/</loc></url>
+  <url><loc>https://tryspoiled.com/food/honey/</loc></url>
   <url><loc>https://tryspoiled.com/food/hummus/</loc></url>
   <url><loc>https://tryspoiled.com/food/jalapenos/</loc></url>
+  <url><loc>https://tryspoiled.com/food/jarred-pasta-sauce/</loc></url>
+  <url><loc>https://tryspoiled.com/food/jarred-salsa/</loc></url>
   <url><loc>https://tryspoiled.com/food/kale/</loc></url>
+  <url><loc>https://tryspoiled.com/food/ketchup/</loc></url>
   <url><loc>https://tryspoiled.com/food/lemons/</loc></url>
   <url><loc>https://tryspoiled.com/food/lettuce/</loc></url>
   <url><loc>https://tryspoiled.com/food/limes/</loc></url>
+  <url><loc>https://tryspoiled.com/food/maple-syrup/</loc></url>
+  <url><loc>https://tryspoiled.com/food/margarine/</loc></url>
+  <url><loc>https://tryspoiled.com/food/mayonnaise/</loc></url>
   <url><loc>https://tryspoiled.com/food/milk/</loc></url>
   <url><loc>https://tryspoiled.com/food/mozzarella/</loc></url>
   <url><loc>https://tryspoiled.com/food/mushrooms/</loc></url>
+  <url><loc>https://tryspoiled.com/food/mustard/</loc></url>
+  <url><loc>https://tryspoiled.com/food/oats/</loc></url>
+  <url><loc>https://tryspoiled.com/food/olive-oil/</loc></url>
+  <url><loc>https://tryspoiled.com/food/olives/</loc></url>
   <url><loc>https://tryspoiled.com/food/onions/</loc></url>
+  <url><loc>https://tryspoiled.com/food/orzo/</loc></url>
   <url><loc>https://tryspoiled.com/food/parmesan-cheese/</loc></url>
+  <url><loc>https://tryspoiled.com/food/peanut-butter/</loc></url>
   <url><loc>https://tryspoiled.com/food/pita-bread/</loc></url>
   <url><loc>https://tryspoiled.com/food/pork-chops/</loc></url>
   <url><loc>https://tryspoiled.com/food/potatoes/</loc></url>
@@ -61,12 +83,16 @@
   <url><loc>https://tryspoiled.com/food/rotisserie-chicken/</loc></url>
   <url><loc>https://tryspoiled.com/food/salad-kits/</loc></url>
   <url><loc>https://tryspoiled.com/food/sour-cream/</loc></url>
+  <url><loc>https://tryspoiled.com/food/soy-sauce/</loc></url>
+  <url><loc>https://tryspoiled.com/food/spices/</loc></url>
   <url><loc>https://tryspoiled.com/food/spinach/</loc></url>
   <url><loc>https://tryspoiled.com/food/strawberries/</loc></url>
+  <url><loc>https://tryspoiled.com/food/sugar/</loc></url>
   <url><loc>https://tryspoiled.com/food/sweet-corn/</loc></url>
   <url><loc>https://tryspoiled.com/food/sweet-potatoes/</loc></url>
   <url><loc>https://tryspoiled.com/food/tofu/</loc></url>
   <url><loc>https://tryspoiled.com/food/tomatoes/</loc></url>
+  <url><loc>https://tryspoiled.com/food/uncooked-white-rice/</loc></url>
   <url><loc>https://tryspoiled.com/food/yogurt/</loc></url>
   <url><loc>https://tryspoiled.com/food/zucchini/</loc></url>
   <url><loc>https://tryspoiled.com/privacy</loc></url>

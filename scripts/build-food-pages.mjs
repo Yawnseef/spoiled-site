@@ -22,11 +22,15 @@ const pageNames = readJson('food-data/page-names.json');
 const mistakes = readJson('food-data/mistakes.json');
 const pilot = readJson('food-data/pilot.json');
 const videos = readJson('food-data/videos.json');
-const KEEP_COLD = new Set(readJson('food-data/keep-cold.json').foods);
+const coldLists = readJson('food-data/keep-cold.json');
+const KEEP_COLD = new Set(coldLists.foods);
+/** Shelf-stable while sealed, but must go in the fridge once opened (salsa, canned tuna, mayo...). */
+const OPEN_COLD = new Set(coldLists.afterOpening ?? []);
 const notes = Object.assign({}, ...readdirSync(join(root, 'food-data/notes')).filter((f) => f.endsWith('.json'))
   .map((f) => readJson(`food-data/notes/${f}`)));
 
-const BATCH = config.batch === 'all' ? null : new Set(pilot.foods);
+// Batches go live one at a time: pilot.json `foods` is batch 1, `batch2` the next. config.batch "all" builds everything.
+const BATCH = config.batch === 'all' ? null : new Set([...pilot.foods, ...(pilot.batch2 ?? [])]);
 const MODIFIED = commitDate || config.published;
 const CSS = readFileSync(join(root, 'scripts/food.css'), 'utf8').replace(/\s*\n\s*/g, '\n').trim();
 
@@ -100,7 +104,8 @@ function rows(p) {
   const out = {};
   out[p.storage] = main;
   if (p.storage !== 'freezer') {
-    out.freezer = v === 'yes' ? { time: 'Varies', note: 'Freezes well' }
+    out.freezer = SEALED(p) && (v === 'yes' || v === 'texture') ? { time: 'Not needed sealed', note: 'Opened leftovers can be frozen in a freezer-safe container, not the can or glass jar' }
+      : v === 'yes' ? { time: 'Varies', note: 'Freezes well' }
       : v === 'texture' ? { time: 'Varies', note: 'Safe to freeze, but the texture changes' }
       : v === 'no' ? { time: 'Not recommended', note: 'Does not freeze well' }
       : { time: 'Not needed', note: 'Keeps without freezing' };
@@ -108,8 +113,8 @@ function rows(p) {
   if (p.storage !== 'fridge') {
     out.fridge = p.storage === 'freezer' ? { time: 'Varies', note: 'Thaw in the fridge, then use it soon' }
       : !SEALED(p) ? { time: 'Varies', note: 'See the storage tips below' }
-      : p.n.opened ? { time: 'Varies', note: 'Some need the fridge once opened: check the label' }
-      : { time: 'Varies', note: 'Not needed for most' };
+      : OPEN_COLD.has(p.key) ? { time: 'Once opened', note: 'Must go in the fridge after opening; follow the label for how long' }
+      : { time: 'Not needed', note: 'Keeps in the pantry, even after opening' };
   }
   if (p.storage !== 'pantry') {
     out.pantry = COLD(p) || p.storage === 'freezer'
@@ -248,7 +253,7 @@ function calcSection(p) {
   const id = (s) => `calc-${s}`;
   const radio = (name, value, label, checked) => `<label class="chip"><input type="radio" name="${name}" value="${value}"${checked ? ' checked' : ''}><span>${esc(label)}</span></label>`;
   const verbNoun = ['meat', 'seafood', 'other'].includes(p.category) ? 'buy or cook' : 'buy';
-  return `<section class="calc" id="still-good" aria-labelledby="${id('h')}" data-shelf="${p.shelfLifeDays}" data-prime="${p.primeDays}" data-place="${p.storage}" data-freeze="${p.n.freeze.verdict}" data-sealed="${SEALED(p) ? 1 : 0}" data-cold="${COLD(p) ? 1 : 0}" data-fresh="${FRESH(p) ? 1 : 0}" data-opened="${esc(p.n.opened ?? '')}" data-name="${esc(p.low)}" data-many="${p.many ? 1 : 0}" data-art="/assets/food/${p.art}.webp">
+  return `<section class="calc" id="still-good" aria-labelledby="${id('h')}" data-shelf="${p.shelfLifeDays}" data-prime="${p.primeDays}" data-place="${p.storage}" data-freeze="${p.n.freeze.verdict}" data-sealed="${SEALED(p) ? 1 : 0}" data-cold="${COLD(p) ? 1 : 0}" data-fresh="${FRESH(p) ? 1 : 0}" data-open-cold="${OPEN_COLD.has(p.key) ? 1 : 0}" data-opened="${esc(p.n.opened ?? '')}" data-name="${esc(p.low)}" data-many="${p.many ? 1 : 0}" data-art="/assets/food/${p.art}.webp">
 <div class="calc-art"><span class="fr">${ring(p.shelfLifeDays, p.shelfLifeDays)}<img src="/assets/food/${p.art}.webp" width="256" height="256" alt="3D illustration of ${esc(p.low)}" fetchpriority="high" decoding="async" style="view-transition-name:food-icon-${p.slug}"></span><i class="shelf"></i></div>
 <h2 id="${id('h')}">Is it still good?</h2>
 <fieldset><legend>When did you ${verbNoun} ${verb(p, 'it', 'them')}?</legend>
@@ -260,7 +265,7 @@ function calcSection(p) {
 <fieldset><legend>${FRESH(p) ? 'Whole or cut?' : 'Opened?'}</legend>
 <div class="chips">${radio('opened', 0, FRESH(p) ? 'Whole' : 'Unopened', true)}${radio('opened', 1, FRESH(p) ? 'Cut' : 'Opened', false)}</div>
 </fieldset>
-<output class="calc-out" role="status" aria-live="polite"><span><strong>${esc(answer(p))}</strong> Choose when you got ${verb(p, 'it', 'them')} to see a date.</span></output>
+<output class="calc-out" aria-live="polite"><span><strong>${esc(answer(p))}</strong> Choose when you got ${verb(p, 'it', 'them')} to see a date.</span></output>
 <p class="calc-cta"><a href="${STORE_URL || '/#get'}">Get a reminder in Spoiled</a></p>
 </section>
 `;

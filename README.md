@@ -26,8 +26,8 @@ them without the owner. The app's `EXPO_PUBLIC_PRIVACY_URL` and `EXPO_PUBLIC_TER
 ## Food storage guide (`/food/`): generated, do not edit by hand
 
 One page per food, built by a small Node script (Node 22.18+, no npm install) from the app's catalog. Pages ship in
-batches: `food-data/config.json` `"batch": "pilot"` builds the foods in `food-data/pilot.json` (batch 1: 70 high-waste
-foods); `"all"` builds every catalog food (292 today).
+batches: `food-data/config.json` `"batch": "pilot"` builds the foods in `food-data/pilot.json` (batch 1 `foods`: 67 high-waste
+foods; batch 2 `batch2`: 26 pantry staples); `"all"` builds every catalog food (292 today).
 
 Every page has: an H1 that is the search question, a direct answer in the first 50 words, the "Is it still good?"
 calculator (pick when you got it, where it is, opened or not: get a date), a fridge / freezer / pantry table, spoil
@@ -65,7 +65,7 @@ node scripts/check-food-pages.mjs                          # SEO tags, JSON-LD, 
 npx html-validate "food/**/*.html"                         # HTML validity
 ```
 
-Add the next batch: add keys to `food-data/pilot.json` (or set `"batch": "all"`), and give each food a storage mistake
+Add the next batch: add a key list to `food-data/pilot.json` and to `BATCH` in the generator (or set `"batch": "all"`), and give each food a storage mistake
 in `food-data/mistakes.json`. A new catalog food also needs notes in `food-data/notes/` and, if the app's short name is
 not what people search for, a page name in `food-data/page-names.json`.
 

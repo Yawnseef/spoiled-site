@@ -247,7 +247,7 @@
   "opened": "After opening, move leftover pasta to an airtight container so it stays dry and bug-free."
  },
  "rice": {
-  "about": "Dry jasmine rice stores for a long time, but it can pick up moisture or pests, and its fragrance fades with age.",
+  "about": "This page is about white rice, which keeps a long time sealed and dry. Brown rice has natural oils and goes rancid much sooner, so follow its package date.",
   "signs": [
    "Musty or sour smell",
    "Bugs, webbing or tiny holes in the grains",
@@ -257,7 +257,7 @@
   "store": [
    "Keep it in an airtight container in a cool, dry cupboard",
    "Keep the bag away from moisture and strong smells",
-   "Brown rice has more oil and goes stale faster, so keep it cool"
+   "Chill cooked rice quickly in a shallow covered container, and never leave cooked rice out overnight"
   ],
   "freeze": {
    "verdict": "not-needed",
@@ -346,7 +346,7 @@
   "signs": [
    "Can or pouch that is bulging, leaking, rusty or badly dented",
    "Strong sour, rotten or sharp smell when opened",
-   "Slimy texture or cloudy, foamy liquid",
+   "Slimy, mushy or discolored fish (cloudy liquid alone is normal)",
    "Spurting or hissing when the can is opened"
   ],
   "store": [
@@ -641,9 +641,9 @@
   ],
   "freeze": {
    "verdict": "texture",
-   "text": "Salsa is safe to freeze, but it turns watery and soft after thawing. Use it in cooked dishes like chili, soups or baked chicken."
+   "text": "Salsa is safe to freeze, but it turns watery and soft after thawing. Use it in cooked dishes like chili, soups or baked chicken. Move it out of the glass jar into a freezer-safe container first, leaving room at the top."
   },
-  "opened": "After opening, keep salsa in the fridge and use it within a reasonable time."
+  "opened": "After opening, every jar of salsa needs the fridge; keep it covered and follow the label for how long."
  },
  "pasta_sauce": {
   "about": "Jarred marinara is sealed and shelf-stable, but once opened it spoils quickly, especially cream-based sauces such as alfredo.",
@@ -660,7 +660,7 @@
   ],
   "freeze": {
    "verdict": "yes",
-   "text": "Freeze leftover sauce in small portions in freezer-safe containers, leaving room to expand. Cream-based sauces may separate when thawed."
+   "text": "Freeze leftover sauce in small portions in freezer-safe containers, leaving room to expand. Cream-based sauces may separate when thawed. Do not freeze it in the glass jar; use a freezer-safe container and leave room at the top."
   },
   "opened": "After opening, move the jar to the fridge and use it quickly or freeze what is left."
  },
