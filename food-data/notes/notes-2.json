@@ -1,0 +1,1389 @@
+{
+ "hot_dogs": {
+  "about": "Hot dogs are cured, cooked sausages that turn slimy and sour as they age, even when the pack is still sealed.",
+  "signs": [
+   "Slimy or sticky film on the surface",
+   "Sour or off smell when the pack is opened",
+   "Dull, gray or faded color instead of pink or red",
+   "Pack that is puffy or leaking"
+  ],
+  "store": [
+   "Keep them in the coldest part of the fridge, not the door",
+   "After opening, close the pack tightly or move them to a sealed container",
+   "Keep them away from raw meat juices"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Freeze hot dogs in their pack or in a freezer bag with the air pressed out. Cook them straight from frozen or thaw in the fridge first."
+  },
+  "opened": "After the pack is opened, hot dogs go off faster, so use them up sooner than the sealed date suggests."
+ },
+ "cod": {
+  "about": "Cod is a mild, flaky white fish that spoils quickly, so freshness matters more here than with most foods.",
+  "signs": [
+   "Strong fishy or sour smell, or a smell like ammonia",
+   "Slimy, sticky or tacky surface",
+   "Flesh that looks dull, gray or brown at the edges",
+   "Flesh that is mushy and does not spring back when pressed"
+  ],
+  "store": [
+   "Keep it in the coldest spot of the fridge, on the bottom shelf",
+   "Leave it in its tray or wrap it tightly so juices cannot drip onto other food",
+   "Cook it soon after buying, or freeze it right away"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Wrap fillets tightly in plastic and then a freezer bag, pressing out the air. Thaw in the fridge, never on the counter, and cook soon after."
+  },
+  "opened": "Once the store packaging is opened, cook or freeze the fish promptly."
+ },
+ "bread": {
+  "about": "Sourdough has a chewy crust and tangy crumb that dries out and goes stale before it molds, especially when sliced.",
+  "signs": [
+   "Fuzzy green, white or blue spots anywhere on the loaf",
+   "Musty or sour smell that is stronger than normal sourdough tang",
+   "Damp, sticky or slimy crumb",
+   "Hard, dry crumb that crumbles when cut (stale, not unsafe)"
+  ],
+  "store": [
+   "Keep it in a paper bag or bread box at room temperature, cut side down",
+   "Avoid the fridge, which makes bread stale faster",
+   "Keep it away from heat and sunlight"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Slice the loaf first and freeze it in a freezer bag. Toast slices straight from frozen, or thaw a whole loaf on the counter."
+  },
+  "opened": "A cut loaf dries out faster, so store it cut side down or in a bag."
+ },
+ "pita": {
+  "about": "Pita is a soft, thin flatbread that stays pliable for a short time, then turns dry, stiff and prone to mold in humid kitchens.",
+  "signs": [
+   "Fuzzy or colored spots on the surface",
+   "Musty or sour smell",
+   "Damp or sticky feel inside the bag",
+   "Stiff, cracking bread that will not fold (stale)"
+  ],
+  "store": [
+   "Keep it sealed in its bag at room temperature, away from the stove",
+   "Squeeze out extra air before closing the bag",
+   "Do not leave it in a warm car or sunny spot"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Freeze pitas in a freezer bag with a sheet of paper between them if you like. Warm them in a toaster or oven to soften."
+  },
+  "opened": "After opening, reseal the bag well because pita dries out quickly."
+ },
+ "tortillas": {
+  "about": "Flour tortillas stay soft and foldable when fresh, then turn stiff and crack, and can grow mold inside the bag.",
+  "signs": [
+   "Fuzzy, green or white spots on the surface",
+   "Sour or musty smell",
+   "Slimy or sticky patches",
+   "Dry, brittle tortillas that crack when folded"
+  ],
+  "store": [
+   "Reseal the bag tightly after every use",
+   "Keep them in a cool pantry, or in the fridge if you will use them slowly",
+   "Warm them briefly in a dry pan before serving to soften them"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Freeze them in a freezer bag with parchment between stacks so they do not stick. Thaw on the counter or warm straight in a pan."
+  },
+  "opened": "After the bag is opened, tortillas dry out and mold sooner, so close it well."
+ },
+ "bagels": {
+  "about": "Bagels are dense and chewy, and they get hard and stale quickly once sliced, with mold showing up in damp bags.",
+  "signs": [
+   "Fuzzy spots in white, green or blue on the crust",
+   "Musty or sour smell",
+   "Damp, sticky crust",
+   "Rock-hard texture all the way through (stale)"
+  ],
+  "store": [
+   "Keep them in a paper bag or bread box on the counter",
+   "Avoid sealing warm bagels in plastic, which traps moisture",
+   "Slice only what you plan to eat"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Slice bagels before freezing so you can toast halves straight from the freezer. Wrap well to prevent freezer burn."
+  },
+  "opened": "Once the pack is open, bagels dry out faster, so reseal it or move them to a bag."
+ },
+ "buns": {
+  "about": "Buns are soft and airy, so they stale and mold fast, especially in humid kitchens or after the bag is opened.",
+  "signs": [
+   "Fuzzy or colored spots on the top or bottom",
+   "Sour or musty smell",
+   "Sticky, damp or slimy surface",
+   "Dry, crumbly buns that fall apart (stale)"
+  ],
+  "store": [
+   "Keep the bag closed and in a cool, dry spot",
+   "Do not store them near the stove or in direct sun",
+   "Avoid the fridge, which dries them out"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Freeze buns in their bag or a freezer bag. Thaw on the counter for a short while, then toast with butter if you want."
+  },
+  "opened": "After opening, press out air and fold the bag closed to slow drying and mold."
+ },
+ "croissants": {
+  "about": "Butter croissants are flaky and rich, and they lose their crisp layers quickly and can turn rancid or moldy.",
+  "signs": [
+   "Fuzzy spots on the crust or inside",
+   "Sour or stale-butter smell",
+   "Soggy, greasy or sticky feel",
+   "Hard, tough layers that no longer flake"
+  ],
+  "store": [
+   "Keep them in a loosely closed paper bag at room temperature for short storage",
+   "Avoid sealing them tightly in plastic, which makes the crust soggy",
+   "Keep fillings such as cream, ham or cheese in the fridge"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Freeze croissants whole in a freezer bag. Reheat from frozen in a hot oven to bring back the crisp, flaky layers."
+  },
+  "opened": "After the pack is opened, croissants go stale quickly, so eat them soon or freeze them."
+ },
+ "olive_oil": {
+  "about": "Olive oil does not spoil like fresh food, but it slowly turns rancid and loses flavor when exposed to light, heat and air.",
+  "signs": [
+   "Smells like crayons, putty or stale nuts",
+   "Tastes or smells sour or bitter in an unpleasant way",
+   "Sticky or gummy residue around the bottle neck",
+   "Cloudy oil with an off smell (cloudiness alone from cold is normal)"
+  ],
+  "store": [
+   "Keep it in a cool, dark cupboard away from the stove",
+   "Close the cap tightly after each use",
+   "Choose a dark bottle or tin if you buy in bulk"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Oil does not need freezing. Cold temperatures can make it cloudy, and it keeps best in a cool, dark cupboard."
+  },
+  "opened": "After opening, air speeds up rancid flavors, so use it within a reasonable time and keep the cap on."
+ },
+ "soy_sauce": {
+  "about": "Soy sauce is salty and fermented, so it keeps well, but its flavor and color slowly dull and darken with age.",
+  "signs": [
+   "Sour, musty or off smell",
+   "Mold or film floating on the surface",
+   "Very dark, cloudy or thick appearance compared to when you bought it",
+   "Bottle that is bulging or leaking"
+  ],
+  "store": [
+   "Keep the cap closed and wipe the bottle neck",
+   "Store it in a cool, dark cupboard",
+   "Move it to the fridge if you use it slowly and want to keep the flavor"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "There is no need to freeze soy sauce. It is salty and shelf-stable, and it stays fine in the cupboard or fridge."
+  },
+  "opened": "After opening, flavor fades slowly, and the fridge helps keep it fresh if you use it rarely."
+ },
+ "olives": {
+  "about": "Kalamata olives are brined, so they last well while sealed, but once opened they must stay under brine or they dry out and spoil.",
+  "signs": [
+   "Fuzzy mold or a film on the olives or the brine",
+   "Sour or rotten smell, not the usual salty tang",
+   "Slimy or very soft, mushy olives",
+   "Jar that is bulging, leaking or spurts when opened"
+  ],
+  "store": [
+   "Keep the jar sealed in a cool, dark pantry until opening",
+   "After opening, keep olives covered in brine in the fridge",
+   "Use a clean fork or spoon, not fingers, to take olives out"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Olives do not need freezing, and they can turn soft. Keep them in brine in the fridge after opening."
+  },
+  "opened": "After opening, move the jar to the fridge and keep the olives fully under the brine."
+ },
+ "orzo": {
+  "about": "Orzo is a small, rice-shaped dry pasta that keeps for a very long time when it stays dry and sealed.",
+  "signs": [
+   "Musty or stale smell",
+   "Tiny bugs, webbing or moth larvae in the box",
+   "Clumps or damp spots from moisture",
+   "Yellowed color or off look compared to fresh orzo"
+  ],
+  "store": [
+   "Keep it in a sealed container in a cool, dry cupboard",
+   "Move it out of the cardboard box to keep bugs and damp out",
+   "Keep it away from strong smells and heat"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Dry orzo does not need freezing. A sealed container in the pantry is enough."
+  },
+  "opened": "After opening, transfer it to an airtight container to keep out moisture and pests."
+ },
+ "pasta": {
+  "about": "Dry penne is made to last, and quality, not safety, is the main concern as it sits for a long time in the pantry.",
+  "signs": [
+   "Musty or stale smell",
+   "Bugs, webbing or tiny holes in the box or noodles",
+   "Damp spots or clumps",
+   "Brittle pasta that breaks and cooks unevenly (quality loss only)"
+  ],
+  "store": [
+   "Keep it in a sealed container in a cool, dry cupboard",
+   "Keep it away from damp areas such as under the sink",
+   "Store open boxes in a jar or bin to keep pests out"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Dry pasta does not need freezing. Just keep it sealed and dry in the pantry."
+  },
+  "opened": "After opening, move leftover pasta to an airtight container so it stays dry and bug-free."
+ },
+ "rice": {
+  "about": "Dry jasmine rice stores for a long time, but it can pick up moisture or pests, and its fragrance fades with age.",
+  "signs": [
+   "Musty or sour smell",
+   "Bugs, webbing or tiny holes in the grains",
+   "Damp clumps or visible mold",
+   "Yellowed grains that smell stale"
+  ],
+  "store": [
+   "Keep it in an airtight container in a cool, dry cupboard",
+   "Keep the bag away from moisture and strong smells",
+   "Brown rice has more oil and goes stale faster, so keep it cool"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Dry rice does not need freezing, though a short freeze can help if you ever find pantry pests. Cooked rice is different and should be cooled fast and chilled."
+  },
+  "opened": "After opening, pour the rice into a sealed container to keep out moisture and bugs."
+ },
+ "oats": {
+  "about": "Rolled oats are dry and shelf-stable, but their natural oils can turn stale or rancid and pests can get into open bags.",
+  "signs": [
+   "Sour, paint-like or stale smell",
+   "Bugs, webbing or clumps",
+   "Damp spots or visible mold",
+   "Bitter or flat flavor (quality loss)"
+  ],
+  "store": [
+   "Keep oats in an airtight jar or bin in a cool, dry cupboard",
+   "Do not store them above the stove or near heat",
+   "Keep them away from damp areas"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Oats do not need freezing, though some people freeze them to keep pests out. A sealed jar in the pantry works well."
+  },
+  "opened": "After opening, close the bag tightly or move the oats to a sealed container."
+ },
+ "flour": {
+  "about": "All-purpose flour is a dry staple that can go stale or rancid over time and can attract pantry bugs.",
+  "signs": [
+   "Sour, musty or sharp smell",
+   "Bugs, webbing or clumps",
+   "Gray or yellow tint with an off smell",
+   "Damp patches or visible mold"
+  ],
+  "store": [
+   "Keep flour in an airtight container in a cool, dry cupboard",
+   "Keep it away from heat and humidity",
+   "Label the container with the date you bought it"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Freeze flour in an airtight bag if you bake rarely. Let it come to room temperature before measuring so it does not clump."
+  },
+  "opened": "After opening, move flour to a sealed container because a paper bag lets in moisture and pests."
+ },
+ "lentils": {
+  "about": "Dry lentils and beans last a long time, but they get harder and take longer to cook as they age.",
+  "signs": [
+   "Musty or sour smell",
+   "Bugs, tiny holes or webbing",
+   "Damp clumps or visible mold",
+   "Beans or lentils that stay hard even after long cooking (quality loss)"
+  ],
+  "store": [
+   "Keep them in an airtight jar in a cool, dry, dark cupboard",
+   "Store away from moisture and heat",
+   "Do not mix old and new batches, since they cook at different speeds"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Dry lentils and beans do not need freezing. Cooked lentils freeze well in portions, though."
+  },
+  "opened": "After opening, move them to a sealed jar to keep moisture and pests out."
+ },
+ "chickpeas": {
+  "about": "Canned chickpeas are cooked and sealed, so they keep well unopened but spoil quickly once the can is open.",
+  "signs": [
+   "Can that is bulging, leaking, rusty or badly dented",
+   "Spurting liquid or a hissing sound when opened",
+   "Sour or off smell",
+   "Mold, slime or very cloudy, foamy liquid"
+  ],
+  "store": [
+   "Keep unopened cans in a cool, dry cupboard",
+   "After opening, move them to a covered container and refrigerate",
+   "Do not store opened food in the metal can"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Drain opened chickpeas and freeze them in a freezer bag or container. Use them later in soups, curries or hummus."
+  },
+  "opened": "After opening, transfer the chickpeas to a covered container in the fridge and use them quickly."
+ },
+ "tuna": {
+  "about": "Canned tuna is sealed and shelf-stable, but once opened it behaves like any cooked fish and needs the fridge.",
+  "signs": [
+   "Can or pouch that is bulging, leaking, rusty or badly dented",
+   "Strong sour, rotten or sharp smell when opened",
+   "Slimy texture or cloudy, foamy liquid",
+   "Spurting or hissing when the can is opened"
+  ],
+  "store": [
+   "Keep unopened cans and pouches in a cool, dry cupboard",
+   "After opening, move tuna to a covered glass or plastic container in the fridge",
+   "Do not leave opened tuna out on the counter"
+  ],
+  "freeze": {
+   "verdict": "no",
+   "text": "Do not freeze tuna in its can, since the can may burst. Unopened tuna does not need freezing, and opened tuna is best used soon from the fridge."
+  },
+  "opened": "After opening, tuna must go into the fridge in a covered container and be used quickly."
+ },
+ "canned_tomatoes": {
+  "about": "Crushed tomatoes are acidic and sealed in the can, so they last well unopened but spoil fast once exposed to air.",
+  "signs": [
+   "Can that is bulging, leaking, rusty or badly dented",
+   "Mold on the surface after opening",
+   "Sour, fermented or fizzy smell",
+   "Foamy or bubbling contents"
+  ],
+  "store": [
+   "Keep unopened cans in a cool, dry cupboard",
+   "After opening, move leftovers to a covered glass or plastic container in the fridge",
+   "Do not store opened tomatoes in the metal can"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Freeze leftover crushed tomatoes in a freezer bag or container, leaving room to expand. Tomato paste freezes well in small portions."
+  },
+  "opened": "After opening, use within a short time from the fridge, or freeze what you will not use."
+ },
+ "oregano": {
+  "about": "Dried oregano is a pantry herb that rarely spoils but slowly loses its aroma and flavor.",
+  "signs": [
+   "Little or no smell when crushed",
+   "Faded, gray or brown color",
+   "Clumps, dampness or visible mold",
+   "Bugs or webbing in the jar"
+  ],
+  "store": [
+   "Keep it in a tightly closed jar away from the stove and sunlight",
+   "Do not shake it straight over steaming pots, which lets moisture in",
+   "Store in a cool, dark cupboard"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Dried oregano does not need freezing. A closed jar in a dark cupboard is enough."
+  },
+  "opened": "After opening, flavor fades slowly, so keep the lid tight and replace it when it smells weak."
+ },
+ "spices": {
+  "about": "Ground and whole spices rarely turn unsafe, but they lose flavor with time, light, heat and moisture.",
+  "signs": [
+   "Little or no smell when you rub a pinch",
+   "Faded color",
+   "Clumps, damp spots or visible mold",
+   "Bugs or webbing in the jar"
+  ],
+  "store": [
+   "Keep them in sealed jars in a cool, dark cupboard, away from the stove",
+   "Buy whole spices when you can, since they keep flavor longer",
+   "Never shake spices directly from the jar over a steaming pot"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Spices do not need freezing, and moisture from the freezer can make them clump. A sealed jar in a dark cupboard works best."
+  },
+  "opened": "After opening, flavor fades gradually even if the spice is still safe."
+ },
+ "honey": {
+  "about": "Honey is naturally low in water, so it keeps almost indefinitely, though it may thicken and crystallize with time.",
+  "signs": [
+   "Foamy, fizzy or sour smell (fermentation)",
+   "Watery layer on top with a sour or boozy smell",
+   "Mold or foreign matter in the jar",
+   "Crystals alone are normal and not a sign of spoilage"
+  ],
+  "store": [
+   "Keep the lid tightly closed in a cool, dry cupboard",
+   "Do not refrigerate, which speeds up crystallizing",
+   "Use a clean, dry spoon each time"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Honey does not need freezing. If it crystallizes, set the jar in warm water to loosen it."
+  },
+  "opened": "After opening, keep the lid on tight so honey does not absorb moisture from the air."
+ },
+ "crackers": {
+  "about": "Crackers are dry and long-lasting, but they soften and turn stale quickly when exposed to air and humidity.",
+  "signs": [
+   "Soft, chewy or limp texture instead of crisp",
+   "Stale, sour or oily smell",
+   "Bugs or webbing in the box",
+   "Mold spots, which are rare but possible in damp storage"
+  ],
+  "store": [
+   "Close the inner bag tightly or clip it after each use",
+   "Keep them in a cool, dry cupboard",
+   "Move them to an airtight container once opened"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Crackers do not need freezing. If they go soft, crisp them in a low oven and cool them before storing."
+  },
+  "opened": "After opening, crackers go stale from air, so reseal the bag or move them to an airtight container."
+ },
+ "black_beans": {
+  "about": "Canned black beans are cooked and sealed, so they keep well unopened but spoil like other cooked foods once the can is open.",
+  "signs": [
+   "Can that is bulging, leaking, rusty or badly dented",
+   "Sour or off smell when opened",
+   "Mold, slime or foamy, cloudy liquid",
+   "Spurting or hissing sounds when opening"
+  ],
+  "store": [
+   "Keep unopened cans in a cool, dry cupboard",
+   "After opening, move beans and liquid to a covered container in the fridge",
+   "Do not store opened beans in the metal can"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Freeze opened beans in their liquid in a freezer container, leaving room for expansion. Thaw in the fridge and use in soups, tacos or rice."
+  },
+  "opened": "After opening, use the beans quickly from the fridge or freeze them."
+ },
+ "peanut_butter": {
+  "about": "Peanut butter is low in water, so it keeps well, but its oils can turn rancid and the flavor flattens over time.",
+  "signs": [
+   "Sharp, bitter or paint-like smell",
+   "Dark, dry, hard texture",
+   "Mold or unusual spots",
+   "Unpleasant bitter taste is a quality sign that it is rancid, so discard it"
+  ],
+  "store": [
+   "Keep the lid closed in a cool, dry cupboard",
+   "Natural types with separated oil can go in the fridge after stirring",
+   "Use a clean, dry knife each time to avoid mold"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Peanut butter does not need freezing. A closed jar in the pantry or fridge is enough."
+  },
+  "opened": "After opening, natural nut butters are best kept in the fridge to slow the oils from going rancid."
+ },
+ "jam": {
+  "about": "Jam is high in sugar, so it keeps for a long time unopened, but once opened it can grow mold.",
+  "signs": [
+   "Fuzzy mold of any color on the surface",
+   "Fermented, boozy or sour smell",
+   "Bubbles or fizzing",
+   "Jar lid that is bulging or does not pop when opened"
+  ],
+  "store": [
+   "Keep unopened jars in a cool, dark cupboard",
+   "After opening, store the jar in the fridge with the lid on tight",
+   "Use a clean spoon each time, never one that touched bread or butter"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Jam does not need freezing. It stays fine in the pantry unopened and in the fridge after opening."
+  },
+  "opened": "After opening, keep the jar in the fridge. If mold appears, throw the whole jar out, not just the top."
+ },
+ "cereal": {
+  "about": "Breakfast cereal is dry and shelf-stable, but it goes stale and soft well before it becomes unsafe.",
+  "signs": [
+   "Soft, chewy or limp pieces instead of crisp",
+   "Stale, cardboard or oily smell",
+   "Bugs, webbing or clumps",
+   "Damp spots or mold"
+  ],
+  "store": [
+   "Fold the inner bag down and clip it, or move cereal to an airtight container",
+   "Keep it in a cool, dry cupboard",
+   "Keep it away from the stove and sunlight"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Cereal does not need freezing. If it goes soft, crisp it in a low oven and let it cool."
+  },
+  "opened": "After opening, cereal goes stale from air, so close the bag well."
+ },
+ "sugar": {
+  "about": "Granulated sugar does not spoil, but it can clump, absorb smells or attract pests if left open or damp.",
+  "signs": [
+   "Hard lumps from moisture (still fine, just harder)",
+   "Bugs, ants or webbing",
+   "Mold or wet patches",
+   "Off or musty smell picked up from storage"
+  ],
+  "store": [
+   "Keep it in an airtight container in a dry cupboard",
+   "Store brown sugar sealed, since it dries into a rock quickly",
+   "Keep it away from strong-smelling foods"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Sugar does not need freezing. A dry, sealed container is all it needs."
+  },
+  "opened": "After opening, move sugar to an airtight container to keep out moisture, ants and smells."
+ },
+ "maple_syrup": {
+  "about": "Real maple syrup keeps well sealed, but once opened it can grow mold, and pancake syrups behave a little differently.",
+  "signs": [
+   "Mold floating on the surface or growing on the cap",
+   "Sour, fermented or boozy smell",
+   "Cloudy syrup with bubbles or fizzing",
+   "Bulging or leaking container"
+  ],
+  "store": [
+   "Keep unopened bottles in a cool, dark cupboard",
+   "After opening, keep pure maple syrup in the fridge",
+   "Wipe the bottle neck so sticky residue does not build up"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Maple syrup does not need freezing, since it stays pourable in the freezer and keeps fine in the fridge."
+  },
+  "opened": "After opening, store the bottle in the fridge, especially if it is pure maple syrup."
+ },
+ "ketchup": {
+  "about": "Ketchup is acidic and salty, so it keeps well, but it darkens and loses flavor and can go off after opening.",
+  "signs": [
+   "Mold on the surface or around the cap",
+   "Sour, fermented or fizzy smell",
+   "Watery liquid separating a lot, along with an off smell",
+   "Very dark color that looks different from before"
+  ],
+  "store": [
+   "Keep unopened bottles in the pantry",
+   "After opening, close the cap tight and wipe the neck",
+   "Store opened bottles in the fridge if you use them slowly"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Ketchup does not need freezing. Keep it in the pantry or fridge instead."
+  },
+  "opened": "After opening, the fridge keeps ketchup tasting its best, especially in warm kitchens."
+ },
+ "mustard": {
+  "about": "Mustard is tangy and acidic, so it keeps well, but it dulls in color and heat and can dry out as it ages.",
+  "signs": [
+   "Mold on the surface",
+   "Sour, off or fermented smell",
+   "Very dark color and dry, crusty edges",
+   "Strong separation that will not stir back in"
+  ],
+  "store": [
+   "Keep the lid closed tightly and wipe the rim",
+   "Store unopened jars in a cool pantry",
+   "Keep Dijon and specialty mustards in the fridge after opening"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Mustard does not need freezing. A closed jar in the pantry or fridge is enough."
+  },
+  "opened": "After opening, the fridge slows flavor loss, especially for Dijon and whole-grain types."
+ },
+ "mayonnaise": {
+  "about": "Mayonnaise is an egg-and-oil emulsion that must stay cold once opened, and warm kitchens can spoil it quickly.",
+  "signs": [
+   "Sour, rancid or off smell",
+   "Yellow, dark or watery separation",
+   "Mold or spots on the surface",
+   "Jar left out in a warm place for a long time"
+  ],
+  "store": [
+   "Keep unopened jars in a cool pantry",
+   "After opening, keep it in the fridge with the lid closed",
+   "Use a clean spoon, never a knife that touched sandwich fillings"
+  ],
+  "freeze": {
+   "verdict": "no",
+   "text": "Freezing is not recommended because mayonnaise separates and turns oily and watery when thawed. Keep it in the fridge instead."
+  },
+  "opened": "After opening, mayonnaise needs the fridge, and it should not sit out at picnics or parties."
+ },
+ "salsa": {
+  "about": "Jarred salsa is sealed and acidic, but once opened, fresh tomatoes and peppers can ferment and grow mold.",
+  "signs": [
+   "Mold on the surface or under the lid",
+   "Fizzing, bubbling or a sour, fermented smell",
+   "Jar lid that is bulging or does not pop when opened",
+   "Slimy or very watery texture with an off smell"
+  ],
+  "store": [
+   "Keep unopened jars in a cool, dark cupboard",
+   "After opening, store the jar in the fridge with the lid closed",
+   "Use a clean spoon, not a chip that has been bitten"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Salsa is safe to freeze, but it turns watery and soft after thawing. Use it in cooked dishes like chili, soups or baked chicken."
+  },
+  "opened": "After opening, keep salsa in the fridge and use it within a reasonable time."
+ },
+ "pasta_sauce": {
+  "about": "Jarred marinara is sealed and shelf-stable, but once opened it spoils quickly, especially cream-based sauces such as alfredo.",
+  "signs": [
+   "Mold on the surface or under the lid",
+   "Sour, fermented or fizzy smell",
+   "Bubbling or a lid that is bulging",
+   "Separated, watery sauce with an off smell"
+  ],
+  "store": [
+   "Keep unopened jars in a cool, dark cupboard",
+   "After opening, store the jar in the fridge with the lid on tight",
+   "Do not store opened sauce in the pantry"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Freeze leftover sauce in small portions in freezer-safe containers, leaving room to expand. Cream-based sauces may separate when thawed."
+  },
+  "opened": "After opening, move the jar to the fridge and use it quickly or freeze what is left."
+ },
+ "almonds": {
+  "about": "Almonds and other nuts are high in oil, so they keep a good while, but their oils can turn rancid and bitter.",
+  "signs": [
+   "Sharp, bitter, paint-like or stale smell",
+   "Bitter or soapy taste is a rancid sign, so discard them",
+   "Mold, dark spots or shriveled nuts",
+   "Bugs or webbing in the bag"
+  ],
+  "store": [
+   "Keep them in a sealed container in a cool, dark cupboard",
+   "For long storage, keep them in the fridge or freezer",
+   "Keep them away from the stove and sunlight"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Nuts freeze very well in a sealed bag or container, which keeps their oils fresh. Thaw them briefly before using."
+  },
+  "opened": "After opening, close the bag tightly or move the nuts to a jar to slow rancidity."
+ },
+ "chocolate": {
+  "about": "Dark chocolate keeps well in a cool, dry place, but heat and humidity cause white streaks and a dull, dry texture.",
+  "signs": [
+   "White or gray streaks (bloom), which are harmless",
+   "Musty or stale smell",
+   "Bugs or webbing in the packaging",
+   "Mold or a sticky, wet surface from moisture"
+  ],
+  "store": [
+   "Keep it in a cool, dry cupboard, away from heat and sunlight",
+   "Wrap it tightly so it does not pick up other smells",
+   "Avoid the fridge unless your kitchen is very hot"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Chocolate does not need freezing. If you must, wrap it well and thaw slowly in the fridge to limit condensation."
+  },
+  "opened": "After opening, rewrap the bar well so it does not pick up smells from other foods."
+ },
+ "peas": {
+  "about": "Frozen peas are picked and frozen quickly, and they stay good as long as they remain frozen and sealed.",
+  "signs": [
+   "Large ice crystals or a block of frozen-together peas (thawed and refrozen)",
+   "Dry, white, shriveled peas (freezer burn)",
+   "Sour or off smell after cooking",
+   "Pack that is damaged or wet"
+  ],
+  "store": [
+   "Keep them in the freezer at a steady cold temperature",
+   "Squeeze air out of the bag and close it tightly after use",
+   "Do not leave the bag out on the counter"
+  ],
+  "freeze": {
+   "verdict": "frozen",
+   "text": "These are sold frozen, so keep them frozen. If peas thaw completely, cook them soon instead of refreezing."
+  },
+  "opened": "After the bag is opened, reseal it well to avoid freezer burn."
+ },
+ "phyllo": {
+  "about": "Puff pastry and phyllo are sold frozen, and they work best when thawed gently and kept cold until you bake.",
+  "signs": [
+   "Sheets that are dry, cracked and brittle",
+   "Heavy frost or ice crystals inside the pack",
+   "Sour or off smell after thawing",
+   "Sticky, gray or moldy dough"
+  ],
+  "store": [
+   "Keep the pack frozen until you are ready to use it",
+   "Thaw in the fridge, not on the counter",
+   "Rewrap leftovers tightly in plastic to stop drying"
+  ],
+  "freeze": {
+   "verdict": "frozen",
+   "text": "It is sold frozen, so keep it frozen. Once thawed, use the pastry soon and avoid refreezing it more than needed."
+  },
+  "opened": "After opening, rewrap unused sheets tightly so they do not dry out."
+ },
+ "ice_cream": {
+  "about": "Ice cream stays safe in the freezer, but repeated melting and refreezing creates ice crystals and a gritty texture.",
+  "signs": [
+   "Large ice crystals on top or throughout",
+   "Gritty, icy or shrunken texture",
+   "Strong freezer smell or off taste",
+   "Melted and refrozen, with a hard layer on the surface"
+  ],
+  "store": [
+   "Keep it at the back of the freezer, not in the door",
+   "Press plastic wrap onto the surface after scooping",
+   "Close the lid tightly and return it to the freezer quickly"
+  ],
+  "freeze": {
+   "verdict": "frozen",
+   "text": "It is sold frozen, so keep it frozen. If it melts completely, do not refreeze it."
+  },
+  "opened": "After opening, press plastic wrap against the surface to slow ice crystals."
+ },
+ "frozen_pizza": {
+  "about": "Frozen pizza is made to sit in the freezer, though toppings and crust slowly dry out and pick up freezer flavors.",
+  "signs": [
+   "Heavy frost or ice crystals inside the package",
+   "Dry, white patches on the cheese or crust (freezer burn)",
+   "Off or sour smell when cooked",
+   "Thawed, soggy pizza that was refrozen"
+  ],
+  "store": [
+   "Keep it frozen until you are ready to bake",
+   "Leave it in its original wrapper or reseal it tightly",
+   "Do not thaw and refreeze it"
+  ],
+  "freeze": {
+   "verdict": "frozen",
+   "text": "It is sold frozen, so keep it frozen and bake straight from the freezer. Cook it to piping hot all the way through."
+  },
+  "opened": "If you only use part of the pizza, wrap the rest tightly and return it to the freezer quickly."
+ },
+ "waffles": {
+  "about": "Frozen waffles keep well in the freezer, but they get dry and freezer-burnt if the bag is left open.",
+  "signs": [
+   "Heavy ice crystals or frost in the bag",
+   "White, dry patches on the waffles (freezer burn)",
+   "Stale or off smell",
+   "Waffles that have thawed and stuck together"
+  ],
+  "store": [
+   "Keep them in the freezer in a tightly closed bag",
+   "Squeeze out extra air before sealing",
+   "Do not leave the bag out on the counter"
+  ],
+  "freeze": {
+   "verdict": "frozen",
+   "text": "They are sold frozen, so keep them frozen. Toast them straight from the freezer for the best crispness."
+  },
+  "opened": "After opening, close the bag tightly or move waffles to a freezer bag to protect them."
+ },
+ "orange_juice": {
+  "about": "Orange juice is fresh and lively when new, then turns sour, fizzy and flat as it sits, especially after opening.",
+  "signs": [
+   "Sour, fermented or boozy smell",
+   "Fizzing, bubbling or a bulging carton",
+   "Mold or floating clumps",
+   "Slimy texture or unusual cloudiness"
+  ],
+  "store": [
+   "Keep it in the fridge, not the door, and close the cap tightly",
+   "Do not drink straight from the carton",
+   "Keep it away from strong-smelling foods"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Juice freezes fine if you leave room for it to expand, but it can separate. Shake well after thawing, or freeze it into ice pops."
+  },
+  "opened": "After opening, juice spoils much faster, so keep it cold and use it quickly."
+ },
+ "coffee": {
+  "about": "Ground coffee does not turn unsafe quickly, but it loses aroma and turns flat and stale as air and light reach it.",
+  "signs": [
+   "Weak or flat smell and a dull taste",
+   "Mold or clumps from moisture",
+   "Musty or sour smell",
+   "Bugs or webbing"
+  ],
+  "store": [
+   "Keep coffee in an airtight container in a cool, dark cupboard",
+   "Keep it away from the stove, sunlight and humidity",
+   "Close the bag tightly after each use"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Coffee does not need freezing, and moisture from repeated thawing can hurt it. A sealed container in the pantry works best."
+  },
+  "opened": "After opening, coffee loses flavor faster, so seal it well and use it while it still smells rich."
+ },
+ "tea": {
+  "about": "Tea is dry and shelf-stable, but its flavor and aroma fade as it ages or picks up smells and moisture.",
+  "signs": [
+   "Faint smell and weak, flat flavor",
+   "Mold, clumps or damp spots",
+   "Musty smell",
+   "Bugs or webbing in the box"
+  ],
+  "store": [
+   "Keep tea in a closed tin or jar away from light and heat",
+   "Store it away from spices and strong smells",
+   "Keep it in a dry cupboard, not near the kettle or stove"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Tea does not need freezing. A dry, sealed tin is all it needs."
+  },
+  "opened": "After opening, keep the box or bag sealed so the tea does not absorb moisture or smells."
+ },
+ "sliced_cheese": {
+  "about": "American cheese slices are processed and stay fresh a long time sealed, but they dry out and can mold once opened.",
+  "signs": [
+   "Mold on the slices",
+   "Sour or off smell",
+   "Slimy or sticky texture",
+   "Dry, hard, cracked edges"
+  ],
+  "store": [
+   "Keep them sealed in the fridge in their pack",
+   "Press out the air and reseal after opening",
+   "Keep them in the coldest part of the fridge"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Slices can be frozen, but they may turn crumbly. Thaw in the fridge and use them for melting in sandwiches or sauces."
+  },
+  "opened": "After opening, the slices dry and pick up fridge smells, so reseal the pack well."
+ },
+ "coffee_creamer": {
+  "about": "Coffee creamer is dairy or plant-based, and it can curdle or sour once opened, even if the date has not passed.",
+  "signs": [
+   "Sour or off smell",
+   "Curdled, lumpy or stringy texture",
+   "Thick, slimy or separated look that will not mix",
+   "Bulging carton or bottle"
+  ],
+  "store": [
+   "Keep it in the fridge, not the door",
+   "Close the cap tightly after every use",
+   "Do not leave it out on the counter during breakfast"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Creamer can be frozen, but it separates when thawed. Shake it well and use it in coffee or cooking, and expect some change."
+  },
+  "opened": "After opening, creamer spoils faster, so keep it cold and use it up promptly."
+ },
+ "buttermilk": {
+  "about": "Buttermilk is already tangy and thick, so spoilage looks different, and it can grow mold or turn off once opened.",
+  "signs": [
+   "Mold on the surface or around the cap",
+   "Smell that is rotten, yeasty or much sharper than normal",
+   "Pink, yellow or other color changes",
+   "Very lumpy or slimy texture beyond normal thickness"
+  ],
+  "store": [
+   "Keep it in the fridge, not the door",
+   "Close the cap tightly after use",
+   "Shake or stir before using, since natural separation is normal"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Buttermilk freezes in a container with room to expand, but it separates. Shake or whisk it after thawing and use it in baking."
+  },
+  "opened": "After opening, buttermilk keeps for a shorter time, so use it up in pancakes or baking."
+ },
+ "kefir": {
+  "about": "Kefir is a fermented, tangy drink that stays fizzy and sour naturally, so telling spoilage apart takes care.",
+  "signs": [
+   "Mold or pink or orange spots",
+   "Smell that is rotten, rancid or much stronger than normal",
+   "Very thick, clotted texture with an off smell",
+   "Bulging container"
+  ],
+  "store": [
+   "Keep it in the fridge and close the cap tightly",
+   "Shake gently before drinking, as separation is normal",
+   "Do not drink straight from the bottle if you plan to keep it"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Kefir can be frozen, but it separates. Thaw in the fridge, shake well, and use it in smoothies or baking."
+  },
+  "opened": "After opening, kefir keeps changing flavor and can build pressure, so open it carefully."
+ },
+ "egg_whites": {
+  "about": "Liquid egg whites are pasteurized, so unopened cartons keep a while, but once opened they spoil like other egg products.",
+  "signs": [
+   "Sour or sulfur smell",
+   "Slimy, stringy or lumpy texture",
+   "Gray, pink or green tint",
+   "Bulging or leaking carton"
+  ],
+  "store": [
+   "Keep the carton in the coldest part of the fridge, not the door",
+   "Close the cap tightly after pouring",
+   "Check the date and do not use it past that point"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Liquid egg whites freeze well in a sealed container or ice cube tray. Thaw in the fridge and use them in scrambles, baking or omelets."
+  },
+  "opened": "After opening, use the carton within a short time and keep it cold."
+ },
+ "goat_cheese": {
+  "about": "Goat cheese is a soft, tangy cheese that spoils faster than hard cheese and can grow mold or turn slimy.",
+  "signs": [
+   "Pink, green, blue or fuzzy mold",
+   "Sour, ammonia-like or rotten smell",
+   "Slimy, wet or very sticky surface",
+   "Sharp, bitter taste is a warning, so do not taste it to check"
+  ],
+  "store": [
+   "Keep it tightly wrapped in the fridge",
+   "Use a clean utensil each time",
+   "Keep it in the coldest part, away from raw meat"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Goat cheese freezes safely, but turns crumbly and dry. Use it after thawing in cooked dishes, on pizza or in baked recipes."
+  },
+  "opened": "After opening, rewrap it tightly and use it soon, since soft cheese spoils faster."
+ },
+ "soft_cheese": {
+  "about": "Brie and blue cheese are soft, ripened cheeses that continue to change with age, and they can spoil faster than hard cheeses.",
+  "signs": [
+   "Pink, orange or fuzzy mold that is not part of the cheese rind",
+   "Sour, ammonia-like or rotten smell",
+   "Slimy, sticky or very runny texture",
+   "Dry, cracked or discolored cheese"
+  ],
+  "store": [
+   "Keep it in the fridge in wax paper, then loosely wrapped",
+   "Keep strong cheeses apart from other foods",
+   "Do not leave it out on the counter for long"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Soft cheese can be frozen, but the texture turns grainy and crumbly. Use it afterward in cooking, sauces or baking."
+  },
+  "opened": "After opening, rewrap it and use it quickly. Unplanned mold on soft cheese means throw it out."
+ },
+ "queso_fresco": {
+  "about": "Queso fresco is a fresh, moist cheese that spoils quickly, so freshness and cold storage matter a lot.",
+  "signs": [
+   "Pink, green or fuzzy mold",
+   "Sour, rotten or sharp smell",
+   "Slimy or sticky surface",
+   "Very dry, yellowed or hard edges"
+  ],
+  "store": [
+   "Keep it in the fridge, well wrapped or in its brine or container",
+   "Use a clean utensil each time",
+   "Keep it away from raw meat"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Queso fresco can be frozen, but it turns crumbly and watery after thawing. Use it in cooked dishes or crumbled over hot food."
+  },
+  "opened": "After opening, rewrap it tightly and eat it soon. Fresh cheese does not last."
+ },
+ "dip": {
+  "about": "Refrigerated dips are made with dairy or fresh ingredients, so they spoil faster than shelf-stable sauces once opened.",
+  "signs": [
+   "Mold on the surface or around the rim",
+   "Sour, off or rotten smell",
+   "Watery separation with an off smell",
+   "Bulging lid or tub"
+  ],
+  "store": [
+   "Keep it in the fridge and close the lid tightly",
+   "Use a clean spoon and never double dip",
+   "Do not leave it out for long at parties"
+  ],
+  "freeze": {
+   "verdict": "no",
+   "text": "Freezing is not recommended because dairy-based dips separate and turn watery and grainy after thawing. Keep dips in the fridge."
+  },
+  "opened": "After opening, finish it quickly and keep it cold."
+ },
+ "queso_jar": {
+  "about": "Jarred queso is shelf-stable while sealed, but once opened it is a cheesy sauce that spoils like other dairy.",
+  "signs": [
+   "Mold on the surface or under the lid",
+   "Sour or rotten smell",
+   "Separated, watery or slimy sauce",
+   "Jar that is bulging, leaking or does not pop when opened"
+  ],
+  "store": [
+   "Keep unopened jars in a cool, dark cupboard",
+   "After opening, keep the jar in the fridge with the lid closed",
+   "Use a clean spoon each time"
+  ],
+  "freeze": {
+   "verdict": "no",
+   "text": "Freezing is not recommended because queso separates and turns grainy when thawed. Keep it in the pantry unopened and in the fridge after opening."
+  },
+  "opened": "After opening, queso must go in the fridge, so use it up soon."
+ },
+ "whipped_cream": {
+  "about": "Aerosol whipped cream is a dairy product that spoils faster once the nozzle has been used, especially in warm kitchens.",
+  "signs": [
+   "Sour or off smell",
+   "Watery, runny or clumpy cream that will not whip",
+   "Yellow or gray color",
+   "Can that is leaking or bulging"
+  ],
+  "store": [
+   "Keep it in the fridge, upright, with the cap on",
+   "Shake it well before each use",
+   "Do not leave it out on the counter"
+  ],
+  "freeze": {
+   "verdict": "no",
+   "text": "Freezing is not recommended for canned whipped cream, since it collapses and turns watery. Keep it cold in the fridge instead."
+  },
+  "opened": "After the can is opened and used, keep it in the fridge and use it up promptly."
+ },
+ "whipped_topping": {
+  "about": "Whipped topping is sold frozen and thaws into a light, fluffy topping that does not keep long once thawed.",
+  "signs": [
+   "Watery, runny or separated topping",
+   "Sour or off smell",
+   "Mold or discolored spots",
+   "Frost or ice crystals from thawing and refreezing"
+  ],
+  "store": [
+   "Keep it frozen until you are ready to use it",
+   "Thaw it in the fridge, not on the counter",
+   "Keep the lid on and return it to the fridge after use"
+  ],
+  "freeze": {
+   "verdict": "frozen",
+   "text": "It is sold frozen, so keep it frozen. Once thawed, it keeps in the fridge for a limited time, so use it soon."
+  },
+  "opened": "After thawing, keep it in the fridge and use it within the time on the label."
+ },
+ "margarine": {
+  "about": "Margarine is a spreadable fat that keeps well in the fridge but can pick up smells and turn rancid with time.",
+  "signs": [
+   "Sour, rancid or soapy smell",
+   "Mold or dark spots on the surface",
+   "Watery, separated or greasy look",
+   "Off taste is a warning, so do not taste it to check"
+  ],
+  "store": [
+   "Keep the tub closed in the fridge",
+   "Use a clean knife to avoid crumbs and mold",
+   "Keep it away from onions, fish and other strong smells"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Margarine freezes well in its tub or wrapped sticks. Thaw it in the fridge before using it for spreading or baking."
+  },
+  "opened": "After opening, keep the lid on and use a clean utensil each time."
+ },
+ "eggnog": {
+  "about": "Eggnog is a rich mix of milk, cream and egg, so it spoils quickly, especially after the carton has been opened.",
+  "signs": [
+   "Sour or off smell",
+   "Lumpy, curdled or stringy texture",
+   "Bulging carton",
+   "Watery separation that does not mix back"
+  ],
+  "store": [
+   "Keep it in the coldest part of the fridge, not the door",
+   "Close the cap tightly after pouring",
+   "Shake before pouring, since separation is normal"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Eggnog can be frozen, but it separates and turns grainy. Thaw in the fridge and use it in baking or French toast rather than drinking."
+  },
+  "opened": "After opening, eggnog should be used quickly and kept cold."
+ },
+ "pudding": {
+  "about": "Pudding cups are creamy, milk-based desserts that keep well sealed in the fridge but spoil quickly once opened.",
+  "signs": [
+   "Sour or off smell",
+   "Watery liquid pooling on top",
+   "Mold or discolored spots",
+   "Bulging or swollen lid"
+  ],
+  "store": [
+   "Keep them in the fridge, not the door",
+   "Cover opened pudding tightly and eat it soon",
+   "Do not leave cups out in a lunch bag for long"
+  ],
+  "freeze": {
+   "verdict": "no",
+   "text": "Freezing is not recommended because pudding turns watery and grainy when thawed. Keep it cold in the fridge instead."
+  },
+  "opened": "After opening, cover the pudding and use it quickly."
+ },
+ "plant_yogurt": {
+  "about": "Plant-based yogurt is a cultured dairy-free product that can separate, sour or mold, especially after opening.",
+  "signs": [
+   "Mold of any color on the surface or lid",
+   "Smell that is rotten or much sharper than usual",
+   "Watery separation with a slimy texture",
+   "Bulging or swollen container"
+  ],
+  "store": [
+   "Keep it in the fridge with the lid on",
+   "Use a clean spoon each time",
+   "Do not leave it out on the counter"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Plant yogurt can be frozen, but it separates and turns grainy. Use it in smoothies or baking after thawing."
+  },
+  "opened": "After opening, use it quickly, because mold and sourness show up fast."
+ },
+ "cheesecake": {
+  "about": "Cheesecake is a rich, creamy dessert that spoils quickly if left out, and it must stay cold.",
+  "signs": [
+   "Mold on the top or crust",
+   "Sour or off smell",
+   "Watery, weeping or slimy surface",
+   "Dried, cracked or discolored edges"
+  ],
+  "store": [
+   "Keep it covered in the fridge",
+   "Do not leave it out on the counter for long",
+   "Keep it away from strong smells such as onions"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Cheesecake freezes well. Freeze slices on a tray, then wrap them tightly, and thaw in the fridge."
+  },
+  "opened": "After cutting, cover the cut edge tightly so the cheesecake does not dry out."
+ },
+ "cream_pie": {
+  "about": "Cream, custard and pumpkin pies are made with eggs and dairy, so they must stay cold and spoil quickly if left out.",
+  "signs": [
+   "Sour or off smell",
+   "Watery, weeping or curdled filling",
+   "Mold on the filling or crust",
+   "Slimy or discolored surface"
+  ],
+  "store": [
+   "Keep it covered in the fridge",
+   "Do not leave it out on the counter for long",
+   "Cover cut slices tightly"
+  ],
+  "freeze": {
+   "verdict": "no",
+   "text": "Freezing is not recommended for cream and custard pies, because the filling turns watery and the crust gets soggy. Eat them in the fridge window instead."
+  },
+  "opened": "After cutting, cover the cut edge and keep it cold."
+ },
+ "fruit_pie": {
+  "about": "Fruit pie has a high-sugar filling that lasts longer than cream pie, but it can still grow mold and turn soggy.",
+  "signs": [
+   "Fuzzy mold on the crust or filling",
+   "Sour, fermented or boozy smell",
+   "Soggy, slimy crust",
+   "Bubbling or leaking filling"
+  ],
+  "store": [
+   "Cover it loosely and keep it in the fridge for longer storage",
+   "Do not leave it out for long in warm kitchens",
+   "Cover cut slices tightly"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Fruit pie freezes well, whole or in slices, if wrapped tightly. Thaw in the fridge and warm it in the oven to crisp the crust."
+  },
+  "opened": "After cutting, cover the cut edge so the filling does not dry out."
+ },
+ "bologna": {
+  "about": "Bologna is a cooked, processed lunch meat that turns slimy and sour as it ages, especially after the pack is opened.",
+  "signs": [
+   "Slimy or sticky surface",
+   "Sour, off or rotten smell",
+   "Dull, gray, green or faded color",
+   "Pack that is puffy or leaking"
+  ],
+  "store": [
+   "Keep it in the coldest part of the fridge",
+   "After opening, press out air and reseal or use a sealed container",
+   "Keep it away from raw meat"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Lunch meat can be frozen, but it becomes softer and a bit watery. Thaw in the fridge and use it in cooked dishes or sandwiches."
+  },
+  "opened": "After opening, lunch meat goes off much faster, so use it soon."
+ },
+ "salami": {
+  "about": "Salami is a cured, dried sausage that keeps better than most meats, but it can still dry out, mold or spoil.",
+  "signs": [
+   "Slimy, sticky or wet surface",
+   "Sour, rancid or off smell",
+   "Green, black or fuzzy mold on the meat itself",
+   "Very hard, dry or discolored slices"
+  ],
+  "store": [
+   "Keep sliced salami wrapped tightly in the fridge",
+   "Whole dry salami can be kept in a cool, dry place, but chill once cut",
+   "Keep it away from raw meat"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Salami can be frozen, but it may turn dry and crumbly. Wrap it tightly and use it afterward on pizza or in cooked dishes."
+  },
+  "opened": "After opening or cutting, wrap the salami tightly and keep it in the fridge."
+ },
+ "deli_roast_beef": {
+  "about": "Deli roast beef is sliced, cooked meat that turns slimy and sour quickly, especially once the pack is opened.",
+  "signs": [
+   "Slimy, sticky or tacky surface",
+   "Sour, off or sulfur smell",
+   "Gray, green or rainbow-like sheen on the slices",
+   "Pack that is puffy or leaking"
+  ],
+  "store": [
+   "Keep it in the coldest part of the fridge",
+   "After opening, press out air and reseal tightly",
+   "Keep it away from raw meat"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Deli roast beef can be frozen, but slices turn drier and softer. Thaw in the fridge and use it in cooked dishes or sandwiches soon."
+  },
+  "opened": "After opening, use it quickly. Deli meat should not sit around."
+ },
+ "corned_beef": {
+  "about": "Corned beef is brined brisket that keeps longer than fresh beef, but cooked leftovers and opened packs spoil quickly.",
+  "signs": [
+   "Slimy, sticky film on the meat",
+   "Sour, off or rotten smell",
+   "Gray, green or brown color changes",
+   "Leaking or puffy pack"
+  ],
+  "store": [
+   "Keep it in the coldest part of the fridge in its pack, with the brine",
+   "Cool cooked leftovers quickly and chill them in a covered container",
+   "Keep it away from other foods"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Corned beef freezes well. Wrap it tightly in its pack or a freezer bag, and thaw in the fridge before cooking."
+  },
+  "opened": "After opening or cooking, keep it covered in the fridge and use it soon."
+ },
+ "rotisserie_chicken": {
+  "about": "A rotisserie chicken is fully cooked and moist, so it spoils quickly if left out or kept too long.",
+  "signs": [
+   "Slimy or sticky skin or meat",
+   "Sour, rotten or off smell",
+   "Gray or green discoloration",
+   "Meat that looks dry and smells unpleasant"
+  ],
+  "store": [
+   "Chill it soon after buying, and do not leave it out for long",
+   "Store it in a covered container or wrapped tightly",
+   "Pull the meat off the bones for faster cooling"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Remove the meat from the bones and freeze it in portions in freezer bags. Thaw in the fridge and reheat until steaming hot."
+  },
+  "opened": "After the container is opened, move leftovers to the fridge promptly and keep them covered."
+ },
+ "cooked_chicken": {
+  "about": "Precooked chicken strips are convenient, but they spoil like any cooked poultry, especially after the pack is opened.",
+  "signs": [
+   "Slimy or sticky surface",
+   "Sour, off or rotten smell",
+   "Gray, green or dull color",
+   "Puffy or leaking pack"
+  ],
+  "store": [
+   "Keep it in the coldest part of the fridge",
+   "After opening, move it to a sealed container",
+   "Do not leave it out on the counter"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Cooked chicken freezes well in a sealed freezer bag with the air pressed out. Thaw in the fridge and reheat until steaming hot."
+  },
+  "opened": "After opening, use it quickly. Cooked poultry should not sit around."
+ },
+ "beef_roast": {
+  "about": "A raw beef roast is a large cut that keeps better than ground beef, but still needs cold storage and prompt cooking.",
+  "signs": [
+   "Slimy or sticky surface",
+   "Sour, off or rotten smell",
+   "Gray, green or brown color throughout, not just a little browning",
+   "Leaking or puffy pack"
+  ],
+  "store": [
+   "Keep it on the bottom shelf of the fridge so juices cannot drip",
+   "Leave it in its sealed pack, or wrap it tightly",
+   "Keep it away from ready-to-eat foods"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "A roast freezes well in its wrapping, ideally with extra wrap or a freezer bag. Thaw it in the fridge and cook it soon."
+  },
+  "opened": "After the pack is opened, wrap the roast tightly and cook or freeze it soon."
+ },
+ "stew_meat": {
+  "about": "Beef stew meat is cut into small pieces with more surface area, so it spoils faster than a whole roast.",
+  "signs": [
+   "Slimy or sticky surface",
+   "Sour, off or rotten smell",
+   "Gray, green or brown color throughout",
+   "Leaking or puffy pack"
+  ],
+  "store": [
+   "Keep it on the bottom shelf of the fridge",
+   "Leave it in its pack or put it on a plate to catch drips",
+   "Keep it away from ready-to-eat foods"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Stew meat freezes well in a freezer bag with the air pressed out. Thaw in the fridge and cook it soon."
+  },
+  "opened": "After opening, cook or freeze the meat promptly."
+ },
+ "organ_meat": {
+  "about": "Chicken livers and other organ meats spoil quicker than regular cuts, so they need cold storage and fast cooking.",
+  "signs": [
+   "Slimy or sticky surface",
+   "Sour, metallic or rotten smell",
+   "Gray, green or dull color",
+   "Leaking or puffy pack"
+  ],
+  "store": [
+   "Keep it on the bottom shelf of the fridge",
+   "Keep it in its sealed pack or on a plate to catch drips",
+   "Keep it away from ready-to-eat foods"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Organ meat freezes well in a sealed freezer bag with the air pressed out. Thaw in the fridge and cook it soon."
+  },
+  "opened": "After opening, cook or freeze the meat right away."
+ }
+}

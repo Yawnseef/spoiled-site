@@ -1,0 +1,1389 @@
+{
+ "miso": {
+  "about": "Miso is a salty fermented soybean paste that darkens and deepens in flavor slowly, which is why it keeps so well in the fridge.",
+  "signs": [
+   "Fuzzy mold of any color, or pink or green patches, on the surface or around the lid",
+   "Sharp sour or rotten smell instead of a salty, savory one",
+   "Paste that has turned very dry, hard and cracked",
+   "Bulging tub or leaking lid"
+  ],
+  "store": [
+   "Press plastic wrap or parchment right onto the surface to keep air off",
+   "Keep the lid shut tight and use a clean spoon each time",
+   "Store it at the back of the fridge, not in the door"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Miso is salty enough that it stays soft in the freezer, so you can scoop it straight from the container. Freezing is useful if you will not finish a big tub."
+  },
+  "opened": "Darkening on top is normal as miso ages, but fuzzy mold or a sour smell means throw it out."
+ },
+ "fridge_pickles": {
+  "about": "Refrigerated pickles are crisp, lightly brined cucumbers that are not heat-processed, so they stay crunchy but must stay cold.",
+  "signs": [
+   "Slimy or very soft, mushy pickles",
+   "Mold on the brine surface or under the lid",
+   "Sour, yeasty or rotten smell beyond normal vinegar and garlic",
+   "Lid that bulges or jar that fizzes when opened"
+  ],
+  "store": [
+   "Keep the jar cold at all times, even before opening",
+   "Use clean tongs or a fork, never fingers, to lift pickles out",
+   "Keep every pickle under the brine and close the lid tightly"
+  ],
+  "freeze": {
+   "verdict": "no",
+   "text": "Freezing turns pickles limp and mushy once thawed. Eat them from the fridge while they are still crisp."
+  },
+  "opened": "Cloudy brine can be normal in fresh pickles, but slime, mold or a strange smell means they are done."
+ },
+ "fridge_dressing": {
+  "about": "Refrigerated dressing is made fresh with fewer preservatives than shelf bottles, so it can separate, sour or grow mold if left out.",
+  "signs": [
+   "Sour, rancid or fermented smell",
+   "Mold on the cap, rim or surface",
+   "Bulging bottle or fizzing when opened",
+   "Curdled or slimy texture that will not shake smooth"
+  ],
+  "store": [
+   "Keep it in the main fridge, not on the door where temperatures swing",
+   "Wipe the rim and cap clean after pouring",
+   "Shake well before use, since some separation is normal"
+  ],
+  "freeze": {
+   "verdict": "no",
+   "text": "Creamy and oil-based dressings split when frozen and will not come back smooth. It is better to use it up quickly or share it."
+  },
+  "opened": "Once opened, it spoils faster because air and utensils bring in germs, so do not dip used spoons in the bottle."
+ },
+ "kombucha": {
+  "about": "Kombucha is a fizzy fermented tea that keeps slowly fermenting in the bottle, getting sourer and more vinegary as it ages.",
+  "signs": [
+   "Fuzzy, dry or colored mold on top, which is different from stringy brown yeast strands",
+   "Smell like nail polish remover or rotten fruit",
+   "Bottle that is swollen or sprays hard when opened",
+   "Flat, very cloudy liquid with an unusual slimy look"
+  ],
+  "store": [
+   "Keep it cold and upright so the fizz and live cultures stay steady",
+   "Open slowly over the sink, because it can foam over",
+   "Keep it away from heat and sunlight, which speed fermentation"
+  ],
+  "freeze": {
+   "verdict": "no",
+   "text": "Freezing can burst a glass bottle, kills the fizz and harms the live cultures. Drink it chilled instead."
+  },
+  "opened": "Once opened, it loses fizz and keeps turning more sour, so finish it soon."
+ },
+ "cold_brew": {
+  "about": "Cold brew is coffee steeped without heat, so it is smooth at first but is not sterile and can spoil in the fridge.",
+  "signs": [
+   "Sour, fermented or musty smell instead of rich coffee",
+   "Fuzzy mold floating or on the rim",
+   "Fizzing, bubbles or a bulging cap you did not expect",
+   "Slimy or thick texture in a clear coffee"
+  ],
+  "store": [
+   "Keep it cold and sealed, in the back of the fridge",
+   "Pour from the bottle instead of drinking straight from it",
+   "Dilute concentrate only when you are ready to drink it"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Cold brew freezes well in ice cube trays. Use the cubes for iced coffee that does not water down."
+  },
+  "opened": "After opening, air and germs start to work on it, so it does not last as long as it did sealed."
+ },
+ "smoothie": {
+  "about": "Bottled smoothies are blended fruit and vegetables, often cold-pressed, so they separate easily and spoil fast without heat treatment.",
+  "signs": [
+   "Sour, fermented or alcohol-like smell",
+   "Fizzing or a bulging bottle or cap",
+   "Mold floating near the top or around the neck",
+   "Thick, slimy or curdled texture beyond normal settling"
+  ],
+  "store": [
+   "Keep it on a cold shelf in the main fridge, not the door",
+   "Shake gently before drinking, since separating is normal",
+   "Keep it sealed and cold, and do not leave it in a warm bag or car"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "It is safe to freeze, but it separates and thaws watery. Leave room in the bottle for expansion, thaw in the fridge and shake, or freeze into pops."
+  },
+  "opened": "Once the seal is broken it goes off quickly, so drink it soon and keep it cold."
+ },
+ "fresh_pizza": {
+  "about": "Take-and-bake and leftover pizza have moist dough and toppings that can sour or grow mold if kept too long or too warm.",
+  "signs": [
+   "Sour, yeasty or sharp smell from the dough",
+   "Slimy cheese or toppings, or a sticky wet crust",
+   "Gray, green or fuzzy mold on the dough or toppings",
+   "Dry, hard, cracked crust on leftover slices"
+  ],
+  "store": [
+   "Chill leftover slices promptly, never leave them out on the counter all evening",
+   "Wrap slices tightly or use an airtight box so they do not dry out",
+   "Keep take-and-bake pizza flat and sealed in its tray"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Freeze take-and-bake pizza unbaked, wrapped tightly, and bake from frozen. Leftover slices also freeze well and reheat until steaming hot."
+  },
+  "opened": "Once baked, treat it as cooked leftovers: chill quickly and reheat until piping hot."
+ },
+ "baked_goods": {
+  "about": "Bakery muffins, cakes and donuts go stale and then moldy quickly because they are soft, sweet and moist.",
+  "signs": [
+   "Fuzzy or spotted mold of any color, which means throw the whole item out",
+   "Sour or musty smell",
+   "Sticky, slimy or wet top",
+   "Hard, dry or greasy texture with a stale or rancid smell"
+  ],
+  "store": [
+   "Keep them in an airtight container or the bakery box, tightly closed",
+   "Keep creamy or custard-filled items chilled",
+   "Store away from warmth and humidity"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Muffins, loaf cakes and plain donuts freeze well wrapped tightly. Thaw on the counter or warm briefly in the oven."
+  },
+  "opened": "Once cut or opened, the crumb dries out quickly, so reseal it tightly each time."
+ },
+ "english_muffins": {
+  "about": "English muffins are griddled bread rounds that stay soft in the bag, so they grow mold if the pack is damp or left warm.",
+  "signs": [
+   "Fuzzy green, white or black mold spots, which means throw the whole bag out",
+   "Sour, musty or sharp smell",
+   "Sticky, slimy or wet feel",
+   "Very hard, dry muffins with dark spots"
+  ],
+  "store": [
+   "Keep them in the original bag, twisted or clipped closed",
+   "Store them in a cool, dry spot away from the stove and sunlight",
+   "Do not leave damp or buttered muffins in the bag"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Split the muffins first, then freeze them in a sealed bag. Toast straight from frozen without thawing."
+  },
+  "opened": "Once the bag is open, air dries them out and speeds mold, so close it every time."
+ },
+ "gf_bread": {
+  "about": "Gluten-free bread dries out and goes crumbly faster than regular bread, so many brands are sold frozen or kept cold.",
+  "signs": [
+   "Fuzzy mold of any color, which means throw the whole loaf out",
+   "Sour, yeasty or musty smell",
+   "Slimy, wet or sticky slices",
+   "Very dry, hard, crumbly texture that falls apart"
+  ],
+  "store": [
+   "Follow the label: keep it in the fridge or freezer if that is how it was sold",
+   "Squeeze out air and reseal the bag tightly",
+   "Keep it away from warm, humid spots"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Gluten-free bread freezes very well, and freezing slows its fast staling. Toast slices straight from the freezer for the best texture."
+  },
+  "opened": "Once opened, it dries and molds faster than regular bread, so keep it sealed and cold."
+ },
+ "pop_tarts": {
+  "about": "Toaster pastries are dry, sugar-filled crusts in sealed foil packs, so they stay fine for a long time but go stale and hard.",
+  "signs": [
+   "Stale, hard or tough pastry that no longer crisps up",
+   "Oily or rancid smell from the crust",
+   "Torn or damp foil, or crumbs that suggest pests",
+   "Mold or a moist, sticky filling that has leaked"
+  ],
+  "store": [
+   "Keep them in a cool, dry cupboard away from the stove",
+   "Close opened foil packs tightly or move the pastries to a sealed container",
+   "Keep the box away from humidity"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "They are shelf-stable, so freezing is not needed. You can freeze extras if your pantry is warm or humid, and toast them from frozen."
+  },
+  "opened": "Open foil packs let in air and moisture, so the pastry goes stale much faster."
+ },
+ "chips": {
+  "about": "Chips are fried or baked and sealed in gas-flushed bags, so they stay crisp until opened and then slowly turn soft and stale.",
+  "signs": [
+   "Soft, chewy or limp chips instead of crisp",
+   "Rancid, paint-like or oily smell",
+   "Bag torn, puffed up in an odd way or leaking oil",
+   "Signs of pests or damp clumps"
+  ],
+  "store": [
+   "Clip or roll the bag shut right after pouring",
+   "Keep it in a cool cupboard away from heat and sunlight",
+   "Do not store the bag over the stove or by the toaster"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Chips are shelf-stable, and freezing can make them damp and soft once thawed. Just seal the bag well instead."
+  },
+  "opened": "After opening, chips go stale soon because air and humidity soften them."
+ },
+ "rice_cakes": {
+  "about": "Rice cakes are puffed, dry grain discs that stay shelf-stable in a sealed bag but turn chewy when they absorb moisture.",
+  "signs": [
+   "Chewy, soft or limp texture instead of crisp",
+   "Musty, stale or oily smell",
+   "Visible mold or damp spots",
+   "Signs of pests or a torn pack"
+  ],
+  "store": [
+   "Close the bag tightly or move them to an airtight container",
+   "Keep in a dry cupboard, away from steam and the sink",
+   "Do not leave them open on the counter"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "They are dry and shelf-stable, so there is no need to freeze them. Freezing can add moisture when thawed."
+  },
+  "opened": "Once the bag is opened, humidity makes them soft and stale fast."
+ },
+ "popcorn": {
+  "about": "Popcorn is a dry whole-grain snack that stays fine for a long time sealed, but ready-to-eat bags go stale and the oils can turn rancid.",
+  "signs": [
+   "Chewy, tough or soft popcorn instead of light and crisp",
+   "Rancid or paint-like smell, especially with butter or oil",
+   "Torn bag, damp clumps or signs of pests",
+   "Unpopped kernels that smell musty"
+  ],
+  "store": [
+   "Fold the bag shut tightly or clip it",
+   "Store kernels in an airtight jar in a cool, dry place",
+   "Keep microwave bags in their box away from heat"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Popcorn does not need freezing. Stale ready-to-eat popcorn can be crisped up briefly in a low oven instead."
+  },
+  "opened": "Once opened, ready-to-eat popcorn goes stale quickly, so reseal after each serving."
+ },
+ "pretzels": {
+  "about": "Pretzels are baked, low-moisture snacks that keep for a long time sealed but soften and go stale once exposed to humid air.",
+  "signs": [
+   "Soft, bendy or chewy pretzels instead of crunchy",
+   "Stale, musty or rancid smell",
+   "Damp clumps, mold or signs of pests",
+   "Torn bag or visible oil stains"
+  ],
+  "store": [
+   "Close the bag firmly with a clip",
+   "Keep in a cool, dry cupboard away from the sink",
+   "Move to an airtight tub if you buy big bags"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Pretzels are shelf-stable, so freezing is not needed. Stale pretzels can be recrisped in a low oven."
+  },
+  "opened": "After opening, they absorb moisture from the air and go soft."
+ },
+ "fruit_snacks": {
+  "about": "Fruit snacks are chewy, sugary gels or fruit leathers that hold up well but can harden, dry out or stick together over time.",
+  "signs": [
+   "Very hard, dry or crystallized pieces",
+   "Sticky, melted clumps stuck together or to the wrapper",
+   "Sour, off or chemical smell",
+   "Mold, damp wrappers or torn packs"
+  ],
+  "store": [
+   "Keep them in a cool, dry cupboard away from sun and heat",
+   "Close opened pouches tightly or move to a sealed container",
+   "Do not leave them in a hot car or bag"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "They are shelf-stable, so no freezing is needed. Cold can make them very hard, and thawing may make them sticky."
+  },
+  "opened": "Once opened, they dry out or turn sticky depending on humidity, so keep the pack sealed."
+ },
+ "cookies": {
+  "about": "Store-bought cookies are low in moisture, so they keep a long time but go soft or stale as the fats and air work on them.",
+  "signs": [
+   "Stale, hard or tough texture, or soft and limp when they should be crisp",
+   "Rancid, oily or musty smell",
+   "Mold on soft or filled cookies",
+   "Signs of pests or a torn, damp package"
+  ],
+  "store": [
+   "Keep them in an airtight container or reseal the sleeve",
+   "Store crisp and soft cookies separately",
+   "Keep in a cool, dry cupboard"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Cookies freeze well in a sealed bag or container. Thaw at room temperature, then warm briefly if you want them fresh-tasting."
+  },
+  "opened": "Open packs go stale because of air, so seal them well after each use."
+ },
+ "granola_bars": {
+  "about": "Granola and protein bars are dense and mostly dry, but the nuts, oats and fats in them can turn rancid or stale over time.",
+  "signs": [
+   "Rancid, paint-like or sour smell from nuts or oils",
+   "Very hard, dry or crumbly bar",
+   "Sticky, oily or damp surface or wrapper",
+   "Mold, torn wrapper or signs of pests"
+  ],
+  "store": [
+   "Keep bars in a cool, dry cupboard or drawer",
+   "Do not leave them in a hot car or gym bag",
+   "Keep them in their wrappers until you eat them"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Most bars freeze fine in a sealed bag, which can help if you buy in bulk. Let them thaw briefly before eating."
+  },
+  "opened": "Once unwrapped, a bar dries out or picks up moisture, so eat it soon."
+ },
+ "candy": {
+  "about": "Candy is mostly sugar, so it keeps for months, but it can turn hard, sticky, grainy or lose its color and flavor.",
+  "signs": [
+   "Rock-hard or very sticky, melted clumps",
+   "White chalky film on chocolate, which is harmless but means it is old",
+   "Stale, waxy or off smell",
+   "Mold, damp wrappers or signs of pests"
+  ],
+  "store": [
+   "Keep it in a cool, dry cupboard away from heat and sunlight",
+   "Seal opened bags tightly or move candy to a jar",
+   "Store chocolate away from strong smells"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Candy is shelf-stable, so freezing is not needed. Cold and moisture can make some candy sticky or cause wrapper condensation."
+  },
+  "opened": "After opening, gummies and soft candy dry out or stick together unless the bag is sealed."
+ },
+ "gum": {
+  "about": "Gum and mints are sugar or sugar-free candies with very little moisture, so they last a long time but harden and lose flavor.",
+  "signs": [
+   "Brittle, rock-hard or crumbling gum",
+   "Sticky, damp or melted mints stuck together",
+   "Flavor gone and a stale or waxy smell",
+   "Torn, damp or leaking package"
+  ],
+  "store": [
+   "Keep in a cool, dry drawer away from heat and sun",
+   "Close the pack or tin tightly",
+   "Do not leave in a hot car"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Gum and mints do not need freezing. Cold and condensation can make the pieces sticky or brittle."
+  },
+  "opened": "Once opened, gum slowly dries and hardens, so keep the pack closed."
+ },
+ "dried_fruit": {
+  "about": "Dried fruit like raisins, dates, prunes and cranberries has most of its water removed, so it lasts long but can dry out, harden or attract pests.",
+  "signs": [
+   "Mold, fuzzy spots or visible damp patches",
+   "Sour, fermented or alcohol-like smell",
+   "Slimy or very sticky wet fruit",
+   "Insects, webbing or tiny holes"
+  ],
+  "store": [
+   "Keep in a sealed container or resealable bag, in a cool, dry cupboard",
+   "For longer keeping, store in the fridge or freezer",
+   "Keep it away from humidity and heat"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Dried fruit freezes well in a sealed bag and stays soft and fresh for much longer. Use it straight from the freezer."
+  },
+  "opened": "White sugar crystals on dried fruit are harmless, but mold or a fermented smell means throw it out."
+ },
+ "seeds": {
+  "about": "Chia, flax and hemp seeds are rich in oils that can go rancid, especially ground flax and hemp hearts.",
+  "signs": [
+   "Rancid, bitter or paint-like smell",
+   "Damp clumps or visible mold",
+   "Insects, webbing or tiny holes",
+   "Stale, flat flavor that is off from when you bought it"
+  ],
+  "store": [
+   "Keep ground flax and hemp hearts in the freezer or fridge",
+   "Store whole seeds in a sealed jar in a cool, dark cupboard",
+   "Keep them away from heat, light and moisture"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Freezing is the best way to keep the oils fresh, especially for ground flax and hemp. Use straight from the freezer."
+  },
+  "opened": "Once opened, light and air shorten life, so close the bag well."
+ },
+ "baking_powder": {
+  "about": "Baking powder, baking soda, cornstarch and cream of tartar are dry pantry staples that mostly just lose strength, not safety, over time.",
+  "signs": [
+   "Baking powder or soda no longer fizzes in hot water or vinegar",
+   "Hard clumps or lumps from moisture",
+   "Musty smell or visible mold",
+   "Signs of pests or a damp, torn package"
+  ],
+  "store": [
+   "Keep tins and boxes tightly closed in a dry cupboard",
+   "Use a dry spoon every time, never a wet spoon",
+   "Keep them away from the stove, sink and steam"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "These are dry and shelf-stable, so freezing is not needed. Moisture from the freezer can actually cause clumping."
+  },
+  "opened": "Once opened, humidity slowly weakens baking powder and soda, so test old ones before baking."
+ },
+ "yeast": {
+  "about": "Dry yeast is a living ingredient in a sleeping state, so it slowly weakens over time and fails to make dough rise.",
+  "signs": [
+   "No foaming or bubbles when mixed with warm water and a pinch of sugar",
+   "Hard clumps or a damp pack",
+   "Sour, off or unpleasant smell",
+   "Dough that will not rise even when it should"
+  ],
+  "store": [
+   "Keep unopened packets in a cool, dry cupboard",
+   "Move opened jars to the fridge or freezer with the lid tight",
+   "Keep it away from heat and moisture"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Opened yeast freezes very well in a sealed container and can be used straight from the freezer. Let it come to room temperature before proofing if you like."
+  },
+  "opened": "Once opened, yeast loses power faster, so cold storage helps."
+ },
+ "nutritional_yeast": {
+  "about": "Nutritional yeast is a dry, deactivated yeast with a cheesy, nutty flavor that keeps well if kept dry and away from light.",
+  "signs": [
+   "Hard clumps from moisture",
+   "Musty, sour or stale smell",
+   "Visible mold or signs of pests",
+   "Dull color and almost no savory aroma"
+  ],
+  "store": [
+   "Keep it in a sealed jar in a cool, dark cupboard",
+   "Use a dry spoon, since moisture causes clumping",
+   "Keep it away from the stove and sunlight"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "It is shelf-stable, so freezing is not needed. A cool, dark cupboard and a tight lid are enough."
+  },
+  "opened": "After opening, moisture and light dull the flavor and cause clumping."
+ },
+ "molasses": {
+  "about": "Molasses, corn syrup, agave and similar syrups are thick, sugary and very stable, but can crystallize or ferment if water gets in.",
+  "signs": [
+   "Mold or fuzzy film on the surface",
+   "Fermented, sour or alcohol-like smell",
+   "Bubbling, foaming or a bulging lid",
+   "Sugar crystals, which are harmless but make it grainy"
+  ],
+  "store": [
+   "Keep the lid wiped clean and closed tightly",
+   "Store in a cool, dry cupboard away from heat",
+   "Keep homemade simple syrup in the fridge"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "These syrups are shelf-stable, so there is no need to freeze them. Freezing is not helpful and can make them grainy."
+  },
+  "opened": "A crystallized syrup can be warmed gently to loosen it, but mold or a fermented smell means throw it out."
+ },
+ "shredded_coconut": {
+  "about": "Shredded coconut is rich in natural oils, so it can turn stale or rancid and dry out or pick up moisture once opened.",
+  "signs": [
+   "Rancid, sour or soapy smell",
+   "Yellow or brown discoloration",
+   "Damp clumps, mold or sticky wet spots",
+   "Insects, webbing or tiny holes"
+  ],
+  "store": [
+   "Reseal the bag tightly or move it to an airtight container",
+   "Keep it in a cool, dry cupboard, or the fridge after opening",
+   "Keep it away from strong smells"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Shredded coconut freezes very well in a sealed bag, which protects its oils. Use it straight from the freezer."
+  },
+  "opened": "Once opened, it dries or picks up humidity fast, so seal it and consider cold storage."
+ },
+ "baking_mix": {
+  "about": "Cake, brownie, muffin and cornbread mixes are dry blends with fats and leavening that slowly go stale and lose their rise.",
+  "signs": [
+   "Musty, rancid or stale smell",
+   "Hard lumps from moisture",
+   "Mold, damp patches or a torn box",
+   "Insects, webbing or tiny holes"
+  ],
+  "store": [
+   "Keep the box closed in a cool, dry cupboard",
+   "Fold or clip the inner bag after opening",
+   "Store opened mixes in an airtight container"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Dry mixes are shelf-stable, so freezing is not needed. Once you bake, the finished cake or brownies freeze well."
+  },
+  "opened": "Open mixes pick up moisture and pests more easily, and the leavening weakens over time."
+ },
+ "pancake_mix": {
+  "about": "Pancake and waffle mix contains flour, leavening and often some fat, so it slowly goes stale and makes flatter pancakes.",
+  "signs": [
+   "Flat, dense pancakes that will not puff",
+   "Musty, rancid or stale smell",
+   "Hard clumps, damp patches or mold",
+   "Insects, webbing or tiny holes"
+  ],
+  "store": [
+   "Keep the box or bag closed tightly in a dry cupboard",
+   "Move opened mix into an airtight container",
+   "Never scoop with a wet spoon"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "The dry mix does not need freezing. Cooked pancakes and waffles freeze well and reheat in a toaster."
+  },
+  "opened": "Once opened, humidity and air weaken the leavening, so reseal each time."
+ },
+ "breadcrumbs": {
+  "about": "Dry breadcrumbs and panko are low-moisture and shelf-stable, but their fats can turn stale or rancid and they absorb moisture easily.",
+  "signs": [
+   "Stale, musty or rancid smell",
+   "Damp, clumped or soft crumbs",
+   "Mold, insects or webbing",
+   "Torn or leaking package"
+  ],
+  "store": [
+   "Close the canister or bag firmly after each use",
+   "Keep in a cool, dry cupboard",
+   "Move to a sealed jar once opened"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Store-bought crumbs are shelf-stable. Fresh homemade breadcrumbs, though, freeze well in a sealed bag."
+  },
+  "opened": "Open containers let in humidity, so crumbs lose crunch and can clump."
+ },
+ "boxed_sides": {
+  "about": "Stuffing mix, instant mashed potatoes and rice or pasta sides are dry mixes with seasoning packets that slowly go stale.",
+  "signs": [
+   "Musty, stale or rancid smell from the mix or seasoning packet",
+   "Damp, hard clumps in the seasoning or potato flakes",
+   "Insects, webbing or mold",
+   "Torn, crushed or damp box"
+  ],
+  "store": [
+   "Keep boxes in a dry cupboard away from heat and steam",
+   "Seal opened mix in an airtight container",
+   "Store them away from the stove"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Dry boxed mixes do not need freezing. Cooked leftovers should be chilled promptly and reheated until steaming hot."
+  },
+  "opened": "Once opened, the seasoning clumps and the mix goes stale, so reseal the bag."
+ },
+ "mac_and_cheese": {
+  "about": "Boxed mac and cheese is dry pasta with powdered cheese, so it keeps a long time but can go stale or attract pests.",
+  "signs": [
+   "Musty, stale or rancid smell from the pasta or cheese powder",
+   "Hard clumps in damp cheese powder",
+   "Insects, webbing or mold",
+   "Torn, crushed or damp box"
+  ],
+  "store": [
+   "Keep the box closed in a cool, dry cupboard",
+   "Fold or clip the cheese packet once opened",
+   "Keep it away from steam and heat"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "The dry box does not need freezing. Cooked mac and cheese is fine to freeze but can turn grainy, so reheat with a splash of milk."
+  },
+  "opened": "Once cooked, treat it as leftovers: chill it promptly and reheat until hot."
+ },
+ "ramen": {
+  "about": "Instant ramen is dried, often fried, noodles with seasoning, so it lasts long but the oils can go stale or rancid.",
+  "signs": [
+   "Oily, rancid or paint-like smell",
+   "Darkened or discolored noodles",
+   "Torn packet, damp seasoning or visible mold",
+   "Insects or webbing"
+  ],
+  "store": [
+   "Keep in a cool, dry cupboard away from heat",
+   "Do not let packets get crushed or punctured",
+   "Keep cups upright and sealed"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Dry ramen is shelf-stable, so freezing is not needed. Cooked noodles do not freeze well and turn mushy."
+  },
+  "opened": "Once the cup or packet is opened, air speeds staleness, so use it soon."
+ },
+ "grains": {
+  "about": "Quinoa, farro, couscous, barley, polenta and grits are dry grains that keep a long time, but whole-grain oils can turn rancid.",
+  "signs": [
+   "Rancid, bitter or musty smell",
+   "Damp clumps or visible mold",
+   "Insects, webbing or tiny holes",
+   "Discolored or unusually dusty grains"
+  ],
+  "store": [
+   "Move grains to airtight jars after opening",
+   "Store whole grains in a cool, dark cupboard or the fridge",
+   "Keep them dry, away from the stove and sink"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Cooked grains freeze very well in portions and reheat quickly. Dry grains do not need freezing, though a cold spot can protect whole grains."
+  },
+  "opened": "Cooked grains should be chilled promptly and used soon, since cooked starches spoil fast."
+ },
+ "refried_beans": {
+  "about": "Canned refried and baked beans are cooked and sealed, so they last long unopened but spoil like any cooked food once the can is open.",
+  "signs": [
+   "Bulging, leaking or badly dented can, or rust along the seams",
+   "Liquid spurting or hissing when opened",
+   "Sour, rotten or off smell",
+   "Mold or sliminess in opened beans"
+  ],
+  "store": [
+   "Keep unopened cans in a cool, dry cupboard",
+   "After opening, move leftovers to a covered container in the fridge",
+   "Do not leave beans out on the counter after serving"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Leftover beans freeze well in a sealed container. Thaw in the fridge and stir well, adding a little water if thick."
+  },
+  "opened": "Once opened, do not store beans in the can; transfer them to a covered container and keep cold."
+ },
+ "canned_vegetables": {
+  "about": "Canned vegetables are heat-processed and sealed, so they are shelf-stable until opened, but damaged cans can be unsafe.",
+  "signs": [
+   "Bulging, leaking or deeply dented can, especially at the seams",
+   "Liquid spurting out when opened",
+   "Foul, sour or off smell",
+   "Mold or slimy, cloudy liquid"
+  ],
+  "store": [
+   "Keep cans in a cool, dry cupboard, not above the stove",
+   "Do not use cans that are bulging or leaking, even if the date is fine",
+   "After opening, move leftovers to a covered container in the fridge"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Leftover canned vegetables can be frozen in a sealed container, but they turn softer when thawed. Use them in soups, stews or casseroles."
+  },
+  "opened": "Once opened, empty the can into a covered container and keep it cold."
+ },
+ "canned_fruit": {
+  "about": "Canned fruit and applesauce are heat-sealed in syrup or juice, so they keep a long time unopened but are perishable once open.",
+  "signs": [
+   "Bulging, leaking or badly dented can, or rust at the seams",
+   "Fizzing, spurting or a fermented, alcohol-like smell",
+   "Mold on the surface or in the liquid",
+   "Slimy, cloudy or discolored fruit"
+  ],
+  "store": [
+   "Keep cans in a cool, dry cupboard",
+   "After opening, move fruit and its liquid to a covered container in the fridge",
+   "Do not use cans that look damaged"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Fruit can be frozen but turns softer when thawed, which is fine for smoothies and baking. Applesauce freezes especially well."
+  },
+  "opened": "Once opened, keep it covered and cold, and do not leave it in the can."
+ },
+ "cranberry_sauce": {
+  "about": "Canned cranberry sauce is sweet, acidic and sealed, so it keeps well unopened but molds quickly once opened and left in the can.",
+  "signs": [
+   "Bulging, leaking or deeply dented can, or rust at the seams",
+   "Mold on the surface or sides",
+   "Sour, fermented or off smell",
+   "Watery, separated sauce with a fizzy look"
+  ],
+  "store": [
+   "Keep unopened cans in a cool, dry cupboard",
+   "After opening, move it to a covered container in the fridge",
+   "Use a clean spoon each time"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Cranberry sauce can be frozen in a sealed container but may turn watery when thawed. Whole-berry sauce holds up better than jellied."
+  },
+  "opened": "Once opened, keep it covered and cold, and watch for mold on the surface."
+ },
+ "coconut_milk": {
+  "about": "Canned coconut milk separates into thick cream and thin liquid, which is normal, but it spoils quickly once the can is opened.",
+  "signs": [
+   "Bulging, leaking, rusty or badly dented can",
+   "Sour, rancid or off smell",
+   "Mold or a pink or gray tint",
+   "Fizzing or liquid spurting when opened"
+  ],
+  "store": [
+   "Keep unopened cans in a cool, dry cupboard",
+   "Shake or stir before opening to blend the cream",
+   "After opening, move leftovers to a covered glass or plastic container in the fridge"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Coconut milk freezes in cubes or a container but separates when thawed. Stir or blend it back together and use it in cooking."
+  },
+  "opened": "Once opened, do not store it in the can; transfer it to a covered container and keep it cold."
+ },
+ "evaporated_milk": {
+  "about": "Evaporated and sweetened condensed milk are canned, concentrated milk that keeps well sealed but spoils like milk once opened.",
+  "signs": [
+   "Bulging, leaking or badly dented can, or rust at the seams",
+   "Sour or off smell",
+   "Lumps, curdling or dark discoloration beyond a slight golden tint",
+   "Mold on the surface"
+  ],
+  "store": [
+   "Keep unopened cans in a cool, dry cupboard",
+   "After opening, move to a covered container in the fridge",
+   "Shake the can before opening"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Leftovers can be frozen in a sealed container, but may separate and turn grainy. Use them in baking, soups or sauces."
+  },
+  "opened": "Once opened, treat it like fresh milk: keep it cold and covered, not in the can."
+ },
+ "ghee": {
+  "about": "Ghee is clarified butter with the milk solids removed, so it keeps well in the cupboard, though the fat can slowly turn rancid.",
+  "signs": [
+   "Sour, sharp or rancid smell",
+   "Mold or any fuzzy spots",
+   "Water droplets inside the jar",
+   "Darkened color and a stale, soapy smell"
+  ],
+  "store": [
+   "Keep it in a cool, dark cupboard or the fridge",
+   "Always use a clean, dry spoon",
+   "Keep the lid on tightly after each use"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Ghee is shelf-stable, so freezing is not needed. The fridge or a cool cupboard is enough, and powdered milk also needs only a dry spot."
+  },
+  "opened": "Water or crumbs from a dirty spoon can spoil it, so keep utensils clean and dry."
+ },
+ "broth": {
+  "about": "Broth and stock in cartons or cans are shelf-stable sealed, but once opened they spoil quickly like any cooked meat or vegetable liquid.",
+  "signs": [
+   "Bulging carton or can, leaks or rust",
+   "Sour, rancid or off smell",
+   "Cloudy, slimy or stringy liquid",
+   "Mold or fizzing after opening"
+  ],
+  "store": [
+   "Keep unopened cartons in a cool, dry cupboard",
+   "After opening, keep it in the fridge in a covered container",
+   "Use a clean pitcher or jar instead of leaving it in the open can"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Broth freezes very well in cubes, cups or jars. Leave space in the container for expansion."
+  },
+  "opened": "Once opened, treat broth as perishable and keep it cold and covered."
+ },
+ "canned_soup": {
+  "about": "Canned soup is heat-sealed and shelf-stable, but once opened it needs the fridge, and damaged cans should never be used.",
+  "signs": [
+   "Bulging, leaking or deeply dented can, or rust at the seams",
+   "Spurting liquid or hissing when opened",
+   "Sour, rotten or off smell",
+   "Mold or unusual color in opened soup"
+  ],
+  "store": [
+   "Keep cans in a cool, dry cupboard",
+   "After opening, move leftover soup to a covered container in the fridge",
+   "Do not store opened soup in the can"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Leftover soup can be frozen, but cream soups may separate and noodles or potatoes turn soft. Stir well when reheating."
+  },
+  "opened": "Once opened, chill leftovers quickly and reheat until steaming hot."
+ },
+ "canned_meals": {
+  "about": "Canned chili, stew and pasta meals contain meat and are shelf-stable sealed, but they need cold storage once opened.",
+  "signs": [
+   "Bulging, leaking or deeply dented can, or rust at the seams",
+   "Liquid spurting out when opened",
+   "Sour, rotten or off smell",
+   "Mold, slime or unusual color"
+  ],
+  "store": [
+   "Keep cans in a cool, dry cupboard",
+   "After opening, move leftovers to a covered container in the fridge",
+   "Do not use damaged cans, even if the date is fine"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Leftover chili and stew freeze well in sealed containers. Pasta meals can turn soft but are still fine to eat after reheating."
+  },
+  "opened": "Once opened, treat it like cooked meat leftovers: chill promptly and reheat until hot."
+ },
+ "dressing": {
+  "about": "Bottled salad dressing is shelf-stable while sealed, but once opened the oils and dairy can go off and the flavor fades.",
+  "signs": [
+   "Sour, rancid or oily smell",
+   "Mold around the cap or on the surface",
+   "Bulging bottle or fizzing",
+   "Curdled, slimy or separated dressing that will not shake smooth"
+  ],
+  "store": [
+   "Move opened dressing to the fridge",
+   "Wipe the rim and cap after pouring",
+   "Keep it away from sunlight and heat before opening"
+  ],
+  "freeze": {
+   "verdict": "no",
+   "text": "Dressing separates and turns watery when frozen, and creamy ones turn grainy. Use it up before it goes off instead."
+  },
+  "opened": "Once opened, keep it in the fridge, as creamy types such as ranch and blue cheese spoil faster."
+ },
+ "bbq_sauce": {
+  "about": "BBQ sauce is sweet, tangy and acidic, so it keeps well but the flavor fades and mold can grow around the cap once opened.",
+  "signs": [
+   "Mold around the cap or on the surface",
+   "Sour, fermented or alcohol-like smell",
+   "Fizzing or a bulging bottle",
+   "Dark, dried crust or separated watery liquid"
+  ],
+  "store": [
+   "Keep unopened bottles in a cool, dry cupboard",
+   "Move opened sauce to the fridge",
+   "Wipe the neck and cap clean after each use"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "BBQ sauce freezes fine in a sealed container or in ice cube trays. Thaw in the fridge before using."
+  },
+  "opened": "After opening, the sauce is best kept cold, with the cap wiped clean."
+ },
+ "cooking_sauce": {
+  "about": "Fish sauce, oyster sauce, hoisin, Worcestershire, gochujang, curry paste and tahini are salty or fermented, so they keep long but can go stale or separate.",
+  "signs": [
+   "Mold on the surface or around the cap",
+   "Sour, rotten or unusually sharp smell",
+   "Rancid, bitter smell in tahini or oily pastes",
+   "Bulging lid or fizzing"
+  ],
+  "store": [
+   "Keep opened sauces in the fridge and wipe the neck clean",
+   "Use a clean spoon each time",
+   "Keep unopened bottles in a cool, dark cupboard"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Most of these sauces are salty or acidic and do not need freezing. Curry paste and gochujang can be frozen in small portions if you will not use them soon."
+  },
+  "opened": "Tahini separates, which is normal, so stir the oil back in, but a bitter, rancid smell means throw it out."
+ },
+ "vinegar": {
+  "about": "Vinegar is acidic and very stable, so it lasts for years, though flavor can fade and cloudy strands may form.",
+  "signs": [
+   "Mold or fuzzy film on the surface, which is rare",
+   "Unusual rotten or off smell beyond sharp vinegar",
+   "Leaking, rusted or damaged cap",
+   "Foreign particles other than normal harmless sediment"
+  ],
+  "store": [
+   "Keep the cap on tight in a cool, dark cupboard",
+   "Keep it away from heat and bright light",
+   "Wipe the bottle neck after pouring"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Vinegar is shelf-stable and does not need freezing. Cupboard storage is enough."
+  },
+  "opened": "Cloudy wisps called the mother are harmless in unfiltered vinegars like apple cider vinegar."
+ },
+ "pickles": {
+  "about": "Jarred pickles, peppers and pepperoncini are preserved in acidic brine and keep well sealed, but go soft or off once opened.",
+  "signs": [
+   "Bulging lid, leaking jar or a lid that does not pop",
+   "Mold on the brine or pickles",
+   "Slimy, mushy or soft pickles",
+   "Rotten or fermented smell, or spurting liquid"
+  ],
+  "store": [
+   "Keep unopened jars in a cool, dry cupboard",
+   "After opening, move them to the fridge with the lid shut",
+   "Keep pickles under the brine and use clean tongs"
+  ],
+  "freeze": {
+   "verdict": "no",
+   "text": "Freezing makes pickles limp and mushy once thawed. Keep them in the fridge and eat them chilled."
+  },
+  "opened": "Once opened, keep the jar cold, with pickles covered by brine."
+ },
+ "lemon_juice": {
+  "about": "Bottled lemon and lime juice is acidic and preserved, so it keeps a while but loses brightness and flavor after opening.",
+  "signs": [
+   "Dark, cloudy or discolored juice",
+   "Sour, fermented or alcohol-like smell",
+   "Mold on the cap or surface",
+   "Fizzing or a bulging bottle"
+  ],
+  "store": [
+   "Keep opened bottles in the fridge",
+   "Keep the cap on tight",
+   "Keep unopened bottles away from heat and sunlight"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Lemon and lime juice freeze very well in ice cube trays. Pop out a cube whenever you need a splash."
+  },
+  "opened": "Once opened, flavor fades and it can turn dull and bitter, so keep it cold."
+ },
+ "salad_toppings": {
+  "about": "Croutons, crispy fried onions, bacon bits and wonton strips are dry toppings that go stale or rancid because of their oils.",
+  "signs": [
+   "Soft, chewy or damp toppings instead of crisp",
+   "Rancid, oily or stale smell",
+   "Mold or visible damp patches",
+   "Torn bag or signs of pests"
+  ],
+  "store": [
+   "Close the bag or container tightly after use",
+   "Keep in a cool, dry cupboard, away from heat",
+   "Check the label for real bacon pieces, which may need the fridge after opening"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "These toppings are shelf-stable. Croutons can be frozen in a sealed bag if you buy lots, then recrisped in the oven."
+  },
+  "opened": "Once opened, they lose crunch quickly, so reseal after each use."
+ },
+ "dessert_syrup": {
+  "about": "Chocolate, caramel and fudge syrups are thick and sugary, so they keep well but can crust, separate or grow mold around the cap.",
+  "signs": [
+   "Mold on the surface, cap or rim",
+   "Sour, fermented or off smell",
+   "Bubbling, fizzing or a bulging bottle",
+   "Hard sugar crust or thick crystals stuck on the neck"
+  ],
+  "store": [
+   "Wipe the neck and cap clean after each use",
+   "Keep unopened bottles in a cool, dry cupboard",
+   "Check the label, since some syrups need the fridge once opened"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Syrups are shelf-stable, so freezing is not needed. The fridge or cupboard is enough."
+  },
+  "opened": "Once opened, keep the cap clean and tight, as dried sugar around the rim can harbor mold."
+ },
+ "marshmallows": {
+  "about": "Marshmallows are sugar, gelatin and air, so they keep a long time but harden and stick together if exposed to air or humidity.",
+  "signs": [
+   "Rock-hard, dry or stiff marshmallows",
+   "Sticky, melted clump stuck together",
+   "Yellow tint or stale, sour smell",
+   "Mold in marshmallow creme or damp bag"
+  ],
+  "store": [
+   "Seal the bag tightly or move to an airtight container",
+   "Keep in a cool, dry cupboard",
+   "Keep away from heat, which makes them melt together"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Marshmallows freeze well in a sealed bag. Toss in a little cornstarch or powdered sugar so they do not stick, and thaw at room temperature."
+  },
+  "opened": "Once opened, marshmallows dry out and harden, so keep the bag sealed."
+ },
+ "cooking_wine": {
+  "about": "Cooking wine, mirin and sherry contain salt or sugar and are shelf-stable, but the flavor fades and they can sour once opened.",
+  "signs": [
+   "Sharp vinegar smell",
+   "Cloudy liquid or floating bits",
+   "Mold around the cap",
+   "Leaking bottle or crusty cap"
+  ],
+  "store": [
+   "Keep it capped tight in a cool, dark cupboard",
+   "Wipe the neck and cap after use",
+   "Check the label, since some wines suit the fridge once opened"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Cooking wine is shelf-stable and salty, so freezing is not needed. A cool cupboard works fine."
+  },
+  "opened": "Opened wine slowly turns sour, so use it up in cooking."
+ },
+ "cooking_spray": {
+  "about": "Cooking spray is oil in a pressurized can, which slowly goes stale or clogs, and heat is its main enemy.",
+  "signs": [
+   "Rancid or stale oily smell",
+   "Sputtering, weak or uneven spray",
+   "Clogged or sticky nozzle",
+   "Bulging, rusty or leaking can"
+  ],
+  "store": [
+   "Keep it away from the stove, oven and sunlight",
+   "Store upright in a cool cupboard",
+   "Wipe the nozzle clean and put the cap on"
+  ],
+  "freeze": {
+   "verdict": "no",
+   "text": "Do not freeze cooking spray. It is a pressurized can, and cold is not needed for shelf-stable oil."
+  },
+  "opened": "Once in use, the oil can grow stale if left near heat, so replace it when it smells off."
+ },
+ "protein_powder": {
+  "about": "Protein powder is a dry, shelf-stable blend, but moisture can cause clumps and the fats and flavors can turn stale.",
+  "signs": [
+   "Hard clumps that will not break apart",
+   "Musty, sour or rancid smell",
+   "Mold or damp spots",
+   "Insects or webbing"
+  ],
+  "store": [
+   "Keep the tub lid sealed tightly",
+   "Store in a cool, dry cupboard, away from steam",
+   "Use a dry scoop and keep it out of the container"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Protein powder does not need freezing, and condensation can cause clumping. A sealed tub in a cool cupboard is best."
+  },
+  "opened": "Once opened, humidity and air gradually degrade it, so keep the tub closed."
+ },
+ "protein_shakes": {
+  "about": "Ready-to-drink protein shakes are shelf-stable sealed, but they contain milk or plant proteins that spoil quickly once opened.",
+  "signs": [
+   "Bulging, leaking or dented carton or bottle",
+   "Sour, curdled or off smell",
+   "Thick, lumpy or chunky texture beyond normal settling",
+   "Mold or fizzing"
+  ],
+  "store": [
+   "Keep unopened shakes in a cool, dry cupboard",
+   "Shake well, since some settling is normal",
+   "Keep opened shakes in the fridge"
+  ],
+  "freeze": {
+   "verdict": "no",
+   "text": "Freezing makes shakes separate and can burst cartons and bottles. It is best to drink them chilled."
+  },
+  "opened": "Once opened, they spoil like milk, so finish them soon and keep them cold."
+ },
+ "sports_drinks": {
+  "about": "Sports and energy drinks are acidic, sealed and shelf-stable, so they keep well but go flat or off if heated or left open.",
+  "signs": [
+   "Bulging, leaking or dented can or bottle",
+   "Cloudy liquid or floating bits",
+   "Sour, fermented or off smell",
+   "Rusted or sticky can"
+  ],
+  "store": [
+   "Keep them in a cool, dry cupboard away from sunlight",
+   "Do not leave them in a hot car",
+   "Refrigerate opened bottles and cap them tightly"
+  ],
+  "freeze": {
+   "verdict": "no",
+   "text": "Freezing can split cans or crack bottles, and it changes the texture of the drink. Chill them instead."
+  },
+  "opened": "Once opened, they lose fizz or flavor and can grow germs, so keep them cold and finish soon."
+ },
+ "soda": {
+  "about": "Soda is carbonated and acidic, so it stays safe for a long time sealed, but it goes flat and loses flavor with age.",
+  "signs": [
+   "Flat, with no fizz when opened",
+   "Bulging, leaking or rusty can",
+   "Sticky residue around the opening",
+   "Cloudy liquid or floating bits"
+  ],
+  "store": [
+   "Keep it in a cool, dry place away from sunlight",
+   "Do not leave cans or bottles in a hot car",
+   "Refrigerate opened bottles and cap them tightly"
+  ],
+  "freeze": {
+   "verdict": "no",
+   "text": "Cans and bottles can burst in the freezer, and it makes a mess. Chill soda in the fridge instead."
+  },
+  "opened": "Once opened, soda goes flat quickly, so recap tightly and keep it cold."
+ },
+ "sparkling_water": {
+  "about": "Sparkling water is just carbonated water, so it stays safe for a long time, but it loses bubbles and flavor over time.",
+  "signs": [
+   "Flat, with little or no fizz",
+   "Dented, rusty or leaking can",
+   "Cloudy water or floating bits",
+   "Off or metallic smell from a damaged can"
+  ],
+  "store": [
+   "Keep in a cool, dry place away from sunlight",
+   "Do not leave cans in a hot car",
+   "Refrigerate opened bottles and cap them tightly"
+  ],
+  "freeze": {
+   "verdict": "no",
+   "text": "Freezing can burst cans and bottles and kills the bubbles. Chill it in the fridge instead."
+  },
+  "opened": "Once opened, the bubbles fade quickly, so recap tightly."
+ },
+ "water": {
+  "about": "Bottled water is sealed and very stable, but plastic can pick up smells and the seal matters for safety.",
+  "signs": [
+   "Broken or loose seal",
+   "Cloudy water, floating bits or green tint",
+   "Strong plastic or chemical smell"
+  ],
+  "store": [
+   "Keep it in a cool, dry place away from direct sunlight",
+   "Store away from cleaning products and strong smells",
+   "Do not leave bottles in a hot car",
+   "Do not drink bottled water that was stored near chemicals or cleaning products"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Bottled water does not need freezing. If you freeze a bottle, leave some room so it does not burst."
+  },
+  "opened": "Once opened, drink it soon and keep it capped, since germs can grow if you drink straight from the bottle."
+ },
+ "coconut_water": {
+  "about": "Coconut water is a light, natural liquid that is shelf-stable sealed but turns sour or fizzy quickly once opened.",
+  "signs": [
+   "Bulging, leaking or dented carton or can",
+   "Sour, fermented or off smell",
+   "Pink, gray or cloudy tint",
+   "Fizzing when opened"
+  ],
+  "store": [
+   "Keep unopened packs in a cool, dry cupboard",
+   "Chill it before drinking for the best flavor",
+   "Keep opened coconut water in the fridge, capped tightly"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Coconut water freezes well in ice cube trays. Use the cubes in smoothies or to chill drinks."
+  },
+  "opened": "Once opened, it spoils quickly, so keep it cold and finish it soon."
+ },
+ "bottled_tea": {
+  "about": "Bottled iced tea is sealed and shelf-stable, but sweet tea can ferment or grow mold once it has been opened and kept warm.",
+  "signs": [
+   "Cloudy liquid or stringy floating bits",
+   "Sour, fermented or off smell",
+   "Bulging cap or leaking bottle",
+   "Mold at the neck or surface"
+  ],
+  "store": [
+   "Keep unopened bottles in a cool, dry place",
+   "Refrigerate after opening and cap tightly",
+   "Do not leave opened bottles in a warm car or bag"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Tea freezes well in ice cube trays. Leave room in bottles for expansion, and use the cubes in iced drinks."
+  },
+  "opened": "Once opened, keep it cold and finish it soon, especially if it is sweetened."
+ },
+ "nectar": {
+  "about": "Fruit nectar is juice thinned with water and sugar, so it keeps well sealed but ferments or sours once opened and warm.",
+  "signs": [
+   "Fizzing or bubbling when opened",
+   "Sour, fermented or alcohol-like smell",
+   "Bulging, leaking or dented can or carton",
+   "Mold at the neck or on the surface"
+  ],
+  "store": [
+   "Keep unopened packs in a cool, dry cupboard",
+   "Chill before drinking",
+   "Refrigerate opened containers and cap them tightly"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Nectar freezes well in ice pop molds or ice trays. Leave room in the container for expansion."
+  },
+  "opened": "Once opened, keep it cold and covered, and do not drink straight from the container."
+ },
+ "hot_cocoa": {
+  "about": "Hot cocoa and drink mixes are dry powders that keep a long time but clump, harden and lose flavor if they absorb moisture.",
+  "signs": [
+   "Hard clumps that do not break apart",
+   "Musty, stale or off smell",
+   "Mold or damp patches",
+   "Insects or webbing"
+  ],
+  "store": [
+   "Keep the canister or packets in a dry cupboard",
+   "Close the lid tightly after use",
+   "Use a dry spoon and keep it away from steam"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "These dry mixes do not need freezing, and condensation can cause clumping. A tight lid in a cupboard is enough."
+  },
+  "opened": "Once opened, humidity gradually clumps the mix, so reseal each time."
+ },
+ "pudding_mix": {
+  "about": "Instant pudding and gelatin mixes are dry powders that keep a long time, but can clump or lose their setting power.",
+  "signs": [
+   "Hard lumps from moisture",
+   "Musty, stale or off smell",
+   "Pudding or gelatin that will not set properly",
+   "Mold, damp patches or torn box"
+  ],
+  "store": [
+   "Keep boxes closed in a cool, dry cupboard",
+   "Fold or clip opened packets tightly",
+   "Keep away from steam and the sink"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Dry mixes do not need freezing. Made pudding or gelatin dessert does not freeze well and turns watery."
+  },
+  "opened": "Once opened, the powder absorbs moisture, so use the packet soon."
+ },
+ "snack_pack": {
+  "about": "Shelf-stable pudding cups are heat-sealed in individual cups, so they keep unopened but are perishable once the foil is peeled.",
+  "signs": [
+   "Bulging, leaking or dented cup or lid",
+   "Watery, separated or curdled pudding",
+   "Sour or off smell",
+   "Mold on the surface"
+  ],
+  "store": [
+   "Keep cups in a cool, dry cupboard",
+   "Chill them before eating if you like",
+   "Refrigerate opened cups and cover tightly"
+  ],
+  "freeze": {
+   "verdict": "no",
+   "text": "Freezing makes pudding separate and turn watery or grainy. Eat it chilled instead."
+  },
+  "opened": "Once opened, it needs the fridge and should be eaten soon."
+ },
+ "sun_dried_tomatoes": {
+  "about": "Sun-dried tomatoes come dry or packed in oil; dry packs keep well in the cupboard, but oil-packed ones need care once opened.",
+  "signs": [
+   "Mold or fuzzy spots on the tomatoes or oil",
+   "Sour, fermented or rotten smell",
+   "Slimy or very soft pieces",
+   "Bulging or leaking jar"
+  ],
+  "store": [
+   "Keep dry packs sealed in a cool, dry cupboard",
+   "Keep opened oil-packed jars in the fridge with tomatoes covered by oil",
+   "Use clean utensils every time"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Dry packs do not need freezing, and a cool cupboard is enough. Oil-packed tomatoes can be frozen, though the oil turns solid and cloudy in the cold."
+  },
+  "opened": "Once an oil-packed jar is opened, keep it cold and covered in oil, and do not keep it out at room temperature."
+ },
+ "seaweed": {
+  "about": "Roasted seaweed snacks and nori are thin, dry sheets that stay crisp sealed but turn soft and chewy when they absorb humidity.",
+  "signs": [
+   "Soft, chewy or limp sheets instead of crisp",
+   "Fishy, stale or musty smell",
+   "Damp patches or visible mold",
+   "Pests or a torn pack"
+  ],
+  "store": [
+   "Keep the pack tightly sealed with the desiccant packet",
+   "Store in a cool, dry cupboard away from steam",
+   "Move opened sheets to an airtight container"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Dry seaweed does not need freezing, and moisture is its enemy. Keep it sealed and dry instead."
+  },
+  "opened": "Pickled ginger and wasabi should be refrigerated after opening if the label says so."
+ },
+ "gravy": {
+  "about": "Canned, jarred and mix gravy is shelf-stable before it is made or opened, but prepared gravy is perishable like any cooked sauce.",
+  "signs": [
+   "Bulging, leaking or dented can or jar",
+   "Sour, rancid or off smell",
+   "Mold or a slimy skin on the surface",
+   "Curdled or separated gravy that will not stir smooth"
+  ],
+  "store": [
+   "Keep unopened cans and mixes in a cool, dry cupboard",
+   "Refrigerate leftover gravy in a covered container",
+   "Do not store opened gravy in the can"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Gravy can be frozen in a sealed container, but may separate. Reheat gently and whisk until smooth, bringing it to a full simmer."
+  },
+  "opened": "Once opened or made, keep it cold and reheat until steaming hot."
+ },
+ "taco_shells": {
+  "about": "Taco shells and tostadas are dry, fried corn shells that stay crisp sealed but go stale and soft when exposed to air.",
+  "signs": [
+   "Soft, chewy or stale shells",
+   "Rancid, oily or musty smell",
+   "Many broken pieces or damp patches",
+   "Mold or signs of pests"
+  ],
+  "store": [
+   "Keep the box closed tightly in a cool, dry cupboard",
+   "Fold or clip the bag after opening",
+   "Do not stack heavy items on the box"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Shells are shelf-stable, so freezing is not needed. Stale shells can be recrisped in a hot oven."
+  },
+  "opened": "Once opened, humidity softens them quickly, so keep them sealed."
+ },
+ "ready_rice": {
+  "about": "Microwave rice pouches are cooked and sealed, so they are shelf-stable unopened, but behave like leftover cooked rice once opened or heated.",
+  "signs": [
+   "Puffed, bulging or leaking pouch",
+   "Sour, off or musty smell",
+   "Slimy, hard or discolored rice",
+   "Visible mold in an opened pouch"
+  ],
+  "store": [
+   "Keep unopened pouches in a cool, dry cupboard",
+   "Refrigerate any rice you do not eat right away",
+   "Cool leftovers quickly instead of leaving them out"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Cooked rice freezes well in a sealed bag or container. Reheat until steaming hot throughout."
+  },
+  "opened": "Once opened or heated, treat it as cooked rice: chill it promptly and reheat until very hot."
+ },
+ "chocolate_spread": {
+  "about": "Hazelnut and cookie butter spreads are sweet and shelf-stable, though the oil can separate and the fats can eventually turn rancid.",
+  "signs": [
+   "Rancid, bitter or paint-like smell",
+   "Mold on the surface or under the lid",
+   "Very hard, dry or crusty spread",
+   "Watery or fizzing look"
+  ],
+  "store": [
+   "Keep it in a cool, dry cupboard with the lid tight",
+   "Use a clean, dry knife each time",
+   "Avoid the fridge, which makes it hard to spread"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Spreads are shelf-stable, so freezing is not needed. A cupboard is enough, and cold makes them stiff."
+  },
+  "opened": "Some oil on top is normal, so stir it in, but mold or a rancid smell means throw it out."
+ }
+}
