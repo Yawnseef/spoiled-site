@@ -11,6 +11,7 @@
 //   food-data/config.json                  site URL, App Store id/link, batch ("pilot" or "all"), first publish date
 // Every number on a page comes from the catalog. Where the catalog has none, the page says "Varies".
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { APP_ID, SITE, STORE_URL, config, esc, footer, headShared, header, phone, ring, root, withCss } from './site.mjs';
@@ -84,6 +85,14 @@ const allPages = foods.map((f) => {
     video: videos[f.key] ?? null, url: `${SITE}/food/${slugify(name)}/` };
 });
 const pages = allPages.filter((p) => !BATCH || BATCH.has(p.key));
+
+// Real per-page dates (food-data/page-dates.json). A page's dateModified moves only when its own data changes: catalog
+// row, notes, storage mistake, name or recipes. Template or design rebuilds do not fake freshness.
+const DATES_FILE = 'food-data/page-dates.json';
+const pageDates = readJson(DATES_FILE);
+const TODAY = new Date().toISOString().slice(0, 10);
+const fingerprint = (p) => createHash('sha256').update(JSON.stringify([p.key, p.name, p.storage, p.primeDays, p.shelfLifeDays,
+  p.rescueTip, p.n, p.mistake, recipesFor(p).list.map(({ r }) => r.slug)])).digest('hex').slice(0, 16);
 const bySlug = new Map();
 for (const p of allPages) {
   if (bySlug.has(p.slug)) throw new Error(`two foods share the URL /food/${p.slug}/: ${bySlug.get(p.slug).key}, ${p.key}`);
@@ -325,7 +334,7 @@ function foodPage(p) {
     '@graph': [
       ORG, WEBSITE,
       { '@type': 'Article', '@id': `${p.url}#article`, headline: cap(h1), description, image: img, inLanguage: 'en-US',
-        datePublished: config.published, dateModified: MODIFIED, mainEntityOfPage: p.url,
+        datePublished: p.published, dateModified: p.modified, mainEntityOfPage: p.url,
         about: { '@type': 'Thing', name: p.name },
         author: { '@id': `${SITE}/#org` }, publisher: { '@id': `${SITE}/#org` }, isPartOf: { '@id': `${SITE}/#site` },
         citation: ['https://www.foodsafety.gov/keep-food-safe/foodkeeper-app', 'https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely'] },
@@ -350,7 +359,7 @@ ${CAT[p.category] === p.name ? '' : `<li><a href="/food/#${p.category}">${esc(CA
 <div class="fhead">
 <h1>${esc(cap(h1))}</h1>
 <p class="answer"><strong>${esc(ans)}</strong> ${esc(n.about)}</p>
-${lifeBar(p)}<p class="meta">Updated <time datetime="${MODIFIED}">${new Date(`${MODIFIED}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time>. Source: USDA FoodKeeper and FDA guidance. Fridge at or below 40°F (4°C), freezer at 0°F (-18°C).</p>
+${lifeBar(p)}<p class="meta">Updated <time datetime="${p.modified}">${new Date(`${p.modified}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time>. Source: USDA FoodKeeper and FDA guidance. Fridge at or below 40°F (4°C), freezer at 0°F (-18°C).</p>
 </div>
 ${calcSection(p)}<article>
 <h2 id="how-long" class="first">${esc(p.name)} storage times</h2>
@@ -423,7 +432,7 @@ function indexPage() {
   const jsonld = { '@context': 'https://schema.org', '@graph': [
     ORG, WEBSITE,
     { '@type': 'CollectionPage', '@id': `${url}#page`, name: 'Food storage guide', description, url, inLanguage: 'en-US',
-      dateModified: MODIFIED, publisher: { '@id': `${SITE}/#org` }, isPartOf: { '@id': `${SITE}/#site` },
+      dateModified: pages.reduce((m, p) => (p.modified > m ? p.modified : m), ''), publisher: { '@id': `${SITE}/#org` }, isPartOf: { '@id': `${SITE}/#site` },
       mainEntity: { '@type': 'ItemList', numberOfItems: pages.length,
         itemListElement: pages.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: p.url })) } },
     { '@type': 'BreadcrumbList', itemListElement: [
@@ -463,6 +472,14 @@ if (thin.length) {
   if (BATCH) throw new Error(msg);
   console.warn(`warning: ${thin.length} pages ${msg}`);
 }
+for (const p of pages) {
+  const fp = fingerprint(p);
+  const was = pageDates[p.slug];
+  if (!was) pageDates[p.slug] = { published: TODAY, modified: TODAY, fingerprint: fp };
+  else if (was.fingerprint !== fp) pageDates[p.slug] = { ...was, modified: TODAY, fingerprint: fp };
+  Object.assign(p, { published: pageDates[p.slug].published, modified: pageDates[p.slug].modified });
+}
+writeFileSync(join(root, DATES_FILE), `${JSON.stringify(Object.fromEntries(Object.entries(pageDates).sort()), null, 1)}\n`);
 rmSync(join(root, 'food'), { recursive: true, force: true });
 for (const p of pages) {
   mkdirSync(join(root, 'food', p.slug), { recursive: true });
@@ -491,5 +508,49 @@ ${CATEGORIES.map(([k, label]) => {
 - [Terms of Use](${SITE}/terms)
 `);
 console.log(`built ${pages.length} food pages + index from catalog ${String(commit).slice(0, 7)}`);
+// Smart 404: GitHub Pages serves 404.html for every unknown address, including ones an AI assistant made up
+// (/how-long-does-milk-last, /food/chicken). It lists the closest food pages; without JavaScript it still shows the
+// popular guides and the index.
+{
+  const POPULAR = ['raw-chicken', 'milk', 'eggs', 'ground-beef', 'spinach', 'strawberries', 'avocados', 'cooked-chicken'];
+  const popular = POPULAR.map((s) => bySlug.get(s)).filter((p) => p && pages.includes(p));
+  const list = JSON.stringify(pages.map((p) => [p.slug, p.name])).replace(/</g, '\\u003c');
+  const body = `<div class="card">
+<h1>Page not found</h1>
+<p class="lead">That address does not exist on Spoiled. The link may be mistyped, or an assistant may have guessed it.</p>
+<div id="nf-match" hidden><h2>Did you mean</h2><ul></ul></div>
+<h2>Popular storage guides</h2>
+<ul>
+${popular.map((p) => `<li><a href="/food/${p.slug}/">How long ${verb(p, 'does', 'do')} ${esc(p.low)} last?</a></li>`).join('\n')}
+</ul>
+<p><a href="/food/">All ${pages.length} foods, A to Z</a> &middot; <a href="/">Home</a> &middot; <a href="/support">Support</a></p>
+</div>
+<script type="application/json" id="nf-foods">${list}</script>
+<script>
+(function () {
+  var foods = JSON.parse(document.getElementById('nf-foods').textContent);
+  var stop = { how: 1, long: 1, does: 1, do: 1, last: 1, lasts: 1, in: 1, the: 1, a: 1, of: 1, fridge: 1, freezer: 1, pantry: 1,
+    food: 1, foods: 1, is: 1, it: 1, still: 1, good: 1, can: 1, you: 1, freeze: 1, html: 1, index: 1, keep: 1, go: 1, bad: 1, www: 1 };
+  var stem = function (w) { return w.replace(/(ies)$/, 'y').replace(/(es|s)$/, ''); };
+  var words = decodeURIComponent(location.pathname).toLowerCase().split(/[^a-z0-9]+/).filter(function (w) { return w && !stop[w]; }).map(stem);
+  if (!words.length) return;
+  var scored = foods.map(function (f) {
+    var mine = (f[0] + ' ' + f[1].toLowerCase()).split(/[^a-z0-9]+/).map(stem);
+    var hit = words.filter(function (w) { return mine.indexOf(w) >= 0 || (w.length >= 4 && mine.some(function (t) { return t.indexOf(w) === 0; })); }).length;
+    return [hit, f];
+  }).filter(function (x) { return x[0] > 0; }).sort(function (a, b) { return b[0] - a[0] || a[1][1].length - b[1][1].length; }).slice(0, 5);
+  if (!scored.length) return;
+  var box = document.getElementById('nf-match'), ul = box.querySelector('ul');
+  scored.forEach(function (x) {
+    var li = document.createElement('li'), a = document.createElement('a');
+    a.href = '/food/' + x[1][0] + '/'; a.textContent = x[1][1]; li.appendChild(a); ul.appendChild(li);
+  });
+  box.hidden = false;
+})();
+</script>`;
+  const nf = readFileSync(join(root, '404.html'), 'utf8')
+    .replace(/(<!-- NOT-FOUND-START[^>]*-->)[\s\S]*?(<!-- NOT-FOUND-END -->)/, `$1\n${body}\n$2`);
+  writeFileSync(join(root, '404.html'), nf);
+}
 execFileSync(process.execPath, [join(root, 'scripts/build-home.mjs')], { stdio: 'inherit' });
 execFileSync(process.execPath, [join(root, 'scripts/sitemap.mjs')], { stdio: 'inherit' });

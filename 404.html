@@ -22,10 +22,48 @@
   </nav>
 </div></header>
 <main id="main" class="plain">
+<!-- NOT-FOUND-START: written by scripts/build-food-pages.mjs -->
 <div class="card">
 <h1>Page not found</h1>
-<p class="lead">That page does not exist. Try the <a href="/">home page</a> or <a href="/support">support</a>.</p>
+<p class="lead">That address does not exist on Spoiled. The link may be mistyped, or an assistant may have guessed it.</p>
+<div id="nf-match" hidden><h2>Did you mean</h2><ul></ul></div>
+<h2>Popular storage guides</h2>
+<ul>
+<li><a href="/food/raw-chicken/">How long does raw chicken last?</a></li>
+<li><a href="/food/milk/">How long does milk last?</a></li>
+<li><a href="/food/eggs/">How long do eggs last?</a></li>
+<li><a href="/food/ground-beef/">How long does ground beef last?</a></li>
+<li><a href="/food/spinach/">How long does spinach last?</a></li>
+<li><a href="/food/strawberries/">How long do strawberries last?</a></li>
+<li><a href="/food/avocados/">How long do avocados last?</a></li>
+<li><a href="/food/cooked-chicken/">How long does cooked chicken last?</a></li>
+</ul>
+<p><a href="/food/">All 93 foods, A to Z</a> &middot; <a href="/">Home</a> &middot; <a href="/support">Support</a></p>
 </div>
+<script type="application/json" id="nf-foods">[["milk","Milk"],["heavy-cream","Heavy Cream"],["sour-cream","Sour Cream"],["yogurt","Yogurt"],["feta-cheese","Feta Cheese"],["cheddar-cheese","Cheddar Cheese"],["parmesan-cheese","Parmesan Cheese"],["butter","Butter"],["eggs","Eggs"],["cream-cheese","Cream Cheese"],["mozzarella","Mozzarella"],["tofu","Tofu"],["hummus","Hummus"],["spinach","Spinach"],["lettuce","Lettuce"],["fresh-dill","Fresh Dill"],["fresh-parsley","Fresh Parsley"],["cilantro","Cilantro"],["fresh-basil","Fresh Basil"],["tomatoes","Tomatoes"],["cucumbers","Cucumbers"],["zucchini","Zucchini"],["bell-peppers","Bell Peppers"],["carrots","Carrots"],["broccoli","Broccoli"],["avocados","Avocados"],["lemons","Lemons"],["limes","Limes"],["apples","Apples"],["bananas","Bananas"],["strawberries","Strawberries"],["mushrooms","Mushrooms"],["onions","Onions"],["red-onions","Red Onions"],["garlic","Garlic"],["potatoes","Potatoes"],["blueberries","Blueberries"],["raspberries","Raspberries"],["celery","Celery"],["kale","Kale"],["cabbage","Cabbage"],["cauliflower","Cauliflower"],["sweet-corn","Sweet Corn"],["green-beans","Green Beans"],["fresh-ginger","Fresh Ginger"],["jalapenos","Jalapeños"],["green-onions","Green Onions"],["sweet-potatoes","Sweet Potatoes"],["raw-chicken","Raw Chicken"],["raw-steak","Raw Steak"],["ground-beef","Ground Beef"],["raw-salmon","Raw Salmon"],["frozen-shrimp","Frozen Shrimp"],["bacon","Bacon"],["fresh-sausage","Fresh Sausage"],["deli-ham","Deli Ham"],["pork-chops","Pork Chops"],["raw-cod","Raw Cod"],["bread","Bread"],["pita-bread","Pita Bread"],["flour-tortillas","Flour Tortillas"],["hamburger-buns","Hamburger Buns"],["olive-oil","Olive Oil"],["soy-sauce","Soy Sauce"],["olives","Olives"],["orzo","Orzo"],["dry-pasta","Dry Pasta"],["uncooked-white-rice","Uncooked White Rice"],["oats","Oats"],["flour","Flour"],["dried-lentils","Dried Lentils"],["canned-chickpeas","Canned Chickpeas"],["canned-tuna","Canned Tuna"],["canned-tomatoes","Canned Tomatoes"],["dried-oregano","Dried Oregano"],["spices","Spices"],["honey","Honey"],["canned-black-beans","Canned Black Beans"],["peanut-butter","Peanut Butter"],["sugar","Sugar"],["maple-syrup","Maple Syrup"],["ketchup","Ketchup"],["mustard","Mustard"],["mayonnaise","Mayonnaise"],["jarred-salsa","Jarred Salsa"],["jarred-pasta-sauce","Jarred Pasta Sauce"],["almonds","Almonds"],["frozen-peas","Frozen Peas"],["margarine","Margarine"],["rotisserie-chicken","Rotisserie Chicken"],["cooked-chicken","Cooked Chicken"],["salad-kits","Salad Kits"],["arugula","Arugula"]]</script>
+<script>
+(function () {
+  var foods = JSON.parse(document.getElementById('nf-foods').textContent);
+  var stop = { how: 1, long: 1, does: 1, do: 1, last: 1, lasts: 1, in: 1, the: 1, a: 1, of: 1, fridge: 1, freezer: 1, pantry: 1,
+    food: 1, foods: 1, is: 1, it: 1, still: 1, good: 1, can: 1, you: 1, freeze: 1, html: 1, index: 1, keep: 1, go: 1, bad: 1, www: 1 };
+  var stem = function (w) { return w.replace(/(ies)$/, 'y').replace(/(es|s)$/, ''); };
+  var words = decodeURIComponent(location.pathname).toLowerCase().split(/[^a-z0-9]+/).filter(function (w) { return w && !stop[w]; }).map(stem);
+  if (!words.length) return;
+  var scored = foods.map(function (f) {
+    var mine = (f[0] + ' ' + f[1].toLowerCase()).split(/[^a-z0-9]+/).map(stem);
+    var hit = words.filter(function (w) { return mine.indexOf(w) >= 0 || (w.length >= 4 && mine.some(function (t) { return t.indexOf(w) === 0; })); }).length;
+    return [hit, f];
+  }).filter(function (x) { return x[0] > 0; }).sort(function (a, b) { return b[0] - a[0] || a[1][1].length - b[1][1].length; }).slice(0, 5);
+  if (!scored.length) return;
+  var box = document.getElementById('nf-match'), ul = box.querySelector('ul');
+  scored.forEach(function (x) {
+    var li = document.createElement('li'), a = document.createElement('a');
+    a.href = '/food/' + x[1][0] + '/'; a.textContent = x[1][1]; li.appendChild(a); ul.appendChild(li);
+  });
+  box.hidden = false;
+})();
+</script>
+<!-- NOT-FOUND-END -->
 </main>
 <footer class="site"><div>
   <div><h2>Spoiled</h2><ul><li><a href="/#get">Get the app</a></li><li><a href="/#how">How it works</a></li><li><a href="/support">Support</a></li><li><a href="mailto:support@tryspoiled.com">support@tryspoiled.com</a></li></ul></div>

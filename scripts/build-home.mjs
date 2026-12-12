@@ -7,7 +7,7 @@
 // Colours come from tokens in style.css only. Only real features and checked facts go on the page.
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { APP_ID, SITE, STORE_URL, badge, colAt, esc, food, footer, headShared, header, lifePos, phone, ring, root, ticks, withCss } from './site.mjs';
+import { APP_ID, SITE, STORE_URL, badge, config, colAt, esc, food, footer, headShared, header, lifePos, phone, ring, root, ticks, withCss } from './site.mjs';
 
 // ── From the built food guide: real pages, real names, real times ───────────────
 const slugs = readdirSync(join(root, 'food'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
@@ -29,6 +29,8 @@ const fromPage = (slug, pick = 0) => {
 
 // ── Content ────────────────────────────────────────────────────────────────────
 const title = 'Spoiled: scan your receipt, eat it before it spoils';
+// Official profiles (App Store, socials) from food-data/config.json `sameAs`; empty until they exist.
+const SAME_AS = [...(config.sameAs ?? []), ...(STORE_URL ? [STORE_URL] : [])].filter((u, i, all) => u && all.indexOf(u) === i);
 const description = 'Spoiled is an iPhone app. Scan your grocery receipt and it fills in your fridge, freezer and pantry, shows what goes bad first, and picks a dinner that uses it up.';
 const STEPS = [
   ['scan', 'Scan any grocery receipt', 'Take one photo when you get home. Every food goes in by itself, with its own timer.', 'The app reading a grocery receipt'],
@@ -45,7 +47,8 @@ const cartRow = (art, name, why) => `<li><i>${check}</i><img src="/assets/food/$
 const note = (t, s) => `<div class="nt"><img src="/assets/app/icon.png" width="192" height="192" alt="" loading="lazy" decoding="async"><span><b>${t}</b>${s}</span></div>`;
 
 const jsonld = { '@context': 'https://schema.org', '@graph': [
-  { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Spoiled', url: `${SITE}/`, logo: `${SITE}/favicon.svg`, email: 'support@tryspoiled.com' },
+  { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Spoiled', url: `${SITE}/`, logo: `${SITE}/favicon.svg`, email: 'support@tryspoiled.com',
+    description, ...(SAME_AS.length ? { sameAs: SAME_AS } : {}) },
   { '@type': 'WebSite', '@id': `${SITE}/#site`, url: `${SITE}/`, name: 'Spoiled', publisher: { '@id': `${SITE}/#org` }, inLanguage: 'en-US' },
   { '@type': 'SoftwareApplication', '@id': `${SITE}/#app`, name: 'Spoiled', operatingSystem: 'iOS', applicationCategory: 'LifestyleApplication', description,
     url: `${SITE}/`, publisher: { '@id': `${SITE}/#org` }, ...(STORE_URL ? { installUrl: STORE_URL } : {}) },

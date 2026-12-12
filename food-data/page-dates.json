@@ -1,0 +1,467 @@
+{
+ "almonds": {
+  "published": "2026-12-12",
+  "modified": "2026-12-12",
+  "fingerprint": "9930693cfd813418"
+ },
+ "apples": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "9880c5761f083bea"
+ },
+ "arugula": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "0561f48432f18761"
+ },
+ "avocados": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "680adcaf4fca095c"
+ },
+ "bacon": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "4beb35c6a36116ab"
+ },
+ "bananas": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "54e7ca593a56aa4b"
+ },
+ "bell-peppers": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "003305ac387e0621"
+ },
+ "blueberries": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "17b2cc9d4076474a"
+ },
+ "bread": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "518ae7b4f0b05701"
+ },
+ "broccoli": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "8fbe657b04f91d80"
+ },
+ "butter": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "253ca6f89aab98e9"
+ },
+ "cabbage": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "bd1f382d504b5361"
+ },
+ "canned-black-beans": {
+  "published": "2026-12-12",
+  "modified": "2026-12-12",
+  "fingerprint": "ac49615c54dd7960"
+ },
+ "canned-chickpeas": {
+  "published": "2026-12-12",
+  "modified": "2026-12-12",
+  "fingerprint": "fa00d5423126500e"
+ },
+ "canned-tomatoes": {
+  "published": "2026-12-12",
+  "modified": "2026-12-12",
+  "fingerprint": "96c54962a70b59db"
+ },
+ "canned-tuna": {
+  "published": "2026-12-12",
+  "modified": "2026-12-12",
+  "fingerprint": "17fb9c29d7b99b5f"
+ },
+ "carrots": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "8af5ff30dd24aa81"
+ },
+ "cauliflower": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "e1778998a395a5f1"
+ },
+ "celery": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "4d5c51f148e003ce"
+ },
+ "cheddar-cheese": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "1474d0b138f3c1a7"
+ },
+ "cilantro": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "8cb5bfbb965d0aed"
+ },
+ "cooked-chicken": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "38000d9739b07a55"
+ },
+ "cream-cheese": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "25320be6b3ae860d"
+ },
+ "cucumbers": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "0b8caa3021bd8c22"
+ },
+ "deli-ham": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "2f4a7da8b962ce7b"
+ },
+ "dried-lentils": {
+  "published": "2026-12-12",
+  "modified": "2026-12-12",
+  "fingerprint": "20aefed7317ec6b3"
+ },
+ "dried-oregano": {
+  "published": "2026-12-12",
+  "modified": "2026-12-12",
+  "fingerprint": "e57fb94e56ed20f0"
+ },
+ "dry-pasta": {
+  "published": "2026-12-12",
+  "modified": "2026-12-12",
+  "fingerprint": "5b9abeac62dee1b8"
+ },
+ "eggs": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "dd8263c00336ce9a"
+ },
+ "feta-cheese": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "2f9c7aefcd3fc769"
+ },
+ "flour": {
+  "published": "2026-12-12",
+  "modified": "2026-12-12",
+  "fingerprint": "31f5a3c86d3bbbc5"
+ },
+ "flour-tortillas": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "4768db667640b181"
+ },
+ "fresh-basil": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "8b2e0094aa889d53"
+ },
+ "fresh-dill": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "0cdefd1d20f8b19c"
+ },
+ "fresh-ginger": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "9ebdfec8a0109f18"
+ },
+ "fresh-parsley": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "890b2085b6f5181e"
+ },
+ "fresh-sausage": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "5634dc62b4f03b88"
+ },
+ "frozen-peas": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "f7ab652b3ff0f594"
+ },
+ "frozen-shrimp": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "9a1577cf7ecee08b"
+ },
+ "garlic": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "bdd46bc54f2f733f"
+ },
+ "green-beans": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "9e188b9912642c11"
+ },
+ "green-onions": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "b83716b2061b1cd8"
+ },
+ "ground-beef": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "aa1ea66fa767211a"
+ },
+ "hamburger-buns": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "74ab68ae936ede3f"
+ },
+ "heavy-cream": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "c8c90ff508e87dd3"
+ },
+ "honey": {
+  "published": "2026-12-12",
+  "modified": "2026-12-12",
+  "fingerprint": "d8ac4d6eecacb020"
+ },
+ "hummus": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "e805020df4882597"
+ },
+ "jalapenos": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "730890cadcb628db"
+ },
+ "jarred-pasta-sauce": {
+  "published": "2026-12-12",
+  "modified": "2026-12-12",
+  "fingerprint": "04931df8d816262b"
+ },
+ "jarred-salsa": {
+  "published": "2026-12-12",
+  "modified": "2026-12-12",
+  "fingerprint": "7b306df3d284d0a7"
+ },
+ "kale": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "4f68478d840076fb"
+ },
+ "ketchup": {
+  "published": "2026-12-12",
+  "modified": "2026-12-12",
+  "fingerprint": "98517cec88c02396"
+ },
+ "lemons": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "ed0a735498d359ea"
+ },
+ "lettuce": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "249563ae4933a971"
+ },
+ "limes": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "8c063d493f407641"
+ },
+ "maple-syrup": {
+  "published": "2026-12-12",
+  "modified": "2026-12-12",
+  "fingerprint": "7608ccacfae4e3d2"
+ },
+ "margarine": {
+  "published": "2026-12-12",
+  "modified": "2026-12-12",
+  "fingerprint": "65f48a81ebd9bbb7"
+ },
+ "mayonnaise": {
+  "published": "2026-12-12",
+  "modified": "2026-12-12",
+  "fingerprint": "951b38e13db7499a"
+ },
+ "milk": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "19bab73dd0f6191c"
+ },
+ "mozzarella": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "fa4fa26c1fe1eab9"
+ },
+ "mushrooms": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "1044ecfab1b391f8"
+ },
+ "mustard": {
+  "published": "2026-12-12",
+  "modified": "2026-12-12",
+  "fingerprint": "749507208391e172"
+ },
+ "oats": {
+  "published": "2026-12-12",
+  "modified": "2026-12-12",
+  "fingerprint": "16cc0848b12cd43e"
+ },
+ "olive-oil": {
+  "published": "2026-12-12",
+  "modified": "2026-12-12",
+  "fingerprint": "e084fb627fe76ffc"
+ },
+ "olives": {
+  "published": "2026-12-12",
+  "modified": "2026-12-12",
+  "fingerprint": "145c3fe5d7578873"
+ },
+ "onions": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "9fe1fbdcbb481943"
+ },
+ "orzo": {
+  "published": "2026-12-12",
+  "modified": "2026-12-12",
+  "fingerprint": "1fae404f4d61f04a"
+ },
+ "parmesan-cheese": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "1fd98b89d5cd826e"
+ },
+ "peanut-butter": {
+  "published": "2026-12-12",
+  "modified": "2026-12-12",
+  "fingerprint": "34510d4688ff8490"
+ },
+ "pita-bread": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "215e549cde646ff6"
+ },
+ "pork-chops": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "343daee3a6081731"
+ },
+ "potatoes": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "e18e214d58a9f6c6"
+ },
+ "raspberries": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "420443ad71434707"
+ },
+ "raw-chicken": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "bd00d35ecedbbedd"
+ },
+ "raw-cod": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "e4d1d81a41f36130"
+ },
+ "raw-salmon": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "a8ee398695def9d2"
+ },
+ "raw-steak": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "b552c35a01419d64"
+ },
+ "red-onions": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "a0242a1497656b92"
+ },
+ "rotisserie-chicken": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "09ba0fdf3ab17d87"
+ },
+ "salad-kits": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "00c4ad41ed7c257f"
+ },
+ "sour-cream": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "9c1818473419ad79"
+ },
+ "soy-sauce": {
+  "published": "2026-12-12",
+  "modified": "2026-12-12",
+  "fingerprint": "9f32049d39f13625"
+ },
+ "spices": {
+  "published": "2026-12-12",
+  "modified": "2026-12-12",
+  "fingerprint": "c1df9e4d98541ac0"
+ },
+ "spinach": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "9a50e6653a33c4d6"
+ },
+ "strawberries": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "240a0f769be70d7e"
+ },
+ "sugar": {
+  "published": "2026-12-12",
+  "modified": "2026-12-12",
+  "fingerprint": "e57d08949501c7c9"
+ },
+ "sweet-corn": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "f80c3bc6212af46f"
+ },
+ "sweet-potatoes": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "32939bd9172dde86"
+ },
+ "tofu": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "d5d87e81c2dc37b7"
+ },
+ "tomatoes": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "38ff90b1e2c23ac0"
+ },
+ "uncooked-white-rice": {
+  "published": "2026-12-12",
+  "modified": "2026-12-12",
+  "fingerprint": "09e8cbc471396e75"
+ },
+ "yogurt": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "4ec9417ac788341f"
+ },
+ "zucchini": {
+  "published": "2026-12-11",
+  "modified": "2026-12-12",
+  "fingerprint": "bafe41512c05f3d1"
+ }
+}

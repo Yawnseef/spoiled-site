@@ -1,3 +1,32 @@
+# tryspoiled.com: every page is public, free to read and fine to quote.
+
+# Search and answer engines that index the site.
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Applebot
+User-agent: DuckDuckBot
+Allow: /
+
+# Fetches made when a person asks an AI assistant to read a page.
+User-agent: ChatGPT-User
+User-agent: Claude-User
+User-agent: Perplexity-User
+Allow: /
+
+# AI model training. Allowed for now: it helps people and assistants recognise the brand.
+# To opt out, change "Allow: /" to "Disallow: /" in this group only.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+Allow: /
+
+# Everyone else.
 User-agent: *
 Allow: /
+
 Sitemap: https://tryspoiled.com/sitemap.xml
