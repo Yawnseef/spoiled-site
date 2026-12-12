@@ -32,8 +32,8 @@ foods); `"all"` builds every catalog food (292 today).
 Every page has: an H1 that is the search question, a direct answer in the first 50 words, the "Is it still good?"
 calculator (pick when you got it, where it is, opened or not: get a date), a fridge / freezer / pantry table, spoil
 signs, storage tips, one storage mistake to avoid, freezing advice, 2-3 rescue recipes from the app, related foods, FAQ,
-sources (USDA FoodKeeper, USDA FSIS, FDA) and a safety note. JSON-LD: Article + FAQPage + BreadcrumbList (+ VideoObject
-when a video exists), plus canonical, Open Graph and Twitter tags. No third-party requests: the Outfit font
+sources (USDA FoodKeeper, USDA FSIS, FDA) and a safety note. JSON-LD: Organization + WebSite + Article + BreadcrumbList
+(+ VideoObject when a video exists), plus canonical, Open Graph and Twitter tags. No third-party requests: the Outfit font
 (`assets/fonts`, SIL OFL) and the 3D food icons (`assets/food`, see its `LICENSE.md`) are served from here.
 
 URLs are `/food/<slug>/` with the search phrase in the H1 and title ("How long does milk last in the fridge?"): short,
@@ -78,29 +78,45 @@ with X" rescue-recipe pages, a web "Fridge Rescue" tool (pick 2-3 foods, get rec
 
 ## Look (redesign, December 2026)
 
-The owner's pick from the Design Lab: direction B's layout (three phones, foods on a shelf, a grid of cards) in the app's
-light palette, with strong colour flows. The research behind the rules is in the planning vault
-(`Research/2026-12-12 Marketing site design stack - build notes.md`).
+Built to the owner's research playbook. The full rule list, with line references into the research, is in the planning
+vault: `Research/2026-12-12 Marketing site - design spec (from research).md`. In short:
 
-- **Colours**: the app's light palette, Pistachio (`src/theme/palettes.ts` in the app repo). The site is light only.
-  One accent, leaf green `#3E6B2A`, for links, buttons and focus rings.
-- **Colour flows**: the app's three places. Fridge = mint (with the app's lime-to-aqua glow), pantry = warm butter,
-  freezer = ice blue. Each is a multi-stop radial gradient that pours in from the top edge and settles into the page
-  colour (`--fridge`, `--pantry`, `--freezer` in `style.css`), with a 64 px grain tile over it (`assets/grain.png`)
-  so it never bands. No blurred layers. A food page takes its flow from where the food is kept (`<body class="p-pantry">`).
+- **Tokens** (`style.css`, the `:root` block, and nowhere else): canvas `#07080A`; surfaces white at 3.5%, 6% and 9%;
+  hairline white at 8%; ink `#F4F5F7`, `#A3A8B2`, `#828894`; one accent, the app's mint `#8FE3B5`, used only for the
+  primary button, picked toggles, the focus ring and a faint tint in the light. The freshness colours (green, amber,
+  red) appear only inside tick rings and food timelines. No raw colour value sits outside `:root`.
+- **Light**: one lamp above the page, drawn as three layered multi-stop radial gradients anchored at `50% -10%`
+  (`--light-wash`, `--light-cone`, `--light-core`), plus a soft halo behind a lit object (`--halo`) and a small cone on
+  the top edge of a card (`--spot`). No blurred layers. Film grain is one 128 px tile at 3% (`assets/grain.png`).
+- **Glass**: one level of cards (never a card in a card): surface, 1 px hairline, a top rim highlight, 24 px radius
+  outside and 12 px inside. `backdrop-filter` only on the sticky bar and the two lifted chips in the hero.
+- **Buttons**: pills are for the primary button and for toggles only. The App Store badge is Apple's own artwork,
+  unchanged (`assets/app-store-badge.svg`), at least 40 px tall, one per screen, never animated.
 - **Type**: Outfit 600 for headings, buttons and the wordmark (one self-hosted file); body text in the system font.
-- **App screens** (`assets/app/*.webp`): drawn from the app's own design (Design Lab round 8b) and saved as images,
-  two sizes each. Replace them with real screenshots once the build is final. The source is in the vault,
-  `Design/Lab/website/_dev/screen.html`.
-- **Tick rings**: the app's expiry ring (light colours), drawn as inline SVG by `ring()` in `scripts/site.mjs`, and by
-  the same few lines in `food-calc.js` and the home page script.
-- **Motion**: things settle in as they scroll into view (CSS `animation-timeline: view()`, 16 px, no bounce). Browsers
-  without it, and Reduce Motion, just show the page.
-- **Shared parts**: `scripts/site.mjs` holds the header, footer, App Store badge, ring and phone frame.
+  Sentence case. No caps labels, no coloured headline words, no emoji.
+- **Home page** (`scripts/build-home.mjs`), in the research's order: stage-lit hero, pinned 3-step walkthrough, tappable
+  expiry-ring demo, uneven feature grid, proof and pledge, six food cards, closing call, 4-column footer. Every number
+  and recipe in the ring demo is read from the built food pages.
+- **Food pages** (`scripts/build-food-pages.mjs`, `scripts/food.css`): 1080 px, 12 columns. The guide takes 7; the
+  calculator and the food's tick ring take 5 and stay in view. On a phone the answer and the calculator come first.
+  Build-time visuals: the lifespan bar (best-quality time against total time, both from the catalog) and, for foods that
+  must stay cold, the 2-hour bar. JSON-LD is one `@graph`: Organization (`https://tryspoiled.com/#org`), WebSite,
+  Article, BreadcrumbList. No FAQPage or HowTo (the research's rule; the questions stay on the page as text).
+- **Motion**: the hero settles once on load (600 ms). Large blocks settle 16 px as they scroll into view with CSS
+  `animation-timeline: view()`. The pinned phone cross-fades in 240 ms. Only `transform` and `opacity` move. Reduce
+  Motion, or a browser without scroll timelines, shows everything at once; nothing waits at opacity 0.
+- **App screens** (`assets/app/*.webp`): drawn from the app's own design (Design Lab round 8b) and saved as images in
+  two sizes. Swap them for real captures, and the hero for a looping video with a WebP poster, once there is a Mac to
+  record on. The source is in the vault, `Design/Lab/website/_dev/screen.html`.
+- **Shared parts**: `scripts/site.mjs` holds the header, footer, badge, tick ring and phone frame.
   `scripts/build-home.mjs` writes `index.html` and puts the same header and footer into `support.html`, `privacy.html`,
   `terms.html` and `404.html` without touching their text. `scripts/build-food-pages.mjs` runs it at the end.
-- **App Store badge**: a stand-in. It says "Coming soon" until `appStoreId` is set in `food-data/config.json`. At launch,
-  swap it for Apple's official badge artwork (unchanged, 40 px or taller) in `badge()` in `scripts/site.mjs`.
+
+Not on the site because it is not confirmed (add when true): Home Screen widgets and Live Activities, "no account
+required", pricing, the App Store link and its desktop QR code. Set `appStoreId` in `food-data/config.json` at launch.
+
+The pre-handoff gate (three widths, reduced motion, JavaScript off, keyboard, axe, Lighthouse mobile median of 3) lives
+outside this repo, in the owner's tools folder (`spoil-site-tools/gate.cjs`).
 
 Rebuild the home page alone with `node scripts/build-home.mjs`.
 

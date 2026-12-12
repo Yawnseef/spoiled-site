@@ -39,12 +39,12 @@ export function header(current = '') {
 }
 
 /** Four columns. Every link goes to a page that exists. `groups` are the food guide's own sections. */
-export function footer(groups = []) {
+export function footer(groups = [], calc = '/food/milk/#still-good') {
   const col = (title, links) => `  <div><h2>${title}</h2><ul>${links.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join('')}</ul></div>`;
   return `<footer class="site"><div>
 ${col('Spoiled', [[STORE_URL || '/#get', 'Get the app'], ['/#how', 'How it works'], ['/support', 'Support'], ['mailto:support@tryspoiled.com', 'support@tryspoiled.com']])}
 ${col('Storage guides', groups.length ? groups.slice(0, 5).map(([k, label]) => [`/food/#${k}`, label]) : [['/food/', 'All food groups']])}
-${col('Tools', [['/food/milk/#still-good', 'Is it still good? calculator'], ['/food/', 'All foods A to Z']])}
+${col('Tools', [[calc, 'Is it still good? calculator'], ['/food/', 'All foods A to Z']])}
 ${col('Legal', [['/privacy', 'Privacy Policy'], ['/terms', 'Terms of Use'], ['/terms', 'Food safety notice']])}
   <p class="fine">Storage times on this site are estimates based on USDA FoodKeeper and FDA guidance. When in doubt, throw it out.</p>
 </div></footer>

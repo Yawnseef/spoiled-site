@@ -202,6 +202,10 @@ const GROUPS = CATEGORIES.filter(([k]) => pages.some((p) => p.category === k));
 const FOOT = `${footer(GROUPS)}</body>
 </html>
 `;
+// On a food page the footer's calculator link points at that page's own calculator.
+const FOOT_HERE = `${footer(GROUPS, '#still-good')}</body>
+</html>
+`;
 // Every page's JSON-LD names the same publisher and site.
 const ORG = { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Spoiled', url: `${SITE}/`, logo: { '@type': 'ImageObject', url: `${SITE}/favicon.svg` } };
 const WEBSITE = { '@type': 'WebSite', '@id': `${SITE}/#site`, url: `${SITE}/`, name: 'Spoiled', publisher: { '@id': `${SITE}/#org` } };
@@ -257,7 +261,7 @@ function calcSection(p) {
 <div class="chips">${radio('opened', 0, FRESH(p) ? 'Whole' : 'Unopened', true)}${radio('opened', 1, FRESH(p) ? 'Cut' : 'Opened', false)}</div>
 </fieldset>
 <output class="calc-out" role="status" aria-live="polite"><span><strong>${esc(answer(p))}</strong> Choose when you got ${verb(p, 'it', 'them')} to see a date.</span></output>
-<p class="calc-cta"><a href="${STORE_URL || '/#get'}">Get a reminder before ${verb(p, 'it goes', 'they go')} bad, in Spoiled</a></p>
+<p class="calc-cta"><a href="${STORE_URL || '/#get'}">Get a reminder in Spoiled</a></p>
 </section>
 `;
 }
@@ -322,7 +326,8 @@ function foodPage(p) {
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
         { '@type': 'ListItem', position: 2, name: 'Food storage guide', item: `${SITE}/food/` },
-        { '@type': 'ListItem', position: 3, name: p.name, item: p.url }] },
+        ...(CAT[p.category] === p.name ? [] : [{ '@type': 'ListItem', position: 3, name: CAT[p.category], item: `${SITE}/food/#${p.category}` }]),
+        { '@type': 'ListItem', position: CAT[p.category] === p.name ? 3 : 4, name: p.name, item: p.url }] },
       ...videoLd(p),
     ],
   };
@@ -370,7 +375,7 @@ ${n.opened ? `<p>${esc(n.opened)}</p>\n` : ''}${p.mistake ? `<div class="mistake
 ${COOK(p) ? `<p><strong>Cook it safely:</strong> ${REHEAT(p) ? 'Reheat leftovers' : `Cook ${verb(p, 'it', 'them')}`} to a safe internal temperature and check with a food thermometer; color is not a reliable test. See <a href="${TEMP_CHART}" rel="noopener">USDA's safe minimum temperature chart</a>.</p>\n` : ''}${videoSection(p)}
 <h2 id="freeze">${esc(freezeQ.replace(/^./, (c) => c.toUpperCase()))}</h2>
 <p><strong>${esc(FREEZE_ANSWER[n.freeze.verdict])}</strong> ${esc(n.freeze.text)}</p>
-
+${['yes', 'texture', 'frozen'].includes(n.freeze.verdict) ? '<p class="soft">Freezer times are about quality. Food kept frozen at 0°F (-18°C) stays safe, but its texture and flavor slowly drop.</p>\n' : ''}
 ${rec.list.length ? `<h2 id="recipes">${recHead}</h2>
 <ul class="recipes">
 ${rec.list.slice(0, 3).map(({ r }) => `<li><strong>${esc(r.title)}</strong> <span class="soft">${r.minutes} min${r.difficulty ? ` · ${esc(r.difficulty)}` : ''}</span><br><span class="soft">${esc(r.description)}</span></li>`).join('\n')}
@@ -391,7 +396,7 @@ ${rel.map((q) => tile(q)).join('\n')}
 </ul>
 </section>
 ` : ''}</main>
-${FOOT}`;
+${FOOT_HERE}`;
 }
 
 function tile(q, morph) {

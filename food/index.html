@@ -30,7 +30,7 @@ the food's tick ring take 5 and stay in view. On a phone the answer and the calc
 main { padding-top: 24px; }
 h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.08; letter-spacing: -.03em; }
 .crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0 8px; padding: 0; margin: 0 0 16px; font-size: .875rem; color: var(--ink-3); }
-.crumbs a { color: var(--ink-2); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+.crumbs a { color: var(--ink-2); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; margin: 0 -4px; }
 .crumbs li { display: inline-flex; align-items: center; min-height: 44px; }
 .crumbs a:hover { color: var(--ink); text-decoration: underline; }
 .crumbs li + li::before { content: "/"; margin-right: 8px; }
@@ -38,14 +38,14 @@ h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.08; letter-spacing: -.03e
 .fhead { grid-column: 1 / span 7; padding-bottom: 40px; }
 .fgrid > article { grid-column: 1 / span 7; }
 .fgrid > .calc { grid-column: 8 / span 5; grid-row: 1 / span 2; position: sticky; top: calc(var(--bar-h) + 24px); }
-.answer { font-size: clamp(1.0625rem, 1.5vw, 1.25rem); line-height: 1.55; margin: 20px 0 0; }
+.answer { font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.5; margin: 20px 0 0; max-width: 50ch; }
 .meta { margin: 16px 0 0; font-size: .875rem; }
 .soft { font-size: .9375rem; }
 .fine { margin-top: 24px; font-size: .875rem; }
 /* lifespan bar: best-quality stretch, then the rest of the safe time */
 .lifebar { height: 12px; border-radius: 6px; margin: 28px 0 0; background: var(--surface-hover); overflow: hidden; }
 .lifebar i { display: block; height: 100%; border-radius: 6px 0 0 6px; background: var(--fresh); }
-.lifekey { display: flex; justify-content: space-between; gap: 16px; margin: 8px 0 0; font-size: .875rem; color: var(--ink-2); max-width: none; }
+.lifekey { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; margin: 8px 0 0; font-size: .875rem; color: var(--ink-2); max-width: none; }
 .lifekey span:first-child { color: var(--ink); }
 h2 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.02em; margin: 40px 0 12px; padding-top: 32px; border-top: 1px solid var(--border-hairline); }
 h2.first, .calc h2, .cta h2, .related h2, .group h2 { margin-top: 0; padding-top: 0; border: 0; }
@@ -65,7 +65,7 @@ tr.main td:nth-child(2) { font-weight: 600; color: var(--ink); }
 .twohour .bar i { display: block; width: 50%; height: 100%; background: var(--soon); }
 .twohour .key { display: flex; justify-content: space-between; margin-top: 6px; font-size: .8125rem; color: var(--ink-3); max-width: none; }
 .recipes { list-style: none; padding: 0; }
-.recipes li { padding: 12px 0; border-bottom: 1px solid var(--border-hairline); }
+.recipes li { padding: 12px 0; border-bottom: 1px solid var(--border-hairline); max-width: none; }
 .sources { font-size: .9375rem; }
 /* "Is it still good?": the ring on top, then the three choices, then the verdict */
 .calc { background-color: var(--surface-1); border: 1px solid var(--border-hairline); border-radius: var(--r); box-shadow: var(--card-shadow); padding: 12px 24px 24px; background-image: var(--spot); background-size: 100% 300px; background-repeat: no-repeat; }
@@ -79,13 +79,13 @@ tr.main td:nth-child(2) { font-weight: 600; color: var(--ink); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { position: relative; }
 .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.chip span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 9999px; background: var(--surface-2); border: 1px solid var(--border-hairline); color: var(--ink-2); font-size: .9375rem; transition: background .16s var(--ease), color .16s var(--ease), border-color .16s var(--ease); }
+.chip span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 9999px; background: var(--surface-2); border: 1px solid var(--border-hairline); color: var(--ink-2); font-size: .9375rem; }
 .chip:hover span { background: var(--surface-hover); }
 .chip input:checked + span { background: var(--surface-hover); border-color: var(--accent); color: var(--ink); }
 .chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
 .pick { font: inherit; color: var(--ink); background: var(--surface-2); border: 1px solid var(--border-hairline); border-radius: var(--r-in); padding: 0 12px; min-height: 44px; color-scheme: dark; }
 .calc-out { display: block; background: var(--surface-2); border-radius: var(--r-in); padding: 16px; min-height: 96px; line-height: 1.5; color: var(--ink-2); }
-.calc-out strong { font: 600 1.125rem/1.3 var(--head); display: block; margin-bottom: 4px; }
+.calc-out strong { font: 600 1.125rem/1.3 var(--body); display: block; margin-bottom: 4px; }
 .calc-cta { margin: 16px 0 0; font-size: .9375rem; }
 /* app card after the guide: one calm card, straight-on phone */
 .cta { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; margin: 40px 0 0; padding: 0 0 0 28px; overflow: hidden; }
@@ -97,8 +97,9 @@ main > .cta { margin: 16px 0 40px; }
 .related { margin-top: 72px; }
 .related h2 { margin-bottom: 20px; }
 .tiles { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(208px, 1fr)); }
+.related .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .tiles li { margin: 0; }
-.tiles a { display: flex; gap: 12px; align-items: center; background: var(--surface-1); border: 1px solid var(--border-hairline); border-radius: var(--r-in); padding: 8px 12px; text-decoration: none; min-height: 64px; transition: background .16s var(--ease); }
+.tiles a { display: flex; gap: 12px; align-items: center; background: var(--surface-1); border: 1px solid var(--border-hairline); border-radius: var(--r-in); padding: 8px 12px; text-decoration: none; min-height: 64px; }
 .tiles a:hover { background: var(--surface-hover); }
 .tiles img { width: 44px; height: 44px; flex: none; }
 .tiles strong { display: block; line-height: 1.25; font-family: var(--head); }
@@ -106,9 +107,9 @@ main > .cta { margin: 16px 0 40px; }
 .ihero { padding: 16px 0 56px; max-width: 760px; }
 .group { margin-bottom: 48px; }
 .group h2 { font-size: 1.375rem; margin-bottom: 16px; }
-.jump ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0 20px; margin: 24px 0 0; }
+.jump ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0 12px; margin: 24px 0 0 -6px; }
 .jump li { margin: 0; }
-.jump a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; font-size: .9375rem; color: var(--ink-2); }
+.jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; font-size: .9375rem; color: var(--ink-2); }
 .jump a:hover { color: var(--ink); }
 .video video { width: 100%; max-width: 360px; height: auto; border-radius: var(--r-in); background: var(--bg-canvas); }
 @media (max-width: 920px) {
@@ -122,6 +123,7 @@ main { padding-top: 8px; }
 .cta > div:first-child { padding: 24px 0 0; }
 .cta .shot { height: 220px; padding: 16px 0 0; display: flex; justify-content: center; }
 .related { margin-top: 48px; }
+.related .tiles { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 .ihero { padding-bottom: 40px; }
 }</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tryspoiled.com/#org","name":"Spoiled","url":"https://tryspoiled.com/","logo":{"@type":"ImageObject","url":"https://tryspoiled.com/favicon.svg"}},{"@type":"WebSite","@id":"https://tryspoiled.com/#site","url":"https://tryspoiled.com/","name":"Spoiled","publisher":{"@id":"https://tryspoiled.com/#org"}},{"@type":"CollectionPage","@id":"https://tryspoiled.com/food/#page","name":"Food storage guide","description":"How long 67 everyday foods last in the fridge, freezer and pantry, how to tell when they have gone bad, and how to store them. Based on USDA FoodKeeper and FDA guidance.","url":"https://tryspoiled.com/food/","inLanguage":"en-US","dateModified":"2026-12-11","publisher":{"@id":"https://tryspoiled.com/#org"},"isPartOf":{"@id":"https://tryspoiled.com/#site"},"mainEntity":{"@type":"ItemList","numberOfItems":67,"itemListElement":[{"@type":"ListItem","position":1,"name":"Milk","url":"https://tryspoiled.com/food/milk/"},{"@type":"ListItem","position":2,"name":"Heavy Cream","url":"https://tryspoiled.com/food/heavy-cream/"},{"@type":"ListItem","position":3,"name":"Sour Cream","url":"https://tryspoiled.com/food/sour-cream/"},{"@type":"ListItem","position":4,"name":"Yogurt","url":"https://tryspoiled.com/food/yogurt/"},{"@type":"ListItem","position":5,"name":"Feta Cheese","url":"https://tryspoiled.com/food/feta-cheese/"},{"@type":"ListItem","position":6,"name":"Cheddar Cheese","url":"https://tryspoiled.com/food/cheddar-cheese/"},{"@type":"ListItem","position":7,"name":"Parmesan Cheese","url":"https://tryspoiled.com/food/parmesan-cheese/"},{"@type":"ListItem","position":8,"name":"Butter","url":"https://tryspoiled.com/food/butter/"},{"@type":"ListItem","position":9,"name":"Eggs","url":"https://tryspoiled.com/food/eggs/"},{"@type":"ListItem","position":10,"name":"Cream Cheese","url":"https://tryspoiled.com/food/cream-cheese/"},{"@type":"ListItem","position":11,"name":"Mozzarella","url":"https://tryspoiled.com/food/mozzarella/"},{"@type":"ListItem","position":12,"name":"Tofu","url":"https://tryspoiled.com/food/tofu/"},{"@type":"ListItem","position":13,"name":"Hummus","url":"https://tryspoiled.com/food/hummus/"},{"@type":"ListItem","position":14,"name":"Spinach","url":"https://tryspoiled.com/food/spinach/"},{"@type":"ListItem","position":15,"name":"Lettuce","url":"https://tryspoiled.com/food/lettuce/"},{"@type":"ListItem","position":16,"name":"Fresh Dill","url":"https://tryspoiled.com/food/fresh-dill/"},{"@type":"ListItem","position":17,"name":"Fresh Parsley","url":"https://tryspoiled.com/food/fresh-parsley/"},{"@type":"ListItem","position":18,"name":"Cilantro","url":"https://tryspoiled.com/food/cilantro/"},{"@type":"ListItem","position":19,"name":"Fresh Basil","url":"https://tryspoiled.com/food/fresh-basil/"},{"@type":"ListItem","position":20,"name":"Tomatoes","url":"https://tryspoiled.com/food/tomatoes/"},{"@type":"ListItem","position":21,"name":"Cucumbers","url":"https://tryspoiled.com/food/cucumbers/"},{"@type":"ListItem","position":22,"name":"Zucchini","url":"https://tryspoiled.com/food/zucchini/"},{"@type":"ListItem","position":23,"name":"Bell Peppers","url":"https://tryspoiled.com/food/bell-peppers/"},{"@type":"ListItem","position":24,"name":"Carrots","url":"https://tryspoiled.com/food/carrots/"},{"@type":"ListItem","position":25,"name":"Broccoli","url":"https://tryspoiled.com/food/broccoli/"},{"@type":"ListItem","position":26,"name":"Avocados","url":"https://tryspoiled.com/food/avocados/"},{"@type":"ListItem","position":27,"name":"Lemons","url":"https://tryspoiled.com/food/lemons/"},{"@type":"ListItem","position":28,"name":"Limes","url":"https://tryspoiled.com/food/limes/"},{"@type":"ListItem","position":29,"name":"Apples","url":"https://tryspoiled.com/food/apples/"},{"@type":"ListItem","position":30,"name":"Bananas","url":"https://tryspoiled.com/food/bananas/"},{"@type":"ListItem","position":31,"name":"Strawberries","url":"https://tryspoiled.com/food/strawberries/"},{"@type":"ListItem","position":32,"name":"Mushrooms","url":"https://tryspoiled.com/food/mushrooms/"},{"@type":"ListItem","position":33,"name":"Onions","url":"https://tryspoiled.com/food/onions/"},{"@type":"ListItem","position":34,"name":"Red Onions","url":"https://tryspoiled.com/food/red-onions/"},{"@type":"ListItem","position":35,"name":"Garlic","url":"https://tryspoiled.com/food/garlic/"},{"@type":"ListItem","position":36,"name":"Potatoes","url":"https://tryspoiled.com/food/potatoes/"},{"@type":"ListItem","position":37,"name":"Blueberries","url":"https://tryspoiled.com/food/blueberries/"},{"@type":"ListItem","position":38,"name":"Raspberries","url":"https://tryspoiled.com/food/raspberries/"},{"@type":"ListItem","position":39,"name":"Celery","url":"https://tryspoiled.com/food/celery/"},{"@type":"ListItem","position":40,"name":"Kale","url":"https://tryspoiled.com/food/kale/"},{"@type":"ListItem","position":41,"name":"Cabbage","url":"https://tryspoiled.com/food/cabbage/"},{"@type":"ListItem","position":42,"name":"Cauliflower","url":"https://tryspoiled.com/food/cauliflower/"},{"@type":"ListItem","position":43,"name":"Sweet Corn","url":"https://tryspoiled.com/food/sweet-corn/"},{"@type":"ListItem","position":44,"name":"Green Beans","url":"https://tryspoiled.com/food/green-beans/"},{"@type":"ListItem","position":45,"name":"Fresh Ginger","url":"https://tryspoiled.com/food/fresh-ginger/"},{"@type":"ListItem","position":46,"name":"Jalapeños","url":"https://tryspoiled.com/food/jalapenos/"},{"@type":"ListItem","position":47,"name":"Green Onions","url":"https://tryspoiled.com/food/green-onions/"},{"@type":"ListItem","position":48,"name":"Sweet Potatoes","url":"https://tryspoiled.com/food/sweet-potatoes/"},{"@type":"ListItem","position":49,"name":"Raw Chicken","url":"https://tryspoiled.com/food/raw-chicken/"},{"@type":"ListItem","position":50,"name":"Raw Steak","url":"https://tryspoiled.com/food/raw-steak/"},{"@type":"ListItem","position":51,"name":"Ground Beef","url":"https://tryspoiled.com/food/ground-beef/"},{"@type":"ListItem","position":52,"name":"Raw Salmon","url":"https://tryspoiled.com/food/raw-salmon/"},{"@type":"ListItem","position":53,"name":"Frozen Shrimp","url":"https://tryspoiled.com/food/frozen-shrimp/"},{"@type":"ListItem","position":54,"name":"Bacon","url":"https://tryspoiled.com/food/bacon/"},{"@type":"ListItem","position":55,"name":"Fresh Sausage","url":"https://tryspoiled.com/food/fresh-sausage/"},{"@type":"ListItem","position":56,"name":"Deli Ham","url":"https://tryspoiled.com/food/deli-ham/"},{"@type":"ListItem","position":57,"name":"Pork Chops","url":"https://tryspoiled.com/food/pork-chops/"},{"@type":"ListItem","position":58,"name":"Raw Cod","url":"https://tryspoiled.com/food/raw-cod/"},{"@type":"ListItem","position":59,"name":"Bread","url":"https://tryspoiled.com/food/bread/"},{"@type":"ListItem","position":60,"name":"Pita Bread","url":"https://tryspoiled.com/food/pita-bread/"},{"@type":"ListItem","position":61,"name":"Flour Tortillas","url":"https://tryspoiled.com/food/flour-tortillas/"},{"@type":"ListItem","position":62,"name":"Hamburger Buns","url":"https://tryspoiled.com/food/hamburger-buns/"},{"@type":"ListItem","position":63,"name":"Frozen Peas","url":"https://tryspoiled.com/food/frozen-peas/"},{"@type":"ListItem","position":64,"name":"Rotisserie Chicken","url":"https://tryspoiled.com/food/rotisserie-chicken/"},{"@type":"ListItem","position":65,"name":"Cooked Chicken","url":"https://tryspoiled.com/food/cooked-chicken/"},{"@type":"ListItem","position":66,"name":"Salad Kits","url":"https://tryspoiled.com/food/salad-kits/"},{"@type":"ListItem","position":67,"name":"Arugula","url":"https://tryspoiled.com/food/arugula/"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tryspoiled.com/"},{"@type":"ListItem","position":2,"name":"Food storage guide","item":"https://tryspoiled.com/food/"}]}]}</script>

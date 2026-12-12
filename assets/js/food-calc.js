@@ -45,7 +45,9 @@
     if (!art) return;
     var k = .62 + .38 * Math.log(Math.max(1, shelf)) / Math.log(60), n = Math.round(24 * Math.max(.62, Math.min(1, k)));
     var gone = life !== null && life < 0;
-    var pos = life === null || gone ? 0 : life <= 3 ? .03 + .07 * life : .34 + .66 * Math.min(1, life / shelf);
+    // life counts whole days after today; the ring shows days of life including today, so a food bought today is full
+    var days = life === null || gone ? 0 : life + 1;
+    var pos = life === null || gone ? 0 : days >= shelf ? 1 : days <= 3 ? .03 + .07 * days : .34 + .66 * Math.min(1, days / shelf);
     var lit = life === null || gone ? 0 : Math.max(1, Math.round(pos * n)), c = col(pos), q = '';
     for (var i = 0; i < n; i++) {
       var a = i / n * Math.PI * 2 - Math.PI / 2, x = Math.cos(a), y = Math.sin(a);
@@ -94,7 +96,7 @@
     var canFreeze = home === 'fridge' && (d.freeze === 'yes' || d.freeze === 'texture');
     var freezeBy = best > today ? 'by ' + fmt(best) : 'today';
     if (left === 0) return say('<strong>Use ' + them + ' today.</strong> Today is the last good day' + (canFreeze ? ', or freeze ' + them + ' today.' : '.') + note);
-    var line = '<strong>Good until ' + fmt(last) + '</strong>' + (canFreeze ? ' (or freeze ' + them + ' ' + freezeBy + ').' : '.');
+    var line = '<strong>Good until ' + fmt(last) + '.</strong>' + (canFreeze ? ' Or freeze ' + them + ' ' + freezeBy + '.' : '');
     if (!canFreeze && best >= today && best < last) line += ' Best quality until ' + fmt(best) + '.';
     say(line + note);
   }

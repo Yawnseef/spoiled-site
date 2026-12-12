@@ -13,7 +13,7 @@
   --border-hairline: rgba(255, 255, 255, .08);
   --rim: inset 0 1px 0 rgba(255, 255, 255, .14);
   --card-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 12px 32px rgba(0, 0, 0, .45);
-  --bar: rgba(7, 8, 10, .6);
+  --bar: rgba(7, 8, 10, .34);
   /* ink: each passes 4.5:1 on every surface above */
   --ink: #F4F5F7; --ink-2: #A3A8B2; --ink-3: #828894;
   /* the one accent (the app's mint): primary button, active controls, focus ring, a faint tint in the light */
@@ -24,17 +24,17 @@
   --shade: rgba(0, 0, 0, .55); --phone-edge: #3A3F45; --phone-body: #101214; --phone-rim: #2A2E33;
   /* overhead stage light: three cones from one lamp above the page. A wide soft wash, the main cone, a bright core.
      Multi-stop radial gradients only: no blurred layers. The accent tints the light by about a tenth. */
-  --light-wash: radial-gradient(140% 84% at 50% -10%, rgba(143, 227, 181, .11) 0%, rgba(143, 227, 181, .05) 36%, rgba(143, 227, 181, .012) 62%, rgba(143, 227, 181, 0) 80%);
-  --light-cone: radial-gradient(62% 70% at 50% -10%, rgba(226, 240, 234, .3) 0%, rgba(196, 224, 212, .2) 20%, rgba(160, 196, 182, .11) 42%, rgba(130, 164, 152, .05) 62%, rgba(120, 150, 142, .015) 78%, rgba(120, 150, 142, 0) 92%);
-  --light-core: radial-gradient(26% 58% at 50% -10%, rgba(255, 255, 255, .24) 0%, rgba(255, 255, 255, .11) 30%, rgba(255, 255, 255, .04) 56%, rgba(255, 255, 255, .01) 74%, rgba(255, 255, 255, 0) 88%);
+  --light-wash: radial-gradient(150% 92% at 50% -10%, rgba(143, 227, 181, .15) 0%, rgba(143, 227, 181, .075) 34%, rgba(143, 227, 181, .025) 60%, rgba(143, 227, 181, 0) 82%);
+  --light-cone: radial-gradient(58% 82% at 50% -10%, rgba(222, 244, 234, .44) 0%, rgba(196, 232, 216, .3) 18%, rgba(162, 208, 190, .17) 38%, rgba(134, 178, 162, .085) 58%, rgba(120, 156, 144, .03) 76%, rgba(120, 150, 142, 0) 92%);
+  --light-core: radial-gradient(22% 70% at 50% -10%, rgba(255, 255, 255, .34) 0%, rgba(244, 255, 250, .18) 26%, rgba(236, 252, 244, .075) 52%, rgba(236, 252, 244, .02) 74%, rgba(236, 252, 244, 0) 90%);
   --light: var(--light-core), var(--light-cone), var(--light-wash);
   /* a smaller lamp for one object: a phone, a food, a ring */
-  --spot: radial-gradient(50% 50% at 50% 0%, rgba(226, 240, 234, .16) 0%, rgba(170, 206, 192, .07) 42%, rgba(143, 227, 181, .02) 68%, rgba(143, 227, 181, 0) 86%);
-  --halo: radial-gradient(50% 50% at 50% 50%, rgba(214, 236, 226, .15) 0%, rgba(170, 210, 194, .075) 38%, rgba(143, 227, 181, .025) 62%, rgba(143, 227, 181, 0) 80%);
+  --spot: radial-gradient(60% 56% at 50% 0%, rgba(226, 244, 236, .2) 0%, rgba(176, 214, 198, .09) 40%, rgba(143, 227, 181, .03) 66%, rgba(143, 227, 181, 0) 86%);
+  --halo: radial-gradient(50% 50% at 50% 50%, rgba(214, 240, 228, .22) 0%, rgba(170, 216, 198, .11) 36%, rgba(143, 227, 181, .04) 60%, rgba(143, 227, 181, 0) 80%);
   --head: Outfit, ui-rounded, "SF Pro Rounded", -apple-system, "Segoe UI", sans-serif;
   --body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --ease: cubic-bezier(.22, 1, .36, 1);
-  --wrap: 1160px; --gut: 20px; --r: 24px; --r-in: 12px; --light-h: 900px; --bar-h: 64px;
+  --wrap: 1160px; --gut: 20px; --r: 24px; --r-in: 12px; --light-h: 1180px; --bar-h: 64px;
 }
 @media (min-width: 700px) { :root { --gut: 32px; } }
 @media (min-width: 1100px) { :root { --gut: 48px; } }
@@ -45,20 +45,21 @@ body { margin: 0; color: var(--ink-2); font: 1rem/1.6 var(--body); font-synthesi
   position: relative; isolation: isolate; }
 body::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--light-h); z-index: -1; pointer-events: none; background: var(--light); }
 /* film grain: one cached 128 px tile at 3%, never a live filter */
-body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-events: none; background: url(/assets/grain.png) 0 0/128px 128px; opacity: .03; }
+body::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url(/assets/grain.png) 0 0/128px 128px; opacity: .03; }
 img, svg, video { display: block; max-width: 100%; }
 img { height: auto; }
 h1, h2, h3, .brand, .btn, .button { font-family: var(--head); font-weight: 600; color: var(--ink); font-synthesis: none; }
 h1 { font-size: clamp(2.5rem, 5.2vw, 4.25rem); line-height: 1.04; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
 h2 { font-size: clamp(1.75rem, 3.2vw, 2.75rem); line-height: 1.14; letter-spacing: -.025em; margin: 0; text-wrap: balance; }
-h3 { font-size: 1.25rem; line-height: 1.25; letter-spacing: -.015em; margin: 0; }
+h3 { font-size: clamp(1.125rem, 1.4vw, 1.375rem); line-height: 1.25; letter-spacing: -.015em; margin: 0; }
 p { margin: 0 0 12px; max-width: 75ch; }
 strong, b { color: var(--ink); font-weight: 600; }
 a { color: var(--ink); text-decoration-color: var(--ink-3); text-underline-offset: 3px; }
 a:hover { text-decoration-color: var(--ink); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 .wrap { max-width: calc(var(--wrap) + 2 * var(--gut)); margin: 0 auto; padding: 0 var(--gut); }
-.lead { font-size: clamp(1.0625rem, 1.5vw, 1.25rem); line-height: 1.55; color: var(--ink-2); max-width: 34em; }
+.lead { font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.5; color: var(--ink-2); max-width: 50ch; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: -999px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; }
 .skip:focus { left: 12px; top: 8px; background: var(--bg-canvas); color: var(--ink); border-radius: 8px; z-index: 60; }
 
@@ -67,13 +68,13 @@ header.site { position: sticky; top: 0; z-index: 40; height: var(--bar-h); backg
 header.site > div { max-width: calc(var(--wrap) + 2 * var(--gut)); height: 100%; margin: 0 auto; padding: 0 var(--gut); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .brand { font-size: 1.5rem; letter-spacing: -.02em; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
 nav.site { display: flex; align-items: center; gap: 4px; }
-nav.site a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; color: var(--ink-2); text-decoration: none; font-size: .9375rem; white-space: nowrap; transition: color .16s var(--ease), background .16s var(--ease); }
+nav.site a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; color: var(--ink-2); text-decoration: none; font-size: .9375rem; white-space: nowrap; }
 nav.site a:hover, nav.site a[aria-current="page"] { color: var(--ink); background: var(--surface-2); }
 nav.site .get { margin-left: 8px; }
 
 /* primary button: the accent, a top highlight, a tight bloom under it. Pills are for this and for toggles only. */
 .btn, .button, nav.site .get { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 9999px; background: var(--accent); color: var(--on-accent); text-decoration: none; font: 600 1rem var(--head);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 8px 24px -4px color-mix(in srgb, var(--accent) 40%, transparent); transition: transform .12s var(--ease), background .16s var(--ease); }
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 8px 24px -4px color-mix(in srgb, var(--accent) 40%, transparent); transition: transform .12s var(--ease); }
 nav.site .get { min-height: 44px; padding: 0 18px; font-size: .9375rem; }
 .btn:hover, .button:hover, nav.site .get:hover { background: color-mix(in srgb, var(--accent) 88%, white); color: var(--on-accent); }
 .btn:active, .button:active, nav.site .get:active { transform: scale(.98); }
@@ -118,6 +119,7 @@ footer.site .fine { grid-column: 1 / -1; margin: 8px 0 0; padding-top: 24px; bor
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   .rv { opacity: 1; transform: none; }
 }
 
@@ -137,7 +139,7 @@ table { width: 100%; border-collapse: collapse; font-size: .9375rem; margin: 8px
 th, td { text-align: left; vertical-align: top; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--border-hairline); }
 th { font-weight: 600; color: var(--ink); }
 @media (max-width: 760px) {
-  :root { --bar-h: 60px; --light-h: 760px; }
+  :root { --bar-h: 60px; --light-h: 900px; }
   footer.site { margin-top: 64px; }
   footer.site > div { grid-template-columns: 1fr 1fr; padding-top: 40px; }
   .card, main.plain .card { padding: 20px; }
