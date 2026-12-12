@@ -328,16 +328,16 @@
    "Can that is bulging, leaking, rusty or badly dented",
    "Spurting liquid or a hissing sound when opened",
    "Sour or off smell",
-   "Mold, slime or very cloudy, foamy liquid"
+   "Mold, slime, or liquid that smells sour or off (cloudy liquid alone is normal)"
   ],
   "store": [
    "Keep unopened cans in a cool, dry cupboard",
    "After opening, move them to a covered container and refrigerate",
-   "Do not store opened food in the metal can"
+   "For best quality, move opened chickpeas out of the can"
   ],
   "freeze": {
    "verdict": "yes",
-   "text": "Drain opened chickpeas and freeze them in a freezer bag or container. Use them later in soups, curries or hummus."
+   "text": "Drain opened chickpeas and freeze them in a freezer bag or container. Use them later in soups, curries or hummus. Never freeze a sealed can; it can burst."
   },
   "opened": "After opening, transfer the chickpeas to a covered container in the fridge and use them quickly."
  },
@@ -613,7 +613,7 @@
    "Sour, rancid or off smell",
    "Yellow, dark or watery separation",
    "Mold or spots on the surface",
-   "Jar left out in a warm place for a long time"
+   "It sat out at room temperature too long: throw it out, whatever it looks like"
   ],
   "store": [
    "Keep unopened jars in a cool pantry",

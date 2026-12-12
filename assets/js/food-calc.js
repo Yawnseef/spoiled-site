@@ -81,7 +81,7 @@
       var tip = d.opened ? ' ' + esc(d.opened) : '';
       if (opened && d.openCold === '1') {
         if (place === 'freezer' && (d.freeze === 'yes' || d.freeze === 'texture')) return say('<strong>You can freeze opened ' + esc(name) + '.</strong> Move ' + them1 + ' into a freezer-safe container (not the can or glass jar), and thaw in the fridge.');
-        return say('<strong>Once opened, keep ' + them1 + ' in the fridge.</strong>' + (place === 'pantry' ? ' Do not store opened ' + esc(name) + ' at room temperature.' : '') + tip + ' We do not give an opened time: follow the label, and when in doubt, throw it out.');
+        return say((place === 'freezer' && d.freeze === 'no' ? '<strong>Freezing is not recommended.</strong> ' : '') + '<strong>Once opened, keep ' + them1 + ' in the fridge.</strong>' + (place === 'pantry' ? ' Do not store opened ' + esc(name) + ' at room temperature.' : '') + tip + ' We do not give an opened time: follow the label, and when in doubt, throw it out.');
       }
       if (opened) {
         if (place === 'pantry') return say('<strong>' + N + ' can stay in the pantry once opened.</strong>' + tip + ' Quality fades sooner than in a sealed pack, so we do not give a date.');
