@@ -5,21 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spoiled Terms of Use</title>
 <meta name="description" content="The terms for using Spoiled, including auto-renewing subscriptions and food freshness estimates.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#CFEBD2">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/outfit-600semibold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
-  <a class="brand" href="/">Spoiled<span>.</span></a>
+  <a class="brand" href="/" aria-label="Spoiled home">Spoiled<span>.</span></a>
   <nav class="site" aria-label="Pages">
-    <a href="/food/">Food</a>
+    <a href="/food/">Food guide</a>
     <a href="/support">Support</a>
-    <a href="/privacy">Privacy</a>
-    <a href="/terms" aria-current="page">Terms</a>
+    <a class="get" href="/#get">Get the app</a>
   </nav>
 </header>
-<main id="main">
+<main id="main" class="plain">
 <div class="card">
 <h1>Spoiled Terms of Use</h1>
 <p class="meta">Effective December 11, 2026</p>
@@ -119,10 +121,13 @@
 </div>
 </main>
 <footer class="site">
-  <span>Spoiled</span>
-  <a href="/support">Support</a>
-  <a href="/privacy">Privacy Policy</a>
-  <a href="/terms">Terms of Use</a>
+  <span>Spoiled &middot; <a href="mailto:support@tryspoiled.com">support@tryspoiled.com</a></span>
+  <nav aria-label="Footer">
+    <a href="/food/">Food guide</a>
+    <a href="/support">Support</a>
+    <a href="/privacy">Privacy Policy</a>
+    <a href="/terms">Terms of Use</a>
+  </nav>
 </footer>
 </body>
 </html>

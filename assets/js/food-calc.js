@@ -29,11 +29,34 @@
     return new Date(+p[0], +p[1] - 1, +p[2]);
   }
 
-  function say(html) { out.innerHTML = html; }
+  // The answer shows the food in its tick ring, the same ring the app draws: the lit share is the life left.
+  var life = null; // days left for the ring; null draws an empty ring, below zero a red one
+  var STOPS = [[0, [198, 59, 40]], [.24, [194, 122, 10]], [.46, [111, 154, 30]], [.74, [46, 154, 99]], [1, [46, 154, 99]]];
+  function col(t) {
+    for (var i = 1; i < 5; i++) if (t <= STOPS[i][0]) {
+      var a = STOPS[i - 1], b = STOPS[i], u = (t - a[0]) / (b[0] - a[0] || 1);
+      return 'rgb(' + a[1].map(function (c, j) { return Math.round(c + (b[1][j] - c) * u); }) + ')';
+    }
+    return 'rgb(46,154,99)';
+  }
+  function ring() {
+    if (!d.art) return '';
+    var k = .62 + .38 * Math.log(Math.max(1, shelf)) / Math.log(60), n = Math.round(24 * Math.max(.62, Math.min(1, k)));
+    var gone = life !== null && life < 0;
+    var pos = life === null || gone ? 0 : life <= 3 ? .03 + .07 * life : .34 + .66 * Math.min(1, life / shelf);
+    var lit = life === null || gone ? 0 : Math.max(1, Math.round(pos * n)), c = col(pos), q = '';
+    for (var i = 0; i < n; i++) {
+      var a = i / n * Math.PI * 2 - Math.PI / 2, x = Math.cos(a), y = Math.sin(a);
+      q += '<path d="M' + (50 + x * 47.2).toFixed(1) + ' ' + (50 + y * 47.2).toFixed(1) + 'L' + (50 + x * 37.2).toFixed(1) + ' ' + (50 + y * 37.2).toFixed(1) + '" stroke="' + (i < lit ? c : gone ? 'rgba(198,59,40,.42)' : 'rgba(30,42,22,.13)') + '"/>';
+    }
+    return '<span class="fr"><svg viewBox="0 0 100 100" fill="none" stroke-width="4.6" stroke-linecap="round" aria-hidden="true">' + q + '</svg><img src="' + esc(d.art) + '" width="256" height="256" alt=""></span>';
+  }
+  function say(html) { out.innerHTML = ring() + '<span>' + html + '</span>'; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   function update() {
     pick.hidden = val('bought') !== 'date';
+    life = null;
     var start = bought();
     var place = val('place');
     var opened = val('opened') === '1';
@@ -49,16 +72,17 @@
       if (place === 'freezer') {
         if (d.freeze === 'no') return say('<strong>Freezing is not recommended for ' + esc(name) + '.</strong> Keep ' + (many ? 'them' : 'it') + ' in the ' + home + '.');
         if (d.freeze === 'not-needed') return say('<strong>No need to freeze ' + esc(name) + '.</strong> ' + cap(it) + ' keep' + (many ? '' : 's') + ' well in the ' + home + '.');
-        if (left < 0) return say('<strong>Too late to freeze.</strong> ' + N + ' passed ' + (many ? 'their' : 'its') + ' ' + home + ' time on ' + fmt(last) + '. When in doubt, throw it out.');
+        if (left < 0) { life = -1; return say('<strong>Too late to freeze.</strong> ' + N + ' passed ' + (many ? 'their' : 'its') + ' ' + home + ' time on ' + fmt(last) + '. When in doubt, throw it out.'); }
         return say('<strong>Freeze ' + (many ? 'them' : 'it') + ' ' + (best > today ? 'by ' + fmt(best) : 'today') + '.</strong> USDA says food kept frozen stays safe, but quality slowly drops, so we do not give a freezer date for ' + esc(name) + '. Thaw in the fridge.');
       }
-      if (place === 'pantry' && d.cold === '1') return say('<strong>Keep ' + esc(name) + ' cold.</strong> ' + cap(it) + ' should not be stored at room temperature.');
+      if (place === 'pantry' && d.cold === '1') { life = -1; return say('<strong>Keep ' + esc(name) + ' cold.</strong> ' + cap(it) + ' should not be stored at room temperature.'); }
       if (home === 'freezer') return say('<strong>Once thawed, use ' + (many ? 'them' : 'it') + ' soon.</strong> We do not give a ' + place + ' time for ' + esc(name) + '. Thaw in the fridge, not on the counter.');
       return say('<strong>It varies.</strong> We do not give a ' + place + ' time for ' + esc(name) + '. See the table and storage tips below.');
     }
 
     if (opened && d.fresh === '1') return say('<strong>Once cut, use ' + (many ? 'them' : 'it') + ' sooner.</strong> Our time is for whole ' + esc(name) + '. ' + esc(d.opened || 'Keep cut pieces covered in the fridge.'));
     if (opened && d.sealed === '1') return say('<strong>Once opened, it varies.</strong> The ' + shelf + '-day time is for a sealed pack. Check the label and the tips below.');
+    life = left;
     var note = opened ? ' An opened pack can go bad sooner, so use ' + (many ? 'them' : 'it') + ' first.' : '';
     if (left < 0) return say('<strong>Past its time.</strong> ' + N + ' ' + (many ? 'were' : 'was') + ' good until ' + fmt(last) + '. ' + (d.cold === '1' ? 'Throw it out.' : 'When in doubt, throw it out.'));
     var them = many ? 'them' : 'it';

@@ -6,12 +6,11 @@
 <title>How long do eggs last in the fridge? | Spoiled</title>
 <meta name="description" content="Eggs last about 4 weeks in the fridge, and are best within 3 weeks. How to tell if they have gone bad, how to store them, and whether you can freeze them.">
 <link rel="canonical" href="https://tryspoiled.com/food/eggs/">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#E2EBD5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0D1714" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#CFEBD2">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/outfit-600semibold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
-<link rel="preload" href="/assets/fonts/outfit-400regular.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Spoiled">
 <meta property="og:title" content="How long do eggs last in the fridge? | Spoiled">
@@ -25,104 +24,129 @@
 <meta name="twitter:description" content="Eggs last about 4 weeks in the fridge, and are best within 3 weeks. How to tell if they have gone bad, how to store them, and whether you can freeze them.">
 <meta name="twitter:image" content="https://tryspoiled.com/assets/food/eggs.webp">
 <script src="/assets/js/food-calc.js" defer></script>
-<style>/* Food guide styles, inlined after /style.css (which holds the palettes, header and footer). */
-@font-face { font-family: Outfit; font-weight: 400; font-display: swap; src: url(/assets/fonts/outfit-400regular.woff2) format("woff2"); }
-@font-face { font-family: Outfit; font-weight: 600; font-display: swap; src: url(/assets/fonts/outfit-600semibold.woff2) format("woff2"); }
-body { font: 17px/1.6 Outfit, ui-rounded, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
-a { color: var(--ink); text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
-a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
-.crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 2px 8px; padding: 0; margin: 14px 0 10px; font-size: 14.5px; color: var(--soft); }
-.crumbs a { color: var(--soft); text-decoration: none; }
+<style>/* Food guide styles, inlined into each food page after /style.css (palette, colour flows, header, footer, cards). */
+body { --flow-h: 640px; }
+main { padding-bottom: 40px; }
+h1 { font-size: clamp(2rem, 4.2vw, 3.25rem); line-height: 1.06; }
+a { text-decoration-thickness: 1.5px; }
+.crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 2px 8px; padding: 0; margin: 6px 0 0; font-size: .9375rem; color: var(--soft); }
+.crumbs a { color: var(--soft); text-decoration: none; display: inline-block; padding: 10px 0; }
+.crumbs li[aria-current] { padding: 10px 0; }
 .crumbs a:hover { color: var(--ink); text-decoration: underline; }
 .crumbs li + li::before { content: "/"; margin-right: 8px; opacity: .6; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: 26px 26px 30px; }
-.hero { display: grid; grid-template-columns: 132px 1fr; gap: 20px; align-items: center; margin-bottom: 16px; }
-.hero img { width: 132px; height: 132px; }
-h1 { font-size: 32px; line-height: 1.15; letter-spacing: -0.4px; margin: 0; font-weight: 600; }
-h2 { font-size: 22px; line-height: 1.25; margin: 30px 0 10px; padding-top: 20px; border-top: 1px solid var(--line); font-weight: 600; }
-h3 { font-size: 17px; margin: 18px 0 4px; font-weight: 600; }
-p, li { margin: 0 0 9px; }
-ul { padding-left: 22px; }
-.answer { background: var(--note); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 16px; padding: 12px 16px; margin: 0; }
-.answer strong { font-weight: 600; }
-.meta, .soft { color: var(--soft); font-size: 15px; }
-.fine { margin-top: 26px; font-size: 14px; }
+.fhero { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 56px; align-items: center; padding: 26px 0 56px; }
+.fart { display: flex; flex-direction: column; align-items: center; }
+.fart .fr { --s: 216px; margin-bottom: -4px; }
+.fart .ledge { width: 100%; }
+.answer { font-size: clamp(1.125rem, 1.6vw, 1.3125rem); color: var(--soft); margin: 22px 0 0; max-width: 36em; }
+.answer strong { color: var(--ink); font-weight: 600; }
 .meta { margin: 14px 0 0; }
+.soft { font-size: .9375rem; }
+.fine { margin-top: 26px; font-size: .875rem; }
+.fbody { display: grid; grid-template-columns: minmax(0, 1fr) 404px; gap: 28px; align-items: start; }
+.fbody > article { order: 1; padding: 34px 40px 38px; }
+.fbody > .calc { order: 2; position: sticky; top: 20px; }
+h2 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.015em; margin: 36px 0 12px; padding-top: 26px; border-top: 1px solid var(--line); }
+h2.first, .calc h2, .cta h2, .related h2, .group h2 { margin-top: 0; padding-top: 0; border: 0; }
+h3 { font-size: 1.0625rem; letter-spacing: 0; margin: 20px 0 4px; }
+li { margin: 0 0 8px; }
+article p, article li { max-width: 70ch; }
 .table { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 16px; margin: 4px 0 14px; }
-caption { text-align: left; color: var(--soft); font-size: 15px; padding-bottom: 6px; }
-th, td { text-align: left; vertical-align: top; padding: 10px 10px 10px 0; border-bottom: 1px solid var(--line); }
-thead th { font-weight: 600; color: var(--soft); font-size: 14.5px; }
-tbody th { font-weight: 600; }
+table { font-size: 1rem; margin: 4px 0 14px; }
+caption { text-align: left; color: var(--soft); font-size: .9375rem; padding-bottom: 6px; }
+thead th { font-size: .875rem; }
+tbody th { color: var(--ink); }
 tr.main td:nth-child(2) { font-weight: 600; }
-.safety { background: var(--note); border-radius: 16px; padding: 12px 16px; font-size: 16px; }
+.safety { background: var(--note); border-radius: 14px; padding: 14px 18px; font-size: 1rem; }
+.mistake { background: var(--note); border-radius: 14px; padding: 16px 18px 6px; margin: 16px 0; }
+.mistake h3 { margin-top: 0; color: var(--accent); font-family: var(--head); }
 .recipes { list-style: none; padding: 0; }
-.recipes li { padding: 10px 0; border-bottom: 1px solid var(--line); }
-.cta { background: var(--note); border: 1px solid var(--line); border-radius: 22px; padding: 4px 20px 16px; margin-top: 30px; }
-.cta h2 { border: 0; padding-top: 12px; margin-top: 4px; }
-.button { display: inline-block; background: var(--accent); color: var(--on-accent); padding: 12px 22px; border-radius: 999px; text-decoration: none; font-weight: 600; }
-.sources { font-size: 16px; }
-.related { margin-top: 10px; }
-.related h2 { border: 0; }
-.tiles { list-style: none; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
-.tiles li { margin: 0; }
-.tiles a { display: flex; gap: 10px; align-items: center; background: var(--note); border: 1px solid var(--line); border-radius: 18px; padding: 8px 12px; text-decoration: none; min-height: 64px; }
-.tiles a:hover { border-color: var(--accent); }
-.tiles img { width: 44px; height: 44px; flex: none; }
-.tiles strong { display: block; font-weight: 600; line-height: 1.25; }
-.tiles span span { color: var(--soft); font-size: 14.5px; }
-.card .tiles a { background: var(--bg); }
-.jump ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
-.jump a { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 15px; text-decoration: none; }
-.calc { background: var(--note); border: 1px solid var(--line); border-radius: 22px; padding: 6px 18px 16px; margin: 16px 0 0; }
-.calc h2 { border: 0; padding-top: 10px; margin: 0 0 6px; }
-.calc fieldset { border: 0; padding: 0; margin: 0 0 10px; }
-.calc legend { font-weight: 600; font-size: 15.5px; padding: 0; margin-bottom: 6px; }
+.recipes li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.sources { font-size: 1rem; }
+/* "Is it still good?" */
+.calc { background: var(--surface); border-radius: var(--r); box-shadow: var(--shadow); padding: 28px 26px 26px; }
+.calc h2 { font-size: 1.625rem; margin-bottom: 18px; }
+.calc fieldset { border: 0; padding: 0; margin: 0 0 18px; }
+.calc legend { font-weight: 600; font-size: .9375rem; color: var(--soft); padding: 0; margin-bottom: 8px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { position: relative; }
 .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.chip span { display: inline-block; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 8px 14px; font-size: 15px; line-height: 1.2; min-height: 36px; }
-.chip input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.chip span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--note); font-size: 1rem; transition: background .16s var(--ease), color .16s var(--ease); }
+.chip input:checked + span { background: var(--ink); color: #fff; font-weight: 600; }
 .chip input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
-.pick { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 6px 10px; min-height: 36px; }
-.calc-out { display: block; background: var(--surface); border-radius: 16px; padding: 12px 14px; margin-top: 4px; font-size: 17px; }
-.calc-out strong { font-weight: 600; }
-.calc-cta { margin: 12px 0 0; }
-.mistake { border-left: 4px solid var(--accent); padding: 2px 0 2px 14px; margin: 14px 0; }
-.mistake h3 { margin-top: 0; }
+.pick { font: inherit; color: var(--ink); background: var(--note); border: 1px solid var(--line); border-radius: 12px; padding: 6px 10px; min-height: 44px; }
+.calc-out { display: flex; align-items: center; gap: 14px; background: var(--note); border-radius: 14px; padding: 14px 16px; min-height: 104px; line-height: 1.45; }
+.calc-out strong { font-weight: 600; font-family: var(--head); font-size: 1.125rem; display: block; margin-bottom: 2px; }
+.calc-out .fr { --s: 76px; }
+.calc-cta { margin: 14px 0 0; }
+.calc-cta .btn { width: 100%; }
+/* app card */
+.cta { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; margin: 36px 0 0; padding: 0 0 0 30px; border-radius: 24px; overflow: hidden; background: linear-gradient(165deg, #DDF3E2 0%, #B9E7CD 55%, #8FDBBB 100%); }
+.cta > div:first-child { padding: 30px 0; }
+.cta p { color: var(--soft); }
+.cta .shot { height: 270px; padding: 30px 26px 0 0; overflow: hidden; }
+.cta .phone { --pw: 190px; }
+main > .cta { margin: 28px 0; }
+/* tiles: related foods and the index */
+.related { margin-top: 56px; }
+.related h2 { margin-bottom: 18px; }
+.tiles { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.tiles li { margin: 0; }
+.tiles a { display: flex; gap: 12px; align-items: center; background: var(--surface); border-radius: 18px; padding: 8px 14px; text-decoration: none; min-height: 64px; color: var(--ink); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(30, 42, 22, .05); transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
+.tiles a:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(30, 42, 22, .05), 0 14px 22px -14px rgba(38, 70, 30, .5); }
+.tiles img { width: 44px; height: 44px; flex: none; }
+.tiles strong { display: block; font-weight: 600; line-height: 1.25; }
+.tiles span span { color: var(--soft); font-size: .9375rem; }
+.group .tiles a { background: var(--note); box-shadow: none; }
+.ihero { padding: 26px 0 44px; max-width: 880px; }
+.group { margin-bottom: 16px; padding: 28px 30px 30px; }
+.group h2 { font-size: 1.375rem; margin-bottom: 16px; }
+.jump ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; }
+.jump li { margin: 0; }
+.jump a { display: inline-flex; align-items: center; min-height: 44px; background: rgba(255, 255, 255, .6); box-shadow: inset 0 1px 0 #fff; border-radius: 999px; padding: 0 16px; font-size: 1rem; color: var(--ink); text-decoration: none; }
+.jump a:hover { background: #fff; }
 .video video { width: 100%; max-width: 360px; height: auto; border-radius: 18px; background: #000; }
-@media (max-width: 560px) {
-.card { padding: 20px 16px 24px; border-radius: 22px; }
-.hero { grid-template-columns: 76px 1fr; gap: 14px; margin-bottom: 12px; }
-.hero img { width: 76px; height: 76px; }
-h1 { font-size: 26px; }
+@media (max-width: 920px) {
+.fhero { grid-template-columns: 1fr; gap: 22px; padding: 10px 0 30px; }
+.fart { order: -1; align-items: flex-start; width: 190px; }
+.fart .fr { --s: 150px; margin-left: 20px; }
+.fbody { grid-template-columns: 1fr; gap: 16px; }
+.fbody > article, .fbody > .calc { order: 0; position: static; }
+.fbody > article { padding: 26px 20px 30px; }
+.calc { padding: 24px 18px 22px; }
+.cta { grid-template-columns: 1fr; padding: 0 22px; }
+.cta .shot { height: 230px; padding: 0; display: flex; justify-content: center; }
+.group { padding: 22px 18px 24px; }
+.related { margin-top: 40px; }
 }</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tryspoiled.com/food/eggs/#article","headline":"How long do eggs last in the fridge?","description":"Eggs last about 4 weeks in the fridge, and are best within 3 weeks. How to tell if they have gone bad, how to store them, and whether you can freeze them.","image":"https://tryspoiled.com/assets/food/eggs.webp","inLanguage":"en-US","datePublished":"2026-12-11","dateModified":"2026-12-11","mainEntityOfPage":"https://tryspoiled.com/food/eggs/","about":{"@type":"Thing","name":"Eggs"},"author":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/"},"publisher":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/","logo":{"@type":"ImageObject","url":"https://tryspoiled.com/favicon.svg"}},"citation":["https://www.foodsafety.gov/keep-food-safe/foodkeeper-app","https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely"]},{"@type":"FAQPage","@id":"https://tryspoiled.com/food/eggs/#faq","mainEntity":[{"@type":"Question","name":"How long do eggs last?","acceptedAnswer":{"@type":"Answer","text":"Eggs last about 4 weeks in the fridge, and are best within 3 weeks. These are estimates based on USDA FoodKeeper and FDA guidance. When in doubt, throw it out."}},{"@type":"Question","name":"How can you tell if eggs have gone bad?","acceptedAnswer":{"@type":"Answer","text":"Throw them out if you notice any of these: cracked or slimy shell; sulfur or rotten smell when cracked; pink, green or iridescent sheen in the egg; egg floats upright or at the top of a bowl of water."}},{"@type":"Question","name":"How should you store eggs?","acceptedAnswer":{"@type":"Answer","text":"Keep them in the carton on a main shelf, not in the door. Do not wash them before storing. Keep them away from raw meat and strong-smelling foods."}},{"@type":"Question","name":"Can you freeze eggs?","acceptedAnswer":{"@type":"Answer","text":"Yes, but the texture changes. Do not freeze eggs in the shell. Crack them, beat the yolk and white together, and freeze in a sealed container; use them thawed in cooked dishes or baking."}},{"@type":"Question","name":"What is the most common mistake when storing eggs?","acceptedAnswer":{"@type":"Answer","text":"Storing eggs in the fridge door. The door swings warm each time it opens; keep eggs in their carton on a middle shelf where it stays cold."}},{"@type":"Question","name":"What changes once eggs are opened?","acceptedAnswer":{"@type":"Answer","text":"Once cracked, use the egg right away, and always cook eggs until the yolk and white are firm."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tryspoiled.com/"},{"@type":"ListItem","position":2,"name":"Food storage guide","item":"https://tryspoiled.com/food/"},{"@type":"ListItem","position":3,"name":"Eggs","item":"https://tryspoiled.com/food/eggs/"}]}]}</script>
 </head>
-<body>
+<body class="p-fridge">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
-  <a class="brand" href="/">Spoiled<span>.</span></a>
+  <a class="brand" href="/" aria-label="Spoiled home">Spoiled<span>.</span></a>
   <nav class="site" aria-label="Pages">
-    <a href="/food/">Food</a>
+    <a href="/food/" aria-current="page">Food guide</a>
     <a href="/support">Support</a>
-    <a href="/privacy">Privacy</a>
-    <a href="/terms">Terms</a>
+    <a class="get" href="/#get">Get the app</a>
   </nav>
 </header>
-<main id="main">
+<main id="main" class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><ol>
 <li><a href="/">Home</a></li>
 <li><a href="/food/">Food storage guide</a></li>
 <li aria-current="page">Eggs</li>
 </ol></nav>
-<article class="card">
-<div class="hero">
-<img src="/assets/food/eggs.webp" width="256" height="256" alt="3D illustration of eggs" fetchpriority="high" decoding="async">
+<div class="fhero">
+<div class="ftxt">
 <h1>How long do eggs last in the fridge?</h1>
-</div>
 <p class="answer"><strong>Eggs last about 4 weeks in the fridge, and are best within 3 weeks.</strong> Fresh eggs keep well in the fridge, but they can carry bacteria, so how you store and cook them matters as much as how old they are.</p>
-<section class="calc" id="still-good" aria-labelledby="calc-h" data-shelf="28" data-prime="21" data-place="fridge" data-freeze="texture" data-sealed="0" data-cold="1" data-fresh="0" data-opened="Once cracked, use the egg right away, and always cook eggs until the yolk and white are firm." data-name="eggs" data-many="1">
+<p class="meta">Updated <time datetime="2026-12-11">December 11, 2026</time>. Based on USDA FoodKeeper and FDA guidance.</p>
+</div>
+<div class="fart"><span class="fr"><svg viewBox="0 0 100 100" fill="none" stroke-width="4.6" stroke-linecap="round" aria-hidden="true"><path d="M50.0 2.8L50.0 12.8" stroke="rgb(46,154,99)"/><path d="M63.3 4.7L60.5 14.3" stroke="rgb(46,154,99)"/><path d="M75.5 10.3L70.1 18.7" stroke="rgb(46,154,99)"/><path d="M85.7 19.1L78.1 25.6" stroke="rgb(46,154,99)"/><path d="M92.9 30.4L83.8 34.5" stroke="rgb(46,154,99)"/><path d="M96.7 43.3L86.8 44.7" stroke="rgb(46,154,99)"/><path d="M96.7 56.7L86.8 55.3" stroke="rgb(46,154,99)"/><path d="M92.9 69.6L83.8 65.5" stroke="rgb(46,154,99)"/><path d="M85.7 80.9L78.1 74.4" stroke="rgb(46,154,99)"/><path d="M75.5 89.7L70.1 81.3" stroke="rgb(46,154,99)"/><path d="M63.3 95.3L60.5 85.7" stroke="rgb(46,154,99)"/><path d="M50.0 97.2L50.0 87.2" stroke="rgb(46,154,99)"/><path d="M36.7 95.3L39.5 85.7" stroke="rgb(46,154,99)"/><path d="M24.5 89.7L29.9 81.3" stroke="rgb(46,154,99)"/><path d="M14.3 80.9L21.9 74.4" stroke="rgb(46,154,99)"/><path d="M7.1 69.6L16.2 65.5" stroke="rgb(46,154,99)"/><path d="M3.3 56.7L13.2 55.3" stroke="rgb(46,154,99)"/><path d="M3.3 43.3L13.2 44.7" stroke="rgb(46,154,99)"/><path d="M7.1 30.4L16.2 34.5" stroke="rgb(46,154,99)"/><path d="M14.3 19.1L21.9 25.6" stroke="rgb(46,154,99)"/><path d="M24.5 10.3L29.9 18.7" stroke="rgb(46,154,99)"/><path d="M36.7 4.7L39.5 14.3" stroke="rgb(46,154,99)"/></svg><img src="/assets/food/eggs.webp" width="256" height="256" alt="3D illustration of eggs" fetchpriority="high" decoding="async"></span><div class="ledge"></div></div>
+</div>
+<div class="fbody">
+<section class="calc" id="still-good" aria-labelledby="calc-h" data-shelf="28" data-prime="21" data-place="fridge" data-freeze="texture" data-sealed="0" data-cold="1" data-fresh="0" data-opened="Once cracked, use the egg right away, and always cook eggs until the yolk and white are firm." data-name="eggs" data-many="1" data-art="/assets/food/eggs.webp">
 <h2 id="calc-h">Is it still good?</h2>
 <fieldset><legend>When did you buy them?</legend>
 <div class="chips"><label class="chip"><input type="radio" name="bought" value="0" checked><span>Today</span></label><label class="chip"><input type="radio" name="bought" value="3"><span>3 days ago</span></label><label class="chip"><input type="radio" name="bought" value="7"><span>A week ago</span></label><label class="chip"><input type="radio" name="bought" value="14"><span>2 weeks ago</span></label><label class="chip"><input type="radio" name="bought" value="30"><span>A month ago</span></label><label class="chip date"><input type="radio" name="bought" value="date"><span>Pick a date</span></label><input type="date" class="pick" aria-label="Date you got it" hidden></div>
@@ -133,12 +157,11 @@ h1 { font-size: 26px; }
 <fieldset><legend>Opened?</legend>
 <div class="chips"><label class="chip"><input type="radio" name="opened" value="0" checked><span>Unopened</span></label><label class="chip"><input type="radio" name="opened" value="1"><span>Opened</span></label></div>
 </fieldset>
-<output class="calc-out" aria-live="polite"><strong>Eggs last about 4 weeks in the fridge, and are best within 3 weeks.</strong> Choose when you got them to see a date.</output>
-<p class="calc-cta"><a class="button" href="/">Track them and get a reminder in Spoiled</a></p>
+<output class="calc-out" aria-live="polite"><span><strong>Eggs last about 4 weeks in the fridge, and are best within 3 weeks.</strong> Choose when you got them to see a date.</span></output>
+<p class="calc-cta"><a class="btn" href="/#get">Get a reminder in Spoiled</a></p>
 </section>
-<p class="meta">Updated <time datetime="2026-12-11">December 11, 2026</time>. Based on USDA FoodKeeper and FDA guidance.</p>
-
-<h2 id="how-long">Eggs storage times</h2>
+<article class="card">
+<h2 id="how-long" class="first">Eggs storage times</h2>
 <div class="table"><table>
 <caption>How long eggs keep in each place</caption>
 <thead><tr><th scope="col">Where</th><th scope="col">How long</th><th scope="col">Notes</th></tr></thead>
@@ -184,9 +207,12 @@ h1 { font-size: 26px; }
 <p class="soft">These recipes are in the Spoiled app.</p>
 
 <section class="cta" aria-labelledby="cta-h">
+<div>
 <h2 id="cta-h">Track eggs in Spoiled</h2>
 <p>Scan your grocery receipt and Spoiled adds eggs to your fridge, freezer or pantry by itself, then reminds you before they go bad. It also suggests recipes that use up what is about to spoil.</p>
-<a class="button" href="/">Coming soon to the App Store</a>
+<a class="badge" href="/#get" data-soon aria-label="Spoiled is coming to the App Store"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Coming soon to the</small><b>App Store</b></span></a>
+</div>
+<div class="shot" aria-hidden="true"><span class="phone"><img src="/assets/app/fridge.webp" srcset="/assets/app/fridge-s.webp 468w, /assets/app/fridge.webp 780w" sizes="240px" width="780" height="1688" alt="" loading="lazy" decoding="async"></span></div>
 </section>
 
 <h2 id="faq">Questions people ask</h2>
@@ -214,13 +240,17 @@ h1 { font-size: 26px; }
 </section>
 <p class="meta fine">Storage times are estimates based on USDA FoodKeeper and FDA guidance, not a guarantee that a food is safe. Always check the date on the package. When in doubt, throw it out. <a href="/terms">Terms</a> &middot; Food icons: <a href="/assets/food/LICENSE.md">credits</a></p>
 </article>
+</div>
 
 </main>
 <footer class="site">
-  <span>Spoiled</span>
-  <a href="/support">Support</a>
-  <a href="/privacy">Privacy Policy</a>
-  <a href="/terms">Terms of Use</a>
+  <span>Spoiled &middot; <a href="mailto:support@tryspoiled.com">support@tryspoiled.com</a></span>
+  <nav aria-label="Footer">
+    <a href="/food/">Food guide</a>
+    <a href="/support">Support</a>
+    <a href="/privacy">Privacy Policy</a>
+    <a href="/terms">Terms of Use</a>
+  </nav>
 </footer>
 </body>
 </html>
