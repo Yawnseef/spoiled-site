@@ -1,10 +1,11 @@
-// Builds the content pages: /help/, /for/<persona>/, /guides/ (index and storage lists), /whats-new/.
+// Builds the content pages: /help/, /for/<persona>/, /guides/ (index and storage lists), /compare/, /whats-new/.
 // Text lives in scripts/pages/content.mjs; food facts come from the app catalog (food-data/). Answer-first layout:
 // every section opens with a 1-2 sentence answer. Usage: node scripts/build-pages.mjs (then scripts/sitemap.mjs runs).
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { SITE, STORE_URL, esc, footer, headShared, header, root } from './site.mjs';
+import { APPS, CHECKED, ROWS, SPOILED, SPOILED_PICK } from './pages/compare.mjs';
 import { CHANGELOG, FOOD_SAFETY, HELP, LISTS, PRICING, SOURCES, STAT_WASTE, USE_CASES } from './pages/content.mjs';
 
 const readJson = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
@@ -182,11 +183,63 @@ ${sources([SOURCES.foodkeeper, SOURCES.fdaStoring])}`;
 <ul>${LISTS.map((l) => `<li><a href="/guides/${l.slug}/">${esc(l.h1)}</a></li>`).join('')}</ul></section>
 <section><h2>Spoiled for your household</h2><p class="a">How different households use Spoiled, with the foods that matter most to each.</p>
 <ul>${USE_CASES.map((u) => `<li><a href="/for/${u.slug}/">${esc(u.h1)}</a></li>`).join('')}</ul></section>
+<section><h2>Food tracker apps compared</h2><p class="a">Spoiled and four other food tracker apps side by side, with where each one is better.</p><p><a href="/compare/">Food tracker apps compared (2026)</a></p></section>
 <section><h2>Every food, A to Z</h2><p class="a">The <a href="/food/">food storage guide</a> covers ${LIVE.size} everyday foods, each with an "Is it still good?" calculator.</p></section>`;
   write('guides', page({ path, title: 'Food Storage Guides and Lists (2026)', description: 'Food storage lists and household guides from Spoiled: foods that go bad fastest, fridge or pantry, and how busy parents, students and families use Spoiled.',
     h1: 'Food storage guides', answer: 'Storage lists, household guides and the A-to-Z food guide, all based on USDA FoodKeeper and FDA guidance.', body,
     published: '2026-12-12', modified: '2026-12-12', crumbs: [['Guides', path]],
     jsonld: [{ '@type': 'CollectionPage', '@id': `${SITE}${path}#page`, name: 'Food storage guides', url: `${SITE}${path}`, dateModified: '2026-12-12' }] }));
+}
+
+// Comparison pages (objective; facts in scripts/pages/compare.mjs, each with a source and the date it was read)
+{
+  // Spoiled's price and rating follow the App Store setting, so they never go stale at launch.
+  Object.assign(SPOILED, STORE_URL ? { price: 'See the App Store listing', rating: 'See the App Store listing' }
+    : { price: 'Not announced yet', rating: 'Not on the App Store yet' });
+  const checked = new Date(`${CHECKED}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  const note = `<p class="srcs">Spoiled makes this page. Competitor facts were checked on ${checked} on each app\u2019s own website and App Store page (US); prices and features change, so check them before you choose. App names belong to their owners; Spoiled is not affiliated with them. Spotted something out of date? Email <a href="mailto:support@tryspoiled.com">support@tryspoiled.com</a>.</p>`;
+  const table = (apps) => `<div style="overflow-x:auto"><table><thead><tr><th scope="col">Feature</th><th scope="col">Spoiled</th>${apps.map((a) => `<th scope="col">${esc(a.name)}</th>`).join('')}</tr></thead><tbody>
+${ROWS.map(([k, label]) => `<tr><th scope="row">${esc(label)}</th><td>${esc(SPOILED[k])}</td>${apps.map((a) => `<td>${esc(a[k])}</td>`).join('')}</tr>`).join('\n')}
+</tbody></table></div><p class="srcs">“Not stated” means we did not find it on the app’s own website or App Store page; it may still exist.</p>`;
+  const srcList = (apps) => `<section aria-labelledby="src-h"><h2 id="src-h">Sources</h2><ul class="srcs">${apps.flatMap((a) => a.sources).map(([n, u]) => `<li><a href="${u}" rel="noopener nofollow">${esc(n)}</a> (read ${checked})</li>`).join('')}</ul>${note}</section>`;
+  for (const a of APPS) {
+    const path = `/compare/spoiled-vs-${a.slug}/`;
+    const title = `Spoiled vs ${a.name} (2026): Comparison of Two Food Tracker Apps`;
+    const h1 = `Spoiled vs ${a.name} (2026)`;
+    const answer = `${a.pick} ${SPOILED_PICK}`;
+    const description = `A comparison of Spoiled and ${a.name}: platforms, price, receipt and barcode scanning, reminders, recipes and sharing, with sources, checked ${checked}.`;
+    const qa = [[`Where is ${a.name} better than Spoiled?`, a.wins.join(' ')], [`Where is Spoiled better than ${a.name}?`, a.spoiledWins.join(' ')]];
+    const body = `<section><h2>Spoiled and ${esc(a.name)} side by side</h2><p class="a">Both apps track food at home and remind you before it expires. They differ most in platforms, how food gets added and sharing.</p>
+${table([a])}</section>
+<section><h2>${esc(qa[0][0])}</h2><p class="a">${esc(a.wins[0])}</p><ul>${a.wins.slice(1).map((w) => `<li>${esc(w)}</li>`).join('')}</ul></section>
+<section><h2>${esc(qa[1][0])}</h2><p class="a">${esc(a.spoiledWins[0])}</p><ul>${a.spoiledWins.slice(1).map((w) => `<li>${esc(w)}</li>`).join('')}</ul></section>
+<section><h2>Which should you choose?</h2><p class="a">${esc(a.pick)} ${esc(SPOILED_PICK)}</p>
+<p>See all the apps side by side on <a href="/compare/">Food tracker apps compared</a>.</p></section>
+${cta}
+${srcList([a])}`;
+    write(`compare/spoiled-vs-${a.slug}`, page({ path, title, description, h1, answer: esc(answer), body, published: CHECKED, modified: CHECKED,
+      crumbs: [['Compare', '/compare/'], [`Spoiled vs ${a.name}`, path]],
+      jsonld: [article(path, h1, description, CHECKED, CHECKED, a.sources.map(([, u]) => u)), faqLd(path, qa)] }));
+  }
+  const path = '/compare/';
+  const body = `<section><h2>Five food tracker apps side by side</h2><p class="a">All five track food at home and remind you before it expires; they differ in platforms, price, how food gets added and sharing.</p>
+${table(APPS)}</section>
+<section><h2>Which app fits which need?</h2><p class="a">Pick by the one thing you need most; no single app wins on everything.</p>
+<ul>
+<li><strong>Android or a web app:</strong> NoWaste or KitchenPal (both run on Android and the web), or Pantry Check (Android).</li>
+<li><strong>Sharing with your household:</strong> NoWaste (Pro), KitchenPal, FridgeBuddy (iCloud) or Pantry Check.</li>
+<li><strong>Barcode scanning:</strong> NoWaste, FridgeBuddy, KitchenPal or Pantry Check. Spoiled does not offer it today.</li>
+<li><strong>Adding a whole shop from a receipt:</strong> confirmed for Spoiled, NoWaste and FridgeBuddy; we did not find it on KitchenPal’s or Pantry Check’s pages.</li>
+</ul></section>
+<section><h2>One-to-one comparisons</h2><p class="a">Each page says where the other app is better.</p><ul>${APPS.map((a) => `<li><a href="/compare/spoiled-vs-${a.slug}/">Spoiled vs ${esc(a.name)}</a></li>`).join('')}</ul></section>
+${cta}
+${srcList(APPS)}`;
+  const description = `Spoiled, NoWaste, FridgeBuddy, KitchenPal and Pantry Check compared: platforms, price, receipt and barcode scanning, reminders, recipes and sharing, with sources, checked ${checked}.`;
+  write('compare', page({ path, title: 'Food Tracker Apps Compared (2026): Spoiled, NoWaste, FridgeBuddy, KitchenPal, Pantry Check',
+    description, h1: 'Food tracker apps compared (2026)',
+    answer: esc('NoWaste, KitchenPal and Pantry Check also run on Android, while Spoiled and FridgeBuddy are Apple-only. Receipt scanning is confirmed for Spoiled, NoWaste and FridgeBuddy, and every app here except Spoiled offers household sharing and barcode scanning.'),
+    body, published: CHECKED, modified: CHECKED, crumbs: [['Compare', path]],
+    jsonld: [article(path, 'Food tracker apps compared (2026)', description, CHECKED, CHECKED, APPS.flatMap((a) => a.sources.map(([, u]) => u)))] }));
 }
 
 // What's new
