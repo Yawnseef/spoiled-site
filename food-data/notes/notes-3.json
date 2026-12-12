@@ -1,0 +1,1390 @@
+{
+ "smoked_sausage": {
+  "about": "Smoked sausage is cured and cooked, so it keeps better than fresh sausage, but it still turns slimy and sour once it starts to spoil.",
+  "signs": [
+   "Slimy or sticky film on the casing",
+   "Sour or off smell",
+   "Dull gray or green patches on the surface",
+   "Package puffed up or leaking"
+  ],
+  "store": [
+   "Keep it in the coldest part of the fridge, not the door",
+   "Wrap opened links tightly or use a sealed container",
+   "Store it away from raw meat and its juices"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Freezes well in its sealed package or wrapped tightly. Thaw in the fridge and cook or heat it through before serving."
+  },
+  "opened": "Once the package is opened, air and handling speed up spoilage, so reseal it tightly and use it sooner."
+ },
+ "jerky": {
+  "about": "Jerky is dried, cured meat that stays shelf-stable while sealed, but it goes stale, tough and unsafe to trust once air and moisture get in.",
+  "signs": [
+   "Fuzzy or white, green or black mold spots",
+   "Damp, sticky or greasy feel instead of dry",
+   "Sour, rancid or musty smell",
+   "Torn, puffed or loose package seal"
+  ],
+  "store": [
+   "Keep sealed bags in a cool, dry pantry away from sunlight",
+   "Squeeze out the air and reseal opened bags tightly",
+   "Move opened jerky to the fridge if your kitchen is warm or humid"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Not needed for sealed jerky. If you will not finish an opened bag, an airtight freezer bag will slow staleness, but the texture may soften."
+  },
+  "opened": "Opened jerky dries out and goes stale quickly, and any damp spots invite mold, so reseal it well after every snack."
+ },
+ "cooked_meat": {
+  "about": "Cooked BBQ meat like pulled pork or brisket is moist and saucy, which makes it a favorite for bacteria once it cools and sits.",
+  "signs": [
+   "Sour, sharp or off smell",
+   "Slimy or sticky surface on the meat",
+   "Gray, green or fuzzy patches",
+   "Sauce that looks bubbly or separated in a sealed pack"
+  ],
+  "store": [
+   "Chill leftovers quickly, do not leave them out on the counter",
+   "Store in shallow, sealed containers so they cool fast",
+   "Keep it away from raw meat and ready-to-eat foods"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Freezes well in flat portions with a little sauce to keep it moist. Thaw in the fridge and reheat until steaming hot all the way through."
+  },
+  "opened": "Once opened or taken out of the original pack, move it to a sealed container and use it soon."
+ },
+ "prepared_meals": {
+  "about": "Store-made heat-and-eat meals combine cooked meat, sauce and starch, so they spoil faster than most packaged foods.",
+  "signs": [
+   "Sour or off smell when you open it",
+   "Sauce that looks watery, slimy or separated",
+   "Any mold, even a small spot",
+   "Swollen or leaking container"
+  ],
+  "store": [
+   "Get it into the fridge right after shopping",
+   "Keep it in the original sealed container until you eat it",
+   "Reheat only what you will eat, until steaming hot all the way through"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Safe to freeze, but cream sauces may separate and pasta can turn soft. Thaw in the fridge and stir well while reheating."
+  },
+  "opened": "Once opened, eat it soon or move leftovers to a sealed container and chill right away."
+ },
+ "deli_salad": {
+  "about": "Deli salads like potato, pasta, chicken or tuna salad are mixed with dressing and often mayonnaise, so they warm up and spoil faster than they look.",
+  "signs": [
+   "Sour or tangy smell that was not there before",
+   "Watery liquid pooling at the bottom",
+   "Slimy texture or dull, discolored look",
+   "Any mold or bubbling in the tub"
+  ],
+  "store": [
+   "Keep it cold and put it back in the fridge right after serving",
+   "Use a clean spoon each time instead of eating from the tub",
+   "Do not leave it out at picnics or parties for long"
+  ],
+  "freeze": {
+   "verdict": "no",
+   "text": "Not recommended. Mayonnaise-based dressings separate and turn watery, and potatoes and celery go mushy after thawing."
+  },
+  "opened": "Once opened, air and spoons add bacteria, so keep the lid tight and finish it quickly."
+ },
+ "sushi": {
+  "about": "Sushi pairs seasoned rice with raw or lightly handled fish and fresh fillings, so it is among the shortest-lived foods you can buy.",
+  "signs": [
+   "Fishy, sour or ammonia-like smell",
+   "Slimy, dull or sticky fish",
+   "Rice that is hard, dry or smells sour",
+   "Any discoloration or browning on the fish"
+  ],
+  "store": [
+   "Eat it the day you buy it if at all possible",
+   "Keep it cold on the way home and in the coldest part of the fridge",
+   "Do not leave it out, especially in warm weather"
+  ],
+  "freeze": {
+   "verdict": "no",
+   "text": "Not recommended. Rice turns hard and dry, and the fish gets mushy. Raw fish also carries more risk when it is not handled properly, so eat it fresh."
+  },
+  "opened": "Once opened or after being out for a while, do not save it for later. If in doubt, throw it out."
+ },
+ "stuffed_meat": {
+  "about": "Stuffed chicken, pork or fish is raw meat packed with filling, which makes it hard to cook evenly and quick to spoil.",
+  "signs": [
+   "Sour or strong fishy or sulfur smell",
+   "Slimy or tacky surface",
+   "Gray, green or dull color",
+   "Leaking, bloated or sticky packaging"
+  ],
+  "store": [
+   "Keep it in the coldest part of the fridge on the bottom shelf",
+   "Leave it in the sealed tray so juices cannot drip",
+   "Wash hands and tools after touching it"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Freezing raw stuffed meat soon after buying works well. Thaw in the fridge, then cook it all the way through so the filling is fully hot."
+  },
+  "opened": "Once the package is opened, cook it right away and do not return it to the fridge to wait."
+ },
+ "meal_kit": {
+  "about": "A meal kit bundles raw meat, produce and sauces in one box, so each part has its own shelf life and the meat is the one to watch.",
+  "signs": [
+   "Sour, sulfur or off smell from the meat",
+   "Slimy or gray raw meat",
+   "Wilted, slimy or moldy produce",
+   "Leaking packets or warm, sagging ice packs"
+  ],
+  "store": [
+   "Put the meat on the bottom shelf away from ready-to-eat items",
+   "Unpack the box into the fridge right away",
+   "Use the meat first, then the produce"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Raw meat from a kit can be frozen if it is still cold and fresh, but fresh produce and sauces usually turn soft. Freeze the meat on its own."
+  },
+  "opened": "Once opened, treat the meat as raw and cook it soon. Do not refreeze it after thawing without cooking."
+ },
+ "shrimp_ring": {
+  "about": "A shrimp ring is cooked, chilled shrimp served with cocktail sauce, so it must stay cold and should be eaten quickly.",
+  "signs": [
+   "Ammonia-like or strong fishy smell",
+   "Slimy or sticky feel",
+   "Gray, dull or mushy shrimp",
+   "Sauce that looks off or watery"
+  ],
+  "store": [
+   "Keep it on ice or in the coldest part of the fridge",
+   "Store the sauce separately if you can",
+   "Put leftovers away soon after serving"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Cooked shrimp can be frozen, but it turns rubbery and a bit watery. Thaw in the fridge and add it to cooked dishes, not back on a chilled ring."
+  },
+  "opened": "Once opened or served, return it to the fridge right away and do not let it sit out."
+ },
+ "lunch_kit": {
+  "about": "Lunch kits pack crackers, meat, cheese and extras in one tray, so the meat and cheese set how long the whole kit stays safe.",
+  "signs": [
+   "Sour or off smell from the meat or cheese",
+   "Slimy or discolored meat slices",
+   "Mold on the cheese",
+   "Puffed, leaking or warm package"
+  ],
+  "store": [
+   "Keep it in the fridge until you pack it",
+   "Use an ice pack in the lunch bag",
+   "Do not leave it in a warm car or backpack"
+  ],
+  "freeze": {
+   "verdict": "no",
+   "text": "Not recommended. Crackers go soggy, and the mix of meat, cheese and treats thaws unevenly."
+  },
+  "opened": "Once opened, eat it that day. Do not save a half-eaten kit."
+ },
+ "sandwiches": {
+  "about": "Packaged sandwiches combine soft bread with meat, cheese and spreads, so the bread softens and the fillings spoil quickly.",
+  "signs": [
+   "Sour or off smell",
+   "Soggy, slimy bread or filling",
+   "Mold, even a small spot, on the bread",
+   "Wilted, brown or slimy lettuce"
+  ],
+  "store": [
+   "Keep it cold in the fridge until you eat it",
+   "Keep it in its sealed wrapper",
+   "Do not leave it out for long on the counter"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Plain sandwiches can be frozen, but bread gets soggy and lettuce, tomato and mayo do not hold up. Thaw in the fridge and eat soon."
+  },
+  "opened": "Once opened, eat it right away or wrap leftovers tightly and chill them."
+ },
+ "tempeh": {
+  "about": "Tempeh is a firm, fermented soybean cake that can develop gray or black spots as it ages, which is part of the natural look.",
+  "signs": [
+   "Slimy or sticky surface",
+   "Pink, blue, green or bright yellow patches",
+   "Sour, ammonia or rotten smell",
+   "Black or gray spots that spread across most of the block"
+  ],
+  "store": [
+   "Keep it in the fridge in its original pack",
+   "Wrap opened tempeh tightly or store it in a sealed container",
+   "Use it before the date on the pack"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Freezes well, either whole or cut into slices. Thaw in the fridge and cook it; steaming first can soften its bitter edge."
+  },
+  "opened": "Once opened, wrap leftovers tightly and use them soon. Seitan should be kept covered and chilled, too."
+ },
+ "plant_meat": {
+  "about": "Plant-based burgers are raw patties made from plant protein, and they spoil much like raw ground meat once they warm up.",
+  "signs": [
+   "Sour or sharp smell",
+   "Slimy or tacky surface",
+   "Gray or green spots, or any mold",
+   "Swollen or leaking package"
+  ],
+  "store": [
+   "Keep it cold in the fridge, away from the door",
+   "Store opened packs in a sealed container",
+   "Keep it away from other ready-to-eat foods"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Freezes well in its pack or in wrapped portions. Thaw in the fridge and cook it all the way through."
+  },
+  "opened": "Once opened, use it soon and keep leftovers sealed. Cook it thoroughly."
+ },
+ "shellfish": {
+  "about": "Fresh scallops and other shellfish are delicate and spoil faster than fish, so freshness matters a lot.",
+  "signs": [
+   "Strong fishy, sour or ammonia smell",
+   "Slimy or sticky surface",
+   "Cracked or open shells that stay open when tapped",
+   "Dull, discolored or dried-out flesh"
+  ],
+  "store": [
+   "Keep it on ice or in the coldest part of the fridge",
+   "Store live shellfish in a loose, breathable container, not sealed in water",
+   "Keep it away from other foods"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Scallops and crab meat can be frozen, but the texture gets softer and a bit watery. Thaw in the fridge and use in cooked dishes."
+  },
+  "opened": "Once cooked or opened, chill leftovers right away and eat them soon."
+ },
+ "imitation_crab": {
+  "about": "Imitation crab is cooked fish paste shaped and colored to look like crab, so it is already cooked but still spoils once opened.",
+  "signs": [
+   "Slimy or sticky surface",
+   "Sour or fishy smell",
+   "Dull or faded color",
+   "Watery liquid in the package"
+  ],
+  "store": [
+   "Keep it sealed in the coldest part of the fridge",
+   "Wrap opened pieces tightly",
+   "Use clean hands or utensils each time"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "It can be frozen, but it turns watery and a little rubbery. Thaw in the fridge and use it in cooked dishes or mixed salads."
+  },
+  "opened": "Once opened, air and handling speed up spoilage, so reseal it and use it soon."
+ },
+ "smoked_salmon": {
+  "about": "Smoked salmon is cured and smoked but not shelf-stable, so it needs steady cold and spoils soon after opening.",
+  "signs": [
+   "Sour, ammonia or strong fishy smell",
+   "Slimy, sticky film on the fish",
+   "Dull, brown or gray patches",
+   "Puffed or leaking package"
+  ],
+  "store": [
+   "Keep it in the coldest part of the fridge",
+   "Reseal or rewrap opened fish tightly",
+   "Keep it away from other foods"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "It can be frozen, but the texture turns softer and a little watery. Thaw in the fridge and use it in cooked dishes, eggs or spreads."
+  },
+  "opened": "Once opened, it spoils quickly, so rewrap it tightly and finish it within a few days."
+ },
+ "canned_fish": {
+  "about": "Canned fish like sardines or anchovies is shelf-stable while sealed, but any dented, bulging or leaking can is not safe.",
+  "signs": [
+   "Bulging, leaking, rusty or badly dented can",
+   "Spurting liquid or hissing when opened",
+   "Sour, rotten or off smell",
+   "Slimy or discolored fish"
+  ],
+  "store": [
+   "Keep sealed cans in a cool, dry pantry",
+   "Store opened fish in a covered glass or plastic dish, not the open can",
+   "Keep it chilled and away from other foods"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Not needed for sealed cans. Opened fish can be frozen in a sealed container, but it turns soft and is best used in cooked dishes."
+  },
+  "opened": "Once opened, move it out of the can into a covered dish in the fridge and use it quickly."
+ },
+ "canned_meat": {
+  "about": "Canned meat is cooked and sealed, so it keeps in the pantry until opened, but a damaged can should never be used.",
+  "signs": [
+   "Bulging, leaking, rusty or deeply dented can",
+   "Spurting liquid or hissing when opened",
+   "Sour, rotten or off smell",
+   "Slimy texture or mold"
+  ],
+  "store": [
+   "Keep unopened cans in a cool, dry pantry",
+   "Do not store them near heat or in direct sun",
+   "Move opened meat to a covered container in the fridge"
+  ],
+  "freeze": {
+   "verdict": "not-needed",
+   "text": "Not needed for sealed cans. Leftovers can be frozen in a sealed container, but the texture softens."
+  },
+  "opened": "Once opened, move it from the can to a covered container, chill it and use it soon."
+ },
+ "chicken_nuggets": {
+  "about": "Frozen chicken nuggets are cooked or par-cooked and breaded, and they stay safe frozen but lose quality if ice crystals build up.",
+  "signs": [
+   "Heavy frost or ice crystals inside the bag",
+   "Dry, pale freezer burn patches",
+   "Off or sour smell after cooking",
+   "Soft, wet or clumped nuggets from thawing and refreezing"
+  ],
+  "store": [
+   "Keep the bag sealed tight in the freezer",
+   "Do not leave the bag open on the counter",
+   "Store the bag flat, away from the door"
+  ],
+  "freeze": {
+   "verdict": "frozen",
+   "text": "Sold frozen, so keep them frozen until you cook them. Do not thaw and refreeze them."
+  },
+  "opened": "Once opened, squeeze out the air and reseal the bag, or move them to a freezer bag."
+ },
+ "frozen_fries": {
+  "about": "Frozen fries are par-cooked potatoes that stay safe frozen, but they turn pale, dry and icy if the bag is left open.",
+  "signs": [
+   "Heavy frost or ice crystals in the bag",
+   "White, dry freezer burn patches",
+   "Off or musty smell",
+   "Soft, clumped fries from thawing and refreezing"
+  ],
+  "store": [
+   "Reseal the bag tightly after every use",
+   "Keep them toward the back of the freezer",
+   "Do not let them sit out on the counter"
+  ],
+  "freeze": {
+   "verdict": "frozen",
+   "text": "Sold frozen, so keep them frozen until you cook them. Thawed fries go soggy and should not be refrozen."
+  },
+  "opened": "Once opened, squeeze out the air and close the bag well or move them to a freezer bag."
+ },
+ "frozen_berries": {
+  "about": "Frozen berries are picked ripe and frozen fast, so they keep their flavor well but get soft when thawed.",
+  "signs": [
+   "Heavy ice crystals or large frozen clumps from thawing",
+   "Dull, faded color",
+   "Freezer burn or dry patches",
+   "Sour or off smell after thawing"
+  ],
+  "store": [
+   "Keep the bag sealed tight and flat in the freezer",
+   "Reseal after each use to keep air out",
+   "Scoop out what you need instead of thawing the whole bag"
+  ],
+  "freeze": {
+   "verdict": "frozen",
+   "text": "Sold frozen, so keep them frozen. They go mushy when thawed, so use them in smoothies, baking or sauces."
+  },
+  "opened": "Once opened, press out the air, close the bag tightly and return it to the freezer."
+ },
+ "edamame": {
+  "about": "Frozen edamame are young soybeans that are blanched before freezing, so they stay bright and tender in the freezer.",
+  "signs": [
+   "Heavy frost or ice crystals",
+   "Dull, yellowing pods or beans",
+   "Dry, pale freezer burn patches",
+   "Sour or off smell after cooking"
+  ],
+  "store": [
+   "Keep the bag sealed tightly in the freezer",
+   "Reseal opened bags well",
+   "Cook straight from frozen instead of thawing"
+  ],
+  "freeze": {
+   "verdict": "frozen",
+   "text": "Sold frozen, so keep them frozen until you cook them. Thawed edamame go soft and should not be refrozen."
+  },
+  "opened": "Once opened, squeeze out the air and reseal the bag or move them to a freezer bag."
+ },
+ "frozen_meals": {
+  "about": "Frozen meals are fully prepared dinners that stay safe while frozen, but quality drops if they thaw and refreeze.",
+  "signs": [
+   "Heavy frost or large ice crystals inside the box",
+   "Sauce frozen in a thick lump from thawing and refreezing",
+   "Torn or damaged packaging",
+   "Off smell after cooking"
+  ],
+  "store": [
+   "Keep it in the freezer until you cook it",
+   "Place it flat and toward the back, away from the door",
+   "Do not thaw and refreeze it"
+  ],
+  "freeze": {
+   "verdict": "frozen",
+   "text": "Sold frozen, so keep it frozen until you heat it. Follow the package instructions and heat until steaming hot all the way through."
+  },
+  "opened": "Once cooked, chill leftovers quickly and eat them soon, or throw them out if they sat out."
+ },
+ "meatballs": {
+  "about": "Frozen meatballs are fully cooked and sold ready to heat, so they keep well frozen but dry out with freezer burn.",
+  "signs": [
+   "Heavy frost or ice crystals in the bag",
+   "Gray, dry freezer burn patches",
+   "Off or sour smell after heating",
+   "Clumped meatballs from thawing and refreezing"
+  ],
+  "store": [
+   "Reseal the bag tightly after use",
+   "Keep it toward the back of the freezer",
+   "Do not let them thaw and refreeze"
+  ],
+  "freeze": {
+   "verdict": "frozen",
+   "text": "Sold frozen, so keep them frozen. Heat them from frozen until hot all the way through."
+  },
+  "opened": "Once opened, squeeze out the air and reseal the bag or move them to a freezer bag."
+ },
+ "dumplings": {
+  "about": "Frozen dumplings are filled wrappers that stay safe frozen, but the thin wrappers dry out and crack if air gets in.",
+  "signs": [
+   "Heavy frost or ice crystals",
+   "Dry, cracked or white freezer burn wrappers",
+   "Dumplings stuck together in a solid block",
+   "Off smell after cooking"
+  ],
+  "store": [
+   "Reseal the bag tightly after use",
+   "Keep them flat so wrappers do not crush",
+   "Do not let them thaw and refreeze"
+  ],
+  "freeze": {
+   "verdict": "frozen",
+   "text": "Sold frozen, so keep them frozen. Cook them from frozen, because thawed wrappers get sticky and tear."
+  },
+  "opened": "Once opened, squeeze out the air and close the bag well or move them to a freezer bag."
+ },
+ "fish_sticks": {
+  "about": "Frozen breaded or battered fish stays safe frozen, but the coating turns icy and the fish dries if the box is left open.",
+  "signs": [
+   "Heavy frost or ice crystals inside the box",
+   "Dry, pale freezer burn on the fish or coating",
+   "Strong fishy or sour smell after cooking",
+   "Soft, soggy pieces from thawing and refreezing"
+  ],
+  "store": [
+   "Keep the box closed and toward the back of the freezer",
+   "Move opened portions to a sealed freezer bag",
+   "Do not thaw and refreeze"
+  ],
+  "freeze": {
+   "verdict": "frozen",
+   "text": "Sold frozen, so keep it frozen until you bake or fry it. Cook it from frozen until hot all the way through."
+  },
+  "opened": "Once opened, seal the bag or box tightly so ice does not form on the coating."
+ },
+ "frozen_chicken": {
+  "about": "Frozen chicken breast is raw poultry, so it stays safe while solidly frozen but must be thawed and cooked with care.",
+  "signs": [
+   "Dry, gray or white freezer burn patches",
+   "Heavy ice crystals or pooled liquid in the bag",
+   "Sour or off smell after thawing",
+   "Slimy or sticky texture after thawing"
+  ],
+  "store": [
+   "Keep it sealed and flat in the freezer",
+   "Place it on a lower shelf so it cannot drip when thawing",
+   "Do not refreeze raw chicken that thawed on the counter"
+  ],
+  "freeze": {
+   "verdict": "frozen",
+   "text": "Sold frozen, so keep it frozen. Thaw it in the fridge or cook it from frozen, and cook it all the way through."
+  },
+  "opened": "Once opened, rewrap it tightly or move it to a freezer bag to prevent freezer burn."
+ },
+ "frozen_treats": {
+  "about": "Ice cream bars and frozen pops stay safe frozen, but they develop ice crystals and lose creaminess if they melt a little and refreeze.",
+  "signs": [
+   "Large ice crystals or a gritty, icy texture",
+   "Melted and refrozen lumps or puddles",
+   "Freezer burn or dry patches",
+   "Off smell or stale taste"
+  ],
+  "store": [
+   "Keep the box closed and toward the back of the freezer",
+   "Do not leave the box open or on the counter",
+   "Put them away right after buying"
+  ],
+  "freeze": {
+   "verdict": "frozen",
+   "text": "Sold frozen, so keep them frozen. Treats that melted and refroze are lower quality, and melted dairy ones are best thrown out."
+  },
+  "opened": "Once opened, close the box tightly so ice crystals do not build up."
+ },
+ "hash_browns": {
+  "about": "Frozen hash browns are shredded or formed potatoes that stay safe frozen but turn gray, icy and dry if air reaches them.",
+  "signs": [
+   "Heavy frost or ice crystals in the bag",
+   "Gray, dry freezer burn patches",
+   "Off or sour smell",
+   "Soft, wet clumps from thawing and refreezing"
+  ],
+  "store": [
+   "Reseal the bag tightly after use",
+   "Keep them toward the back of the freezer",
+   "Cook from frozen so they crisp"
+  ],
+  "freeze": {
+   "verdict": "frozen",
+   "text": "Sold frozen, so keep them frozen. Thawed hash browns go watery and soggy, so cook them from frozen."
+  },
+  "opened": "Once opened, squeeze out the air and close the bag well or move them to a freezer bag."
+ },
+ "garlic_bread": {
+  "about": "Frozen garlic bread and rolls stay safe frozen, but the butter and bread dry out and pick up freezer smells if left open.",
+  "signs": [
+   "Heavy frost or ice crystals on the bread",
+   "Dry, pale freezer burn patches",
+   "Stale or off freezer smell",
+   "Soggy, flattened bread from thawing and refreezing"
+  ],
+  "store": [
+   "Keep it in the original wrap or a freezer bag",
+   "Reseal tightly after taking out what you need",
+   "Store it flat away from strong-smelling foods"
+  ],
+  "freeze": {
+   "verdict": "frozen",
+   "text": "Sold frozen, so keep it frozen and bake it from frozen. Thawing makes the bread soft and hard to crisp."
+  },
+  "opened": "Once opened, wrap leftovers tightly and return them to the freezer."
+ },
+ "frozen_snacks": {
+  "about": "Frozen snacks like taquitos, mozzarella sticks and corn dogs stay safe frozen, but coatings dry out and crack with freezer burn.",
+  "signs": [
+   "Heavy frost or ice crystals in the box",
+   "Dry, pale freezer burn on the coating",
+   "Off smell after heating",
+   "Clumped, soft pieces from thawing and refreezing"
+  ],
+  "store": [
+   "Keep the box or bag sealed in the freezer",
+   "Reseal opened bags tightly",
+   "Do not thaw and refreeze them"
+  ],
+  "freeze": {
+   "verdict": "frozen",
+   "text": "Sold frozen, so keep them frozen. Bake or fry from frozen until hot all the way through."
+  },
+  "opened": "Once opened, squeeze out the air and close the bag well or move them to a freezer bag."
+ },
+ "veggie_burgers": {
+  "about": "Frozen veggie burgers are cooked patties made from beans, grains or vegetables that stay safe frozen but dry out with freezer burn.",
+  "signs": [
+   "Heavy frost or ice crystals in the box",
+   "Dry, pale freezer burn patches",
+   "Off or sour smell after cooking",
+   "Mushy or stuck-together patties from thawing and refreezing"
+  ],
+  "store": [
+   "Keep the box closed, or move opened patties to a freezer bag",
+   "Store them flat in the freezer",
+   "Do not thaw and refreeze"
+  ],
+  "freeze": {
+   "verdict": "frozen",
+   "text": "Sold frozen, so keep them frozen. Cook from frozen until hot all the way through."
+  },
+  "opened": "Once opened, wrap leftover patties tightly and return them to the freezer."
+ },
+ "acai": {
+  "about": "Frozen smoothie and acai packs are portioned frozen fruit or puree that blend straight from the freezer.",
+  "signs": [
+   "Heavy ice crystals or large frozen lumps from thawing",
+   "Dull, faded color",
+   "Dry, pale freezer burn patches",
+   "Sour or off smell after blending"
+  ],
+  "store": [
+   "Keep the packs sealed and flat in the freezer",
+   "Do not leave them out on the counter",
+   "Close open bags tightly"
+  ],
+  "freeze": {
+   "verdict": "frozen",
+   "text": "Sold frozen, so keep them frozen until you blend them. Thawed packs turn watery and should not be refrozen."
+  },
+  "opened": "Once opened, squeeze out the air and close the bag well or move it to a freezer bag."
+ },
+ "frozen_herbs": {
+  "about": "Frozen garlic and herb cubes are chopped herbs frozen in small portions so you can add flavor without waste.",
+  "signs": [
+   "Heavy frost or dry, pale freezer burn on the cubes",
+   "Dull brown or black color",
+   "Weak or musty smell",
+   "Cubes that melted and refroze into a lump"
+  ],
+  "store": [
+   "Keep the tray or bag sealed in the freezer",
+   "Close the lid or bag tightly after each use",
+   "Store it away from strong-smelling foods"
+  ],
+  "freeze": {
+   "verdict": "frozen",
+   "text": "Add cubes straight from the freezer to hot pans or soups, and keep the rest frozen."
+  },
+  "opened": "Once opened, keep the tray covered or bagged so cubes do not pick up freezer smells."
+ },
+ "pierogi": {
+  "about": "Frozen pierogies and empanadas are filled dough that stay safe frozen, but the dough dries out and cracks if air gets in.",
+  "signs": [
+   "Heavy frost or ice crystals in the bag",
+   "Dry, cracked or white freezer burn dough",
+   "Pierogies frozen into one solid block after thawing",
+   "Off or sour smell after cooking"
+  ],
+  "store": [
+   "Reseal the bag tightly after use",
+   "Keep them flat so the dough does not crush",
+   "Do not thaw and refreeze"
+  ],
+  "freeze": {
+   "verdict": "frozen",
+   "text": "Sold frozen, so keep them frozen. Cook from frozen, because thawed dough turns sticky and tears."
+  },
+  "opened": "Once opened, squeeze out the air and close the bag well or move them to a freezer bag."
+ },
+ "cantaloupe": {
+  "about": "Whole melons ripen on the counter, but once cut they spoil faster, and the rind can carry germs onto the flesh.",
+  "signs": [
+   "Soft, mushy or leaking spots on the rind",
+   "Sour or fermented smell",
+   "Slimy flesh or cloudy liquid",
+   "Mold on the surface"
+  ],
+  "store": [
+   "Keep whole melons on the counter until ripe, then chill them",
+   "Wash the rind and dry it before cutting",
+   "Store cut melon in a sealed container in the fridge"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Cubed melon can be frozen, but it turns soft and watery when thawed. Use it in smoothies or blended drinks."
+  },
+  "opened": "Once cut, keep it covered in the fridge and use it within a few days. Do not leave cut melon sitting out at room temperature."
+ },
+ "cut_fruit": {
+  "about": "Cut fruit has lost its protective skin, so it spoils quickly and can pick up bacteria from the knife and cutting board.",
+  "signs": [
+   "Sour, fermented or alcohol-like smell",
+   "Slimy or very mushy pieces",
+   "Cloudy liquid in the container",
+   "Any mold, which means throwing out the whole container"
+  ],
+  "store": [
+   "Keep it in the fridge in a sealed container",
+   "Do not leave it out on the counter or at a party for long",
+   "Use clean knives and boards"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Most cut fruit freezes, but it goes soft and watery after thawing. Use it for smoothies, baking or sauces rather than fresh snacking."
+  },
+  "opened": "Once the container is opened, finish it soon, since air and handling speed up spoilage."
+ },
+ "cut_vegetables": {
+  "about": "Cut vegetables have more exposed surfaces than whole ones, so they dry out, get slimy and spoil much faster.",
+  "signs": [
+   "Slimy or sticky surface",
+   "Sour or strong off smell",
+   "Brown, dark or mushy pieces",
+   "Mold or watery liquid in the container"
+  ],
+  "store": [
+   "Keep them in a sealed container in the fridge",
+   "Add a paper towel to soak up moisture",
+   "Keep tray dips and dressings cold and separate"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Some cut vegetables, such as onions and peppers, can be frozen raw, but they turn soft. Use them in cooked dishes rather than raw."
+  },
+  "opened": "Once opened, reseal the package or move pieces to a covered container and use them soon."
+ },
+ "salad_kit": {
+  "about": "Salad kits contain cut greens, toppings and dressing, so wilting and sliminess show up quickly once the bag is opened.",
+  "signs": [
+   "Slimy, wilted or brown leaves",
+   "Sour or off smell",
+   "Watery liquid in the bottom of the bag",
+   "Bags that are puffed up before opening"
+  ],
+  "store": [
+   "Keep the kit cold and sealed until you eat it",
+   "Add a dry paper towel to opened bags",
+   "Keep the dressing and toppings separate until serving"
+  ],
+  "freeze": {
+   "verdict": "no",
+   "text": "Not recommended. Leafy greens turn limp and mushy after freezing, and toppings and dressing do not freeze well."
+  },
+  "opened": "Once opened, greens wilt quickly. Reseal the bag tightly and use it soon."
+ },
+ "arugula": {
+  "about": "Baby arugula is a tender, peppery leaf that wilts and turns slimy quickly, especially in a sealed bag with moisture.",
+  "signs": [
+   "Slimy, dark or mushy leaves",
+   "Yellowing or wilted leaves",
+   "Sour or musty smell",
+   "Water pooling in the bag"
+  ],
+  "store": [
+   "Keep it in the fridge in its original container",
+   "Add a dry paper towel to soak up moisture",
+   "Do not wash it until you are ready to eat it"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Arugula can be frozen, but it goes limp and loses its crunch. Blend it into pesto or add it to cooked dishes."
+  },
+  "opened": "Once opened, wilting speeds up, so use it soon and reseal the container."
+ },
+ "collards": {
+  "about": "Collards and other hearty greens last longer than tender salad leaves, but they still yellow and go limp as they age.",
+  "signs": [
+   "Yellow, slimy or mushy leaves",
+   "Sour or musty smell",
+   "Dark, wet patches on the stems",
+   "Mold or heavy wilting"
+  ],
+  "store": [
+   "Wrap the greens loosely in a damp paper towel",
+   "Keep them in a bag or container in the crisper drawer",
+   "Wash only when you are ready to cook"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Blanch the leaves briefly, then cool and freeze them in portions. They go soft, so use them in cooked dishes like soups and braises."
+  },
+  "opened": "Once cut or opened, keep leftover greens covered and cook them soon."
+ },
+ "coleslaw_mix": {
+  "about": "Coleslaw mix is shredded cabbage and carrot, which is crisp at first but gets watery and sour when sealed too long.",
+  "signs": [
+   "Slimy, brown or limp shreds",
+   "Sour or off smell",
+   "Water pooling in the bag",
+   "Mold or bags that look puffed up"
+  ],
+  "store": [
+   "Keep the bag sealed in the fridge",
+   "Add a dry paper towel to opened bags",
+   "Mix with dressing only just before serving"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Raw slaw mix can be frozen, but it goes limp and watery. Use it only in cooked dishes like soups or stir-fries."
+  },
+  "opened": "Once opened, reseal the bag and use it soon because the shreds dry and sour quickly."
+ },
+ "bok_choy": {
+  "about": "Bok choy is a crisp, leafy cabbage that turns slimy and yellow as it ages, especially in the stalks.",
+  "signs": [
+   "Slimy or mushy stalks",
+   "Yellow or wilted leaves",
+   "Dark, wet spots",
+   "Sour or off smell"
+  ],
+  "store": [
+   "Keep it unwashed in a bag or container in the crisper drawer",
+   "Add a paper towel to soak up moisture",
+   "Wash and dry it right before cooking"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Blanch it briefly first, then freeze. It goes soft after thawing, so use it in soups, stir-fries and cooked dishes."
+  },
+  "opened": "Once cut, keep leftover pieces covered and use them soon."
+ },
+ "leeks": {
+  "about": "Leeks are firm, layered stalks that keep fairly well, but the outer layers dry out and soil can hide between the leaves.",
+  "signs": [
+   "Slimy or mushy outer layers",
+   "Yellow, dried or wilted tops",
+   "Dark, wet spots",
+   "Sour or off smell"
+  ],
+  "store": [
+   "Keep leeks unwashed in a bag in the crisper drawer",
+   "Do not trim them until you are ready to cook",
+   "Wash well between the layers before using"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Slice and blanch them briefly, then freeze. They soften, so use them in soups and cooked dishes."
+  },
+  "opened": "Once cut, wrap leftovers tightly in the fridge and use them soon."
+ },
+ "artichokes": {
+  "about": "Whole artichokes are tight, green flower buds that dry out and turn brown at the edges as they age.",
+  "signs": [
+   "Mold or dark, mushy spots",
+   "Leaves that are dry, brown or open widely",
+   "Sour or off smell",
+   "Slimy base or stem"
+  ],
+  "store": [
+   "Keep them in a bag in the crisper drawer",
+   "Do not wash them until you are ready to cook",
+   "Cook them fresh for the best flavor"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Hearts can be frozen after cooking, but they turn soft. Use them in cooked dishes like dips and pasta."
+  },
+  "opened": "Once cooked or cut, cover and chill leftovers and eat them soon."
+ },
+ "okra": {
+  "about": "Okra pods are tender and bruise easily, so they turn slimy and dark if they get wet or sit too long.",
+  "signs": [
+   "Dark, slimy or mushy pods",
+   "Brown spots that spread",
+   "Mold or white fuzz",
+   "Sour or off smell"
+  ],
+  "store": [
+   "Keep it dry in a paper bag in the fridge",
+   "Do not wash it until you are ready to cook",
+   "Avoid sealing it in a damp plastic bag"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Blanch it briefly, then cool and freeze. It stays good for cooked dishes like gumbo, though the texture is softer."
+  },
+  "opened": "Once cut, cook leftover pieces soon since moisture speeds up sliminess."
+ },
+ "root_vegetables": {
+  "about": "Parsnips and other root vegetables are firm and keep fairly well, but they soften and shrivel as they dry out.",
+  "signs": [
+   "Soft, rubbery or shriveled roots",
+   "Slimy or mushy spots",
+   "Mold or dark rotting patches",
+   "Sour or off smell"
+  ],
+  "store": [
+   "Keep them in the crisper drawer in a bag",
+   "Remove any green tops so they do not drain moisture",
+   "Do not wash them until you are ready to cook"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Peel, cut and blanch them briefly before freezing. They soften, so use them in cooked dishes like soups, mash and stews."
+  },
+  "opened": "Once cut, wrap the pieces tightly in the fridge and use them soon. Firm roots with a small spot of mold can be cut away with a wide margin, but discard soft or slimy ones."
+ },
+ "beets": {
+  "about": "Fresh beets are firm roots that keep well, but their leaves wilt fast and the roots can soften and shrivel with age.",
+  "signs": [
+   "Soft, rubbery or shriveled roots",
+   "Slimy or leaking patches",
+   "Mold or dark, wet spots",
+   "Sour or off smell"
+  ],
+  "store": [
+   "Cut off the leaves and keep the roots in the crisper drawer",
+   "Use the greens soon, since they spoil faster",
+   "Do not wash them until you are ready to cook"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Cook and peel them before freezing. They soften after thawing, so use them in cooked dishes or blended soups."
+  },
+  "opened": "Once cooked or cut, store them in a sealed container in the fridge and use them soon."
+ },
+ "radishes": {
+  "about": "Radishes are crisp and peppery at first, but they turn soft, hollow and rubbery as they lose moisture.",
+  "signs": [
+   "Soft, rubbery or wrinkled roots",
+   "Slimy or mushy spots",
+   "Mold or dark rot",
+   "Sour or off smell"
+  ],
+  "store": [
+   "Remove the leafy tops and keep roots in a container in the crisper",
+   "Add a damp paper towel to keep them crisp",
+   "Wash them just before eating"
+  ],
+  "freeze": {
+   "verdict": "no",
+   "text": "Not recommended. Raw radishes turn mushy and lose their crunch and bite after freezing."
+  },
+  "opened": "Once cut, keep slices covered in the fridge and eat them soon, since they dry out quickly."
+ },
+ "plantains": {
+  "about": "Plantains ripen from green and starchy to yellow and black and sweet, so how they look tells you how to use them.",
+  "signs": [
+   "Mold or white fuzz on the skin",
+   "Leaking, mushy or sour-smelling fruit",
+   "Fruit that is soft and fermenting",
+   "Insects or dark wet spots"
+  ],
+  "store": [
+   "Keep them on the counter to ripen",
+   "Move ripe plantains to the fridge to slow them down",
+   "Keep them away from other fruit that ripens quickly"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Peel and slice ripe plantains, then freeze them in a sealed bag. They soften, so use them in cooked dishes or smoothies."
+  },
+  "opened": "Once peeled or cooked, wrap leftovers tightly in the fridge and use them soon."
+ },
+ "coconut": {
+  "about": "A whole coconut keeps for a while with its shell intact, but the water and flesh spoil quickly once it is opened.",
+  "signs": [
+   "Sour, rancid or fermented smell",
+   "Mold or slimy patches on the flesh",
+   "Leaking or cracked shell",
+   "Pink, gray or off-colored flesh"
+  ],
+  "store": [
+   "Keep a whole coconut in a cool spot until you are ready to open it",
+   "Move opened coconut to a sealed container in the fridge",
+   "Keep the water chilled and covered"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Grated or sliced coconut meat freezes well in a sealed bag. The water can be frozen, too, and used in smoothies."
+  },
+  "opened": "Once opened, the flesh and water spoil quickly, so keep them covered and chilled."
+ },
+ "tropical_fruit": {
+  "about": "Papaya and other tropical fruits ripen on the counter and then soften quickly, so the window for eating them at their best is short.",
+  "signs": [
+   "Sour or fermented smell",
+   "Mushy, leaking or collapsing flesh",
+   "Mold or white fuzz on the skin",
+   "Large dark, wet spots"
+  ],
+  "store": [
+   "Ripen on the counter, then move to the fridge",
+   "Keep them away from other fruit while ripening",
+   "Store cut fruit in a sealed container in the fridge"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Peel and cut ripe fruit, then freeze in a sealed bag. It softens, so use it in smoothies and sauces."
+  },
+  "opened": "Once cut, keep it covered and chilled and use it soon."
+ },
+ "pomegranate": {
+  "about": "Whole pomegranates have a tough skin that keeps the seeds fresh for a good while, but seeds spoil quickly once removed.",
+  "signs": [
+   "Soft, leaking or moldy spots on the skin",
+   "Seeds that are brown, slimy or fermented",
+   "Sour or alcohol-like smell",
+   "Shriveled, light-feeling fruit"
+  ],
+  "store": [
+   "Keep whole fruit in the fridge or a cool place",
+   "Keep seeds in a sealed container in the fridge",
+   "Persimmons should ripen on the counter, then be chilled"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Freeze the seeds on a tray, then bag them. They keep their flavor and are best in smoothies, yogurt and cooked dishes."
+  },
+  "opened": "Once seeded or cut, store the seeds sealed and chilled and use them soon."
+ },
+ "cranberries": {
+  "about": "Fresh cranberries are firm, tart berries that keep well in the fridge, but they soften and get moldy if moisture builds up.",
+  "signs": [
+   "Soft, shriveled or mushy berries",
+   "Mold or white fuzz in the bag",
+   "Dark, wet spots",
+   "Sour or off smell"
+  ],
+  "store": [
+   "Keep them in the fridge in their bag",
+   "Sort out soft berries so they do not spoil the rest",
+   "Wash only just before using"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Freeze them whole in the bag. They stay good for sauces, baking and smoothies, though they soften after thawing."
+  },
+  "opened": "Once opened, reseal the bag and remove any soft berries before storing."
+ },
+ "bean_sprouts": {
+  "about": "Bean sprouts are tender and grow in warm, moist conditions, so they spoil fast and carry a higher risk when eaten raw.",
+  "signs": [
+   "Slimy, sticky or mushy sprouts",
+   "Brown or dark tips and roots",
+   "Sour or musty smell",
+   "Mold or water pooling in the bag"
+  ],
+  "store": [
+   "Keep them cold in the fridge in the original container",
+   "Add a dry paper towel to soak up moisture",
+   "Cook them well, especially for children, older adults and anyone pregnant"
+  ],
+  "freeze": {
+   "verdict": "no",
+   "text": "Not recommended. Sprouts turn limp and watery after freezing, and the texture is not good even in cooked dishes."
+  },
+  "opened": "Once opened, use them soon and keep them cold. Cooking them thoroughly lowers the risk."
+ },
+ "grapefruit": {
+  "about": "Grapefruit has a thick rind that protects the flesh for a good while, but it dries out and softens as it ages.",
+  "signs": [
+   "Soft, mushy or sunken spots on the rind",
+   "Mold or white fuzz",
+   "Sour, fermented smell",
+   "Dry, dull or leaking flesh when cut"
+  ],
+  "store": [
+   "Keep it in the fridge for the longest life",
+   "Store it loose in the crisper, not sealed in plastic",
+   "Keep cut halves covered and chilled"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Segments or juice can be frozen, but segments go soft. Use them in smoothies or cooked dishes."
+  },
+  "opened": "Once cut, keep it covered in the fridge and eat it soon."
+ },
+ "plums": {
+  "about": "Plums and apricots ripen on the counter and then soften quickly, so they go from firm to overripe in a short time.",
+  "signs": [
+   "Mold or white fuzz on the skin",
+   "Mushy, leaking or collapsing flesh",
+   "Sour, fermented smell",
+   "Large dark, wet spots"
+  ],
+  "store": [
+   "Ripen on the counter until slightly soft",
+   "Move ripe fruit to the fridge to slow it down",
+   "Keep it away from strongly ripening fruit"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Halve and pit them, then freeze in a sealed bag. They go soft, so use them in baking, sauces and smoothies."
+  },
+  "opened": "Once cut, keep it covered in the fridge and use it soon."
+ },
+ "guacamole": {
+  "about": "Packaged guacamole is mashed avocado that browns where air touches it, and it can spoil once it sits too long after opening.",
+  "signs": [
+   "Sour or fermented smell",
+   "Mold or fuzzy spots",
+   "Large dark or slimy patches through the guacamole",
+   "Watery liquid and a bubbly texture"
+  ],
+  "store": [
+   "Press plastic wrap right onto the surface to block air",
+   "Keep the lid tight and the tub cold",
+   "Use a clean spoon each time"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "It can be frozen, but it turns a bit watery and softer. Thaw in the fridge, stir well and use it as a spread or dip."
+  },
+  "opened": "Once opened, air browns the top and bacteria can build, so finish it soon."
+ },
+ "fresh_guacamole": {
+  "about": "Store-made guacamole has fresh avocado, onion and tomato with no heavy preservatives, so it browns and spoils faster than packaged guac.",
+  "signs": [
+   "Sour or fermented smell",
+   "Mold or fuzzy spots",
+   "Dark, slimy or watery patches",
+   "Bubbly or fizzy texture"
+  ],
+  "store": [
+   "Press plastic wrap right onto the surface",
+   "Keep it cold and the container tightly closed",
+   "Use a clean spoon each time"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "It can be frozen, but it turns watery and softer. Thaw in the fridge, stir well and use it as a spread rather than a chunky dip."
+  },
+  "opened": "Once opened, it browns and spoils quickly, so eat it soon."
+ },
+ "fennel": {
+  "about": "Fennel bulbs are crisp and mild, but they brown, soften and dry out as they age.",
+  "signs": [
+   "Slimy, mushy or brown bulb layers",
+   "Wilted, yellowed fronds",
+   "Mold or dark wet spots",
+   "Sour or off smell"
+  ],
+  "store": [
+   "Keep the bulb in a bag in the crisper drawer",
+   "Trim the fronds and use them like an herb",
+   "Wash it just before using"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Slice and blanch it briefly before freezing. It goes soft, so use it in soups and cooked dishes."
+  },
+  "opened": "Once cut, wrap leftovers tightly in the fridge and use them soon."
+ },
+ "figs": {
+  "about": "Fresh figs are very delicate and ripen fast, so they bruise, ooze and ferment in a short time.",
+  "signs": [
+   "Sour or fermented smell",
+   "Mold or white fuzz on the skin",
+   "Leaking, mushy or collapsing fruit",
+   "Dark, wet, sunken spots"
+  ],
+  "store": [
+   "Keep them in a single layer in the fridge",
+   "Keep them dry and do not wash until eating",
+   "Handle gently so they do not bruise"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Freeze whole or sliced figs on a tray, then bag them. They go soft, so use them in baking, jam and smoothies."
+  },
+  "opened": "Once cut, keep them covered and chilled and eat them soon."
+ },
+ "fresh_salsa": {
+  "about": "Fresh salsa and pico de gallo are raw chopped vegetables, so they release water and spoil faster than jarred salsa.",
+  "signs": [
+   "Sour or fermented smell",
+   "Mold or fuzzy spots",
+   "Bubbly, fizzy or very watery texture",
+   "Slimy or dull, brown vegetables"
+  ],
+  "store": [
+   "Keep the lid tight and the tub cold",
+   "Use a clean spoon each time",
+   "Do not leave it out for long when serving"
+  ],
+  "freeze": {
+   "verdict": "no",
+   "text": "Not recommended. Raw tomatoes, onions and peppers turn mushy and watery after thawing."
+  },
+  "opened": "Once opened, it loses quality and spoils quickly, so finish it soon."
+ },
+ "pesto": {
+  "about": "Basil pesto is a blend of herbs, oil, nuts and cheese, which keeps better than fresh herbs but darkens and spoils over time.",
+  "signs": [
+   "Mold or fuzzy spots",
+   "Sour, rancid or off smell",
+   "Fizzy, bubbly or separated texture",
+   "Dark brown or gray color throughout"
+  ],
+  "store": [
+   "Keep it in the fridge and tightly sealed",
+   "Cover the surface with a thin layer of oil",
+   "Use a clean spoon each time"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Freezes well in ice cube trays, then bagged. Stir cubes into pasta, soups or sauces straight from frozen."
+  },
+  "opened": "Once opened, air darkens the surface and bacteria can build, so keep the jar tightly sealed."
+ },
+ "fresh_pasta": {
+  "about": "Fresh pasta and filled ravioli are soft and moist, so they spoil much faster than dried pasta, especially with cheese or meat fillings.",
+  "signs": [
+   "Slimy or sticky pasta",
+   "Sour or off smell",
+   "Gray, green or fuzzy mold spots",
+   "Puffed or leaking package"
+  ],
+  "store": [
+   "Keep it in its sealed package in the fridge",
+   "Reseal or wrap opened pasta tightly",
+   "Keep it away from raw meat"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Freezes well in its sealed pack or in a freezer bag. Cook straight from frozen without thawing."
+  },
+  "opened": "Once opened, moisture and air speed up spoilage, so reseal it and use it soon."
+ },
+ "fresh_noodles": {
+  "about": "Fresh noodles and wrappers are soft, moist doughs that dry out, crack or go slimy faster than dried products.",
+  "signs": [
+   "Slimy, sticky or mushy noodles",
+   "Sour or off smell",
+   "Mold or fuzzy spots",
+   "Dry, cracked or hard wrappers"
+  ],
+  "store": [
+   "Keep them sealed in the package in the fridge",
+   "Reseal tightly after opening",
+   "Keep wrappers covered with a damp cloth while you work"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Freezes well in a sealed bag. Thaw wrappers in the fridge, and cook noodles from frozen."
+  },
+  "opened": "Once opened, they dry out quickly, so reseal them tightly."
+ },
+ "refrigerated_dough": {
+  "about": "Canned or tubed dough is kept cold and proofs slowly, so it can swell, sour and burst the package if it sits too long.",
+  "signs": [
+   "Package that is bulging or already burst open",
+   "Sour or yeasty off smell",
+   "Gray, dark or slimy dough",
+   "Mold or dry, crusty patches"
+  ],
+  "store": [
+   "Keep it in the coldest part of the fridge, not the door",
+   "Do not squeeze or drop the can",
+   "Use it before the date on the package"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Many doughs can be frozen, but the texture and rise may be a little weaker. Thaw in the fridge and bake as directed."
+  },
+  "opened": "Once opened, cook it soon, since the dough dries out and does not reseal well."
+ },
+ "pizza_dough": {
+  "about": "Fresh pizza dough is alive with yeast, so it keeps rising in the fridge and can turn sour or gray if it sits too long.",
+  "signs": [
+   "Sour, alcohol-like or off smell",
+   "Gray, dark or slimy dough",
+   "Mold or dry, crusty patches",
+   "Bag that is puffed up and leaking"
+  ],
+  "store": [
+   "Keep it in the fridge in a lightly oiled sealed bag",
+   "Leave room in the bag for it to expand",
+   "Bring it to room temperature briefly before shaping"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Freezes well in a lightly oiled bag. Thaw it in the fridge overnight before shaping."
+  },
+  "opened": "Once opened, wrap leftover dough tightly and use it soon."
+ },
+ "fresh_soup": {
+  "about": "Fresh refrigerated soup has no canning to protect it, so it spoils like any cooked leftover, especially with cream or meat.",
+  "signs": [
+   "Sour or off smell",
+   "Fizzy or bubbly look",
+   "Mold on the surface",
+   "Slimy texture or separated, curdled cream"
+  ],
+  "store": [
+   "Keep it in the fridge in a sealed container",
+   "Cool leftovers quickly in shallow containers",
+   "Reheat until steaming hot all the way through"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Most soups freeze well, but cream and dairy soups may separate and potatoes turn grainy. Thaw in the fridge and stir well while heating."
+  },
+  "opened": "Once opened, bacteria can grow, so reseal it and use it soon."
+ },
+ "fresh_sauce": {
+  "about": "Fresh refrigerated pasta sauce has little preservative, so it spoils faster than jarred sauce, especially cream-based ones.",
+  "signs": [
+   "Mold or fuzzy spots",
+   "Sour or off smell",
+   "Fizzy, bubbly or swollen container",
+   "Curdled or separated texture"
+  ],
+  "store": [
+   "Keep it in the fridge and tightly sealed",
+   "Use a clean spoon each time",
+   "Move it to a glass jar once opened if the tub is damaged"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Tomato sauces freeze well in portions. Cream sauces can separate, so stir well or whisk while reheating gently."
+  },
+  "opened": "Once opened, use it soon and keep the lid tight."
+ },
+ "herb_paste": {
+  "about": "Herb and ginger pastes are concentrated tubes that last longer than fresh herbs, but they still dull and spoil once opened.",
+  "signs": [
+   "Mold or fuzzy spots near the cap",
+   "Sour or off smell",
+   "Dull brown or dark color",
+   "Fizzy, separated or swollen tube"
+  ],
+  "store": [
+   "Keep the tube in the fridge with the cap tight",
+   "Wipe the nozzle clean after each use",
+   "Squeeze out the air before closing"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Most pastes can be frozen in small portions or ice cube trays. Stir them into cooked dishes straight from frozen."
+  },
+  "opened": "Once opened, keep it in the fridge and use it soon, since flavor fades and it can spoil."
+ },
+ "minced_garlic": {
+  "about": "Jarred minced garlic is chopped garlic in water or oil, and garlic in oil is a known botulism risk if not kept cold.",
+  "signs": [
+   "Bulging lid or a jar that hisses when opened",
+   "Sour, off or rotten smell",
+   "Mold or fuzzy spots",
+   "Cloudy or slimy liquid"
+  ],
+  "store": [
+   "Keep it in the fridge at all times after opening",
+   "Use a clean spoon each time",
+   "Never leave garlic in oil out at room temperature",
+   "Garlic can turn blue or green from a harmless reaction; that alone is not a sign of spoilage"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Minced garlic can be frozen in small portions or ice cube trays. Use it from frozen in cooked dishes."
+  },
+  "opened": "Once opened, keep the jar in the fridge and use it soon. Homemade garlic in oil is riskier than store-bought jars: keep it in the fridge, use it quickly or freeze it, and never keep it at room temperature."
+ },
+ "peeled_garlic": {
+  "about": "Peeled garlic cloves lose their protective skin, so they dry out, sprout and spoil faster than whole bulbs.",
+  "signs": [
+   "Soft, slimy or mushy cloves",
+   "Brown, yellow or blue-green spots",
+   "Mold or fuzzy patches",
+   "Sour or off smell"
+  ],
+  "store": [
+   "Keep them in a sealed container in the fridge",
+   "Use a clean spoon or hands each time",
+   "Do not store them in oil at room temperature"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Freeze whole or chopped cloves in a sealed bag. They soften, so use them in cooked dishes."
+  },
+  "opened": "Once opened, keep the container sealed and cold and use the cloves soon."
+ },
+ "kimchi": {
+  "about": "Kimchi is fermented cabbage that keeps developing sour, tangy flavor in the fridge, which is normal and not a sign of spoilage.",
+  "signs": [
+   "Fuzzy mold on the surface",
+   "Slimy, mushy cabbage",
+   "Rotten or putrid smell, not just sour",
+   "Bulging jar or spurting liquid"
+  ],
+  "store": [
+   "Keep it in the fridge in a tightly closed jar",
+   "Keep the cabbage pressed under the brine",
+   "Use a clean utensil each time"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Kimchi can be frozen, but the cabbage turns soft. Use it in cooked dishes like fried rice, stew and pancakes."
+  },
+  "opened": "Once opened, it keeps fermenting and getting more sour, so keep it cold and tightly closed."
+ }
+}

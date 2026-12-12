@@ -1,0 +1,1389 @@
+{
+ "milk": {
+  "about": "Milk is perishable and turns sour as bacteria grow, even in a cold fridge; plant milks follow the same rule once opened.",
+  "signs": [
+   "Sour or off smell",
+   "Lumpy, curdled or stringy texture",
+   "Yellowish color or slimy feel",
+   "Carton bulging or leaking"
+  ],
+  "store": [
+   "Keep it on a main shelf at the back, not in the door where it warms up",
+   "Close the cap tightly right after pouring",
+   "Never pour unused milk back into the carton"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Cow's milk can be frozen, but it may separate and look grainy when thawed. Leave room in the container for expansion, thaw in the fridge, shake well, and use it for cooking or baking rather than drinking."
+  },
+  "opened": "Once opened, milk spoils faster, so use it sooner than an unopened carton and check the date on the label."
+ },
+ "heavy_cream": {
+  "about": "Heavy cream has a high fat content, but it still sours, thickens and separates as it ages. Light cream and similar blends spoil in the same way.",
+  "signs": [
+   "Sour smell",
+   "Clumps or a thick, chunky texture that will not stir smooth",
+   "Yellow tint or mold on the surface",
+   "Carton swollen"
+  ],
+  "store": [
+   "Store on a main shelf, not in the door",
+   "Keep the carton sealed and wipe the rim after pouring",
+   "Shake or stir gently before use, since some separation is normal"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Cream can be frozen, but the fat separates and it will not whip well afterward. Thaw it in the fridge and stir it into soups, sauces or baking."
+  },
+  "opened": "After opening, cream goes off faster, so use it up within the label guidance and keep the cap tight."
+ },
+ "sour_cream": {
+  "about": "Sour cream is already cultured, so it keeps fairly well, but it gets watery and sharp as it ages and mold can grow on the surface.",
+  "signs": [
+   "Mold of any color, including pink or orange spots",
+   "Very sharp, yeasty or rotten smell",
+   "Large pools of watery liquid with a slimy look",
+   "Bulging tub or lid"
+  ],
+  "store": [
+   "Always use a clean spoon so you do not add bacteria",
+   "Press the lid on firmly, or flip the sealed tub upside down so air stays out",
+   "Keep it at the back of the fridge, not in the door"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Sour cream can be frozen but turns grainy and watery when thawed. It is fine stirred into soups, casseroles or baking, but not as a topping or dip."
+  },
+  "opened": "A little clear liquid on top is normal, but once opened it needs a clean spoon and a tight lid, and it should be used sooner."
+ },
+ "yogurt": {
+  "about": "Plain yogurt is cultured milk, so it stays tangy for a while, but mold and a sour, fizzy taste can show up as it ages.",
+  "signs": [
+   "Any mold, even a small spot, so throw out the whole tub",
+   "Fizzy or bubbly look and a swollen lid",
+   "Strong sour or yeasty smell",
+   "Pink or gray patches"
+  ],
+  "store": [
+   "Keep the lid on tight and stored at the back of the fridge",
+   "Use a clean spoon every time",
+   "Stir in the watery liquid on top rather than pouring it off, unless it looks off"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Yogurt can be frozen safely but turns grainy and separates when thawed. It works well in smoothies, baking or marinades, or frozen as a snack."
+  },
+  "opened": "Once opened, it picks up bacteria from spoons and the air, so close it tightly and finish it sooner."
+ },
+ "feta": {
+  "about": "Feta is a soft, brined cheese, so it spoils faster than hard cheese and should be treated with care, especially if made with raw milk.",
+  "signs": [
+   "Any mold, since this is a soft cheese and it should be thrown out",
+   "Sour, sharp or rotten smell beyond its usual tang",
+   "Slimy or very mushy surface",
+   "Cloudy or foul-smelling brine"
+  ],
+  "store": [
+   "Keep block feta submerged in its brine and the container closed",
+   "If you used up the brine, make a light salt water to cover it",
+   "Use clean utensils and keep it away from raw meat"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Feta can be frozen but turns crumbly and dry when thawed. Use it in cooking, baking or crumbled over hot dishes rather than as a fresh topping."
+  },
+  "opened": "Once opened, the cheese is exposed to air and bacteria, so keep it in brine and use it soon."
+ },
+ "cheddar": {
+  "about": "Hard and semi-hard cheeses like cheddar keep well in the fridge, but dry out, sweat or grow mold if they are not wrapped properly.",
+  "signs": [
+   "Mold on shredded, sliced or crumbled cheese means throw it out",
+   "Sour, ammonia-like or rancid smell",
+   "Slimy, sticky surface",
+   "Very dry, cracked or hard texture"
+  ],
+  "store": [
+   "Wrap the block in wax or parchment paper, then loosely in a bag, so it can breathe",
+   "Keep it in the cheese or crisper drawer, away from strong smells",
+   "Cut off only what you need and re-wrap it with clean hands"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Hard cheese freezes safely but can turn crumbly. It is best grated or shredded before freezing, then used in cooking, sauces or melting."
+  },
+  "opened": "Hard cheese with surface mold on a solid block can be saved by cutting well past the spot, and keeping the knife out of the mold. Shredded or sliced cheese should be thrown out."
+ },
+ "parmesan": {
+  "about": "Parmesan is a very hard, aged cheese that keeps well, but it dries out and can grow surface mold if left unwrapped.",
+  "signs": [
+   "Mold on grated or shredded cheese means throw it out",
+   "Sour, rancid or ammonia smell",
+   "Slimy or sticky patches",
+   "Very dry, chalky rind or crumbly bits with a stale smell"
+  ],
+  "store": [
+   "Wrap wedges in parchment or wax paper, then in a loose bag",
+   "Keep grated parmesan sealed and away from moisture",
+   "Save the rind to flavor soups and sauces"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Parmesan freezes well, especially grated or in chunks. Wrap it tightly, thaw in the fridge, and use it in cooking or grating over hot food."
+  },
+  "opened": "A solid wedge with a small mold spot can have it cut away with a wide margin around it, but grated parmesan with mold should go in the trash."
+ },
+ "butter": {
+  "about": "Butter is mostly fat, so it keeps well, but it can turn rancid over time and absorbs smells from other foods in the fridge.",
+  "signs": [
+   "Rancid, sour or cheesy smell",
+   "Dark yellow, streaky or discolored outside layer",
+   "Mold or fuzzy spots",
+   "Off, soapy taste is a sign to stop, but do not taste to check"
+  ],
+  "store": [
+   "Keep it wrapped in its foil or paper, or in a covered dish",
+   "Store away from onions, fish and other strong-smelling foods",
+   "Keep the extra sticks in the back, and only a small amount in the door butter dish"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Butter freezes very well. Keep it in its wrapper plus a freezer bag, and thaw it in the fridge before using."
+  },
+  "opened": "Once opened, wrap it tightly again to keep out air and fridge odors."
+ },
+ "eggs": {
+  "about": "Fresh eggs keep well in the fridge, but they can carry bacteria, so how you store and cook them matters as much as how old they are.",
+  "signs": [
+   "Cracked or slimy shell",
+   "Sulfur or rotten smell when cracked",
+   "Pink, green or iridescent sheen in the egg",
+   "Egg floats upright or at the top of a bowl of water"
+  ],
+  "store": [
+   "Keep them in the carton on a main shelf, not in the door",
+   "Do not wash them before storing",
+   "Keep them away from raw meat and strong-smelling foods"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Do not freeze eggs in the shell. Crack them, beat the yolk and white together, and freeze in a sealed container; use them thawed in cooked dishes or baking."
+  },
+  "opened": "Once cracked, use the egg right away, and always cook eggs until the yolk and white are firm."
+ },
+ "cream_cheese": {
+  "about": "Cream cheese is a soft, spreadable cheese. It holds up better than many soft cheeses, but mold and sour smells appear as it ages.",
+  "signs": [
+   "Mold of any color, so throw out the whole tub or block",
+   "Sour, sharp or yeasty smell",
+   "Watery, slimy or curdled texture",
+   "Yellow or dry, hardened edges"
+  ],
+  "store": [
+   "Keep the foil or lid tightly sealed after each use",
+   "Always use a clean knife so crumbs and bacteria stay out",
+   "Store it at the back of the fridge, not in the door"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Cream cheese can be frozen but turns crumbly and grainy once thawed. Use it in baking, casseroles, soups and sauces, not for spreading."
+  },
+  "opened": "After opening, it spoils faster, so reseal it well and use it up sooner. Flavored and whipped types follow the same rule."
+ },
+ "mozzarella": {
+  "about": "Fresh mozzarella and burrata are soft, moist cheeses that spoil quickly, while low-moisture mozzarella and string cheese keep longer.",
+  "signs": [
+   "Any mold, since this is a soft cheese, so throw it out",
+   "Sour or sharp smell and a slimy surface",
+   "Cloudy, sour-smelling brine",
+   "Yellowing or a rubbery, sticky feel"
+  ],
+  "store": [
+   "Keep fresh balls in their liquid in a closed container",
+   "Keep shredded mozzarella in its sealed bag, pressed flat to push out air",
+   "Use clean hands or utensils each time you take some out"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Low-moisture and shredded mozzarella freeze well and melt nicely. Fresh mozzarella and burrata turn watery and crumbly, so use them cooked, not fresh."
+  },
+  "opened": "Once opened, fresh mozzarella should be used quickly and kept covered in its brine."
+ },
+ "cottage_cheese": {
+  "about": "Cottage cheese is a fresh, wet cheese with a short life, and ricotta behaves the same way, turning sour and watery as it ages.",
+  "signs": [
+   "Sour or yeasty smell",
+   "Mold or pink or yellow spots",
+   "Slimy or very watery texture",
+   "Swollen lid or tub"
+  ],
+  "store": [
+   "Store it upside down in the fridge to help keep air out, with the lid on tight",
+   "Use a clean spoon every time",
+   "Keep it at the back, not in the door"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "It is safe to freeze but the curds go watery and mushy. Use thawed cottage cheese or ricotta in baked dishes, lasagna or blended into sauces."
+  },
+  "opened": "Once opened, it goes off quickly because it is so moist, so reseal it well and use it up soon."
+ },
+ "tofu": {
+  "about": "Tofu is a fresh soy product that stays fine while sealed, but it sours quickly once opened and left in the fridge.",
+  "signs": [
+   "Sour or off smell",
+   "Slimy or sticky surface",
+   "Pink, gray or green spots",
+   "Cloudy, sour-smelling water in the pack"
+  ],
+  "store": [
+   "Once opened, put leftover tofu in a clean container and cover it with fresh water",
+   "Change the water often",
+   "Keep unopened packs sealed and cold"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Tofu freezes well but turns chewier and spongier once thawed. Press out the water, and it soaks up marinades and holds its shape in stir-fries."
+  },
+  "opened": "Once opened, store it in fresh water in a sealed container and use it soon."
+ },
+ "hummus": {
+  "about": "Hummus is made from cooked chickpeas and oil, so it spoils once opened, with sour smells, mold and a watery look.",
+  "signs": [
+   "Sour or fermented smell",
+   "Mold, or pink and gray spots",
+   "Watery, bubbly or fizzy look",
+   "Swollen tub or lid"
+  ],
+  "store": [
+   "Use a clean spoon each time and keep the lid tight",
+   "A thin layer of olive oil on top helps keep air out",
+   "Keep it at the back of the fridge"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Hummus can be frozen, but the texture can turn a little grainy. Thaw it in the fridge and stir in a bit of olive oil or lemon to smooth it out."
+  },
+  "opened": "Once opened, it spoils faster than an unopened tub, so finish it sooner and avoid double-dipping."
+ },
+ "spinach": {
+  "about": "Baby spinach is tender and wilts quickly, and trapped moisture in the bag can turn leaves slimy within days.",
+  "signs": [
+   "Slimy, wet or mushy leaves",
+   "Dark, yellow or see-through patches",
+   "Sour or musty smell",
+   "Any mold in the bag"
+  ],
+  "store": [
+   "Keep it in the crisper, dry, with a paper towel in the bag or box to soak up moisture",
+   "Do not wash it until you are ready to use it",
+   "Pull out any wilted leaves right away so they do not spoil the rest"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Spinach freezes well for cooking. It goes limp when thawed, so use it in smoothies, soups, pasta or eggs, not in salads."
+  },
+  "opened": "Once the bag is opened, the leaves age faster, so use them sooner and keep them dry."
+ },
+ "lettuce": {
+  "about": "Romaine and other lettuces are crisp when fresh, but go limp, brown and slimy as they age, especially if wet.",
+  "signs": [
+   "Slimy or mushy leaves",
+   "Brown, black or see-through edges",
+   "Sour or rotten smell",
+   "Wilted, limp leaves that will not crisp in cold water"
+  ],
+  "store": [
+   "Wrap it in a paper towel and keep it in a loose bag in the crisper",
+   "Keep it dry and away from ripening fruit like apples and bananas",
+   "Wash and dry it well only when ready to use it"
+  ],
+  "freeze": {
+   "verdict": "no",
+   "text": "Lettuce is mostly water, so it turns to mush when frozen and thawed. Use it fresh, or cook limp leaves into soups."
+  },
+  "opened": "Pre-cut or bagged lettuce spoils quicker once opened, so keep it dry and use it soon."
+ },
+ "dill": {
+  "about": "Fresh dill is a delicate herb with feathery fronds that wilt, yellow and turn slimy quickly.",
+  "signs": [
+   "Slimy or wet fronds",
+   "Yellow, brown or blackened leaves",
+   "Musty or sour smell",
+   "Limp, dried-out stems"
+  ],
+  "store": [
+   "Stand the stems in a jar of water in the fridge, loosely covered with a bag",
+   "Or wrap it in a damp paper towel inside a container",
+   "Keep it away from the coldest back wall so it does not freeze"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Dill freezes well. Chop it and freeze it in oil in an ice tray, or in a bag; it loses crispness, so use it in cooking and sauces."
+  },
+  "opened": "Once cut from its pack, use it sooner and keep the cut ends fresh."
+ },
+ "parsley": {
+  "about": "Parsley, mint and other leafy herbs wilt and blacken in the fridge, while woody herbs like rosemary and thyme hold up longer.",
+  "signs": [
+   "Slimy, black or mushy leaves",
+   "Yellow or brown, limp stems",
+   "Musty or sour smell",
+   "Visible mold"
+  ],
+  "store": [
+   "Stand tender herbs like parsley and mint in a jar of water, loosely covered",
+   "Wrap woody herbs like rosemary and thyme in a barely damp paper towel in a bag",
+   "Keep them dry on the leaves and trim stems now and then"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Herbs freeze well for cooking. Chop them and freeze in oil or water in an ice tray; they lose crunch but keep flavor in soups, sauces and stews."
+  },
+  "opened": "Once the wrapper is open, they dry out or rot faster, so use them soon."
+ },
+ "cilantro": {
+  "about": "Cilantro is a tender herb that wilts and turns slimy fast, especially when leaves are damp.",
+  "signs": [
+   "Slimy, dark or mushy leaves",
+   "Yellow or brown, limp stems",
+   "Strong sour or musty smell",
+   "Mold or a wet, rotting bunch"
+  ],
+  "store": [
+   "Trim the stems and stand the bunch in a jar of water in the fridge",
+   "Cover loosely with a bag and change the water now and then",
+   "Wash it only when ready to use it"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Cilantro freezes well. Chop it into ice trays with oil or water; it will be soft when thawed, so use it in cooking, salsas and sauces."
+  },
+  "opened": "Once the band is off, it wilts faster, so keep it in water and use it soon."
+ },
+ "basil": {
+  "about": "Basil is a tender herb that bruises and turns black in the cold, so it lives better on the counter than in the fridge.",
+  "signs": [
+   "Black or dark brown spots on leaves",
+   "Slimy, wet or mushy leaves",
+   "Sour or rotten smell",
+   "Drooping, limp stems"
+  ],
+  "store": [
+   "Keep it on the counter with the stems in a glass of water, like flowers",
+   "Keep it out of direct hot sun and away from the fridge cold",
+   "Pick leaves as you need them and change the water often"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Basil freezes well. Blend it into pesto or chop it into oil in an ice tray; frozen leaves turn dark and soft, so they suit cooking only."
+  },
+  "opened": "Once cut or picked, leaves wilt quickly, so use them within a short time."
+ },
+ "tomato": {
+  "about": "Tomatoes ripen on the counter and soften quickly; cold storage can make them mealy and dull the flavor.",
+  "signs": [
+   "Mold, especially around the stem",
+   "Leaking juice, deep wrinkles or collapsed skin",
+   "Sour, fermented smell",
+   "Very soft, mushy flesh"
+  ],
+  "store": [
+   "Keep unripe or just-ripe tomatoes on the counter, stem side down, away from direct sun",
+   "Move them to the fridge only once fully ripe, to slow spoilage",
+   "Do not stack them, and keep them apart from bananas and other ethylene producers"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Tomatoes can be frozen whole or chopped, but they turn soft and watery. Use them in sauces, soups and stews, not in salads."
+  },
+  "opened": "Once cut, cover the cut side and store in the fridge, and use it soon."
+ },
+ "cucumber": {
+  "about": "Cucumbers are mostly water, so they turn soft, slimy and bitter when stored too long or too cold.",
+  "signs": [
+   "Soft, mushy or sunken spots",
+   "Slimy skin",
+   "Mold, or a sour smell",
+   "Wrinkled, shriveled skin with a yellow tinge"
+  ],
+  "store": [
+   "Keep them in the crisper drawer, away from the coldest back wall",
+   "Wrap in a paper towel or keep the plastic wrap on",
+   "Store away from ripening fruit like bananas and tomatoes"
+  ],
+  "freeze": {
+   "verdict": "no",
+   "text": "Cucumbers are mostly water and turn to mush after freezing. Quick-pickle them or blend them into cold soups instead."
+  },
+  "opened": "Once cut, wrap the open end and use it soon, since cut cucumber gets slimy fast."
+ },
+ "zucchini": {
+  "about": "Zucchini and other summer squash are tender and soft-skinned, so they spoil faster than winter squash.",
+  "signs": [
+   "Soft, mushy or sunken spots",
+   "Slimy skin or wet patches",
+   "Mold, especially at the ends",
+   "Wrinkled, dull skin and a sour smell"
+  ],
+  "store": [
+   "Keep it unwashed in a loose bag in the crisper drawer",
+   "Do not store it near ripening fruit",
+   "Wash it just before you use it"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Zucchini freezes best grated or sliced and blanched, but it goes soft when thawed. Use it in baking, soups, sauces and casseroles."
+  },
+  "opened": "Once cut, wrap the open end well and use it soon."
+ },
+ "eggplant": {
+  "about": "Eggplant is delicate and bruises easily, and it spoils fast once the skin wrinkles or goes soft.",
+  "signs": [
+   "Wrinkled, shriveled or soft skin",
+   "Dark, sunken or mushy spots",
+   "Brown, slimy or watery flesh when cut",
+   "Mold near the stem"
+  ],
+  "store": [
+   "Keep it in the crisper drawer or a cool spot, not wrapped tight",
+   "Handle it gently, as bruises spoil quickly",
+   "Use it soon after buying for best results"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Eggplant freezes best cooked, since raw slices turn mushy and brown. Roast or grill it first, then freeze for later use in dips, sauces and bakes."
+  },
+  "opened": "Once cut, the flesh browns fast, so cook it soon or cover and chill it."
+ },
+ "bell_pepper": {
+  "about": "Bell peppers stay crisp for a good while, but wrinkle, soften and turn slimy when they begin to go bad.",
+  "signs": [
+   "Soft, sunken or slimy spots",
+   "Wrinkled, shriveled skin",
+   "Mold, often near the stem",
+   "Sour or rotten smell"
+  ],
+  "store": [
+   "Keep them unwashed in the crisper drawer",
+   "Store them dry and do not seal in a wet bag",
+   "Keep cut peppers in a covered container"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Peppers freeze well sliced or diced, no blanching needed. They turn soft when thawed, so use them in cooked dishes like fajitas, soups and stews."
+  },
+  "opened": "Once cut, cover and chill the pieces and use them soon."
+ },
+ "carrot": {
+  "about": "Carrots keep for a long time, but they go bendy and dry, and can turn slimy if stored wet.",
+  "signs": [
+   "Slimy or mushy texture",
+   "Black, soft or moldy spots",
+   "White, dry film that is hard and peels away (just dry, often fine to peel)",
+   "Sour or musty smell"
+  ],
+  "store": [
+   "Trim any green tops and store in the crisper drawer",
+   "Store them dry in a bag, or peeled carrots fully covered in water in a sealed container, changing the water often",
+   "Keep them away from apples and other ripening fruit, which can make them bitter"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Carrots freeze well if blanched first, though they go soft when thawed. Use them in soups, stews and stir-fries."
+  },
+  "opened": "Peeled or baby carrots in an open bag should be kept dry or in fresh water and used sooner."
+ },
+ "broccoli": {
+  "about": "Broccoli yellows and softens as it ages, which signals it is past its best, and it can turn slimy if stored wet.",
+  "signs": [
+   "Yellow florets",
+   "Soft, mushy or slimy stems",
+   "Black or moldy spots",
+   "Strong sulfur or rotten smell"
+  ],
+  "store": [
+   "Keep it unwashed in a loose bag in the crisper drawer",
+   "Do not seal it in an airtight bag, which traps moisture",
+   "Wash it just before cooking"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Broccoli freezes well after blanching. It goes soft when thawed, so use it in cooked dishes like soups, stir-fries and casseroles."
+  },
+  "opened": "Once cut into florets, it dries out and spoils faster, so use it sooner."
+ },
+ "avocado": {
+  "about": "Avocados ripen on the counter in a few days, then go from perfect to brown and stringy quickly.",
+  "signs": [
+   "Very mushy, caved-in flesh when pressed",
+   "Dark brown or black, stringy flesh inside",
+   "Sour or fermented smell",
+   "Mold on the skin or flesh"
+  ],
+  "store": [
+   "Ripen hard avocados on the counter, in a paper bag to speed it up",
+   "Once ripe, move them to the fridge to slow it down",
+   "Store cut avocado with the pit, covered tightly, and brush with lemon or lime juice"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Avocado freezes best mashed with a little lemon or lime juice. It turns soft and watery, so use it in guacamole, smoothies and spreads."
+  },
+  "opened": "Cut avocado browns on the surface. Scrape off thin brown layers only if the rest looks and smells fine, and throw it out if slimy or sour."
+ },
+ "lemon": {
+  "about": "Lemons last a good while, but dry out, harden and eventually grow mold, especially if they sit on the counter for long.",
+  "signs": [
+   "Soft, mushy or sunken spots",
+   "Mold, white or green",
+   "Hard, shriveled, dried-out skin",
+   "Sour or fermented smell"
+  ],
+  "store": [
+   "Keep them in the crisper drawer in a loose bag for longest life",
+   "Store them dry and do not stack them in a damp bowl",
+   "Wrap cut halves tightly and keep them cut side down"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Lemons freeze well as juice in ice trays, or as slices or zest. Whole frozen lemons turn soft, so use them for juice and zest."
+  },
+  "opened": "Once cut, cover and chill it, and use it soon."
+ },
+ "lime": {
+  "about": "Limes keep well for a while but turn hard, dull and brown if they dry out, and can grow mold if stored damp.",
+  "signs": [
+   "Soft, mushy or sunken spots",
+   "Mold, white or green",
+   "Hard, shriveled skin with little juice",
+   "Sour or fermented smell"
+  ],
+  "store": [
+   "Keep them in the crisper drawer in a loose bag",
+   "Keep them dry and out of direct sun",
+   "Wrap cut halves tightly and chill them cut side down"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Limes freeze well as juice in ice cubes, or as zest or wedges. Use frozen pieces in drinks and cooking."
+  },
+  "opened": "Once cut, cover and chill it, and use it soon."
+ },
+ "orange": {
+  "about": "Oranges and similar citrus keep for a while, but dry out, soften and eventually grow mold.",
+  "signs": [
+   "Soft, mushy or sunken spots",
+   "White, blue or green mold",
+   "Very dry, hard or shriveled skin",
+   "Sour or fermented smell"
+  ],
+  "store": [
+   "Keep them in the crisper drawer for longest life, or on the counter if you will eat them soon",
+   "Store them dry and unwrapped in a loose bag",
+   "Do not let them touch moldy fruit, since mold spreads"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Orange juice and zest freeze well. Whole segments turn mushy when thawed, so use them in smoothies and baking."
+  },
+  "opened": "Once peeled or cut, cover and chill it, and eat it soon."
+ },
+ "apple": {
+  "about": "Apples keep well in the cold, but they turn soft, mealy and wrinkly over time and give off gas that ripens other produce.",
+  "signs": [
+   "Soft, mushy or brown spots",
+   "Mold, often near the stem",
+   "Wrinkled, leaking skin",
+   "Fermented or sour smell"
+  ],
+  "store": [
+   "Keep them in the crisper drawer, away from other produce, since they speed up ripening",
+   "Do not store a bruised apple with good ones",
+   "Keep them dry and loosely bagged"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Apples freeze well sliced, but go soft when thawed. Use them in pies, crisps, sauces and smoothies."
+  },
+  "opened": "Cut apple browns quickly. Brown flesh alone is not a safety problem, but throw it out if it is slimy, moldy or smells off."
+ },
+ "banana": {
+  "about": "Bananas ripen fast on the counter, going from green to yellow to spotted to mushy within a short time.",
+  "signs": [
+   "Leaking or mushy skin and flesh",
+   "Fermented, boozy or sour smell",
+   "Mold on the stem or skin",
+   "Slimy flesh inside (black skin alone just means very ripe)"
+  ],
+  "store": [
+   "Keep them on the counter away from other fruit, since they release ripening gas",
+   "Separate the bananas to slow ripening, and wrap the stems",
+   "Move ripe bananas to the fridge; the skin darkens but the flesh stays fine for a bit"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Bananas freeze very well peeled and sliced or whole. They go soft when thawed, so use them for smoothies, banana bread and baking."
+  },
+  "opened": "Once peeled, they brown quickly, so eat them soon."
+ },
+ "strawberries": {
+  "about": "Strawberries and other soft berries are delicate and can go moldy within a few days, since a bad berry spreads quickly.",
+  "signs": [
+   "White, gray or fuzzy mold",
+   "Mushy, leaking or collapsed berries",
+   "Sour or fermented smell",
+   "Dark, wet or slimy spots"
+  ],
+  "store": [
+   "Keep them dry and unwashed in the fridge, in a container lined with a paper towel",
+   "Pull out moldy or soft berries right away",
+   "Wash them only just before eating"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Berries freeze well, spread on a tray first and then bagged. They turn soft when thawed, so use them in smoothies, baking and sauces."
+  },
+  "opened": "Once washed or cut, they spoil faster, so eat them soon."
+ },
+ "mushrooms": {
+  "about": "Mushrooms are mostly water and turn slimy, dark and wrinkled quickly, especially when sealed in plastic.",
+  "signs": [
+   "Slimy, sticky surface",
+   "Dark, wet or mushy spots",
+   "Strong sour or ammonia smell",
+   "Visible mold"
+  ],
+  "store": [
+   "Keep them in a paper bag or the original packaging with the wrap loosened",
+   "Do not wash until ready to cook",
+   "Keep them in the main part of the fridge, not sealed in a wet bag"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Mushrooms freeze best cooked, such as sauteed. Raw frozen mushrooms go mushy, so use frozen ones in soups, sauces and stews."
+  },
+  "opened": "Once the pack is opened, they dry out or turn slimy faster, so use them soon."
+ },
+ "onion": {
+  "about": "Onions and shallots keep well when stored dry and cool, but they sprout, soften and rot if they get damp or warm.",
+  "signs": [
+   "Soft, mushy or wet spots",
+   "Mold, black powder or fuzzy growth",
+   "Sour or rotten smell",
+   "Leaking liquid or slimy layers"
+  ],
+  "store": [
+   "Keep them in a cool, dark, dry place with airflow, such as a basket or mesh bag",
+   "Keep them away from potatoes, which can make both spoil faster",
+   "Do not store them in sealed plastic"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Onions freeze well chopped, but turn soft when thawed. Use them in cooked dishes like soups, stews and sauces."
+  },
+  "opened": "Once cut, wrap the rest tightly in the fridge and use it soon. Sprouting alone is fine if the onion is firm."
+ },
+ "red_onion": {
+  "about": "Red onions are milder and a bit juicier than yellow onions, which can make them soften and spoil a little sooner.",
+  "signs": [
+   "Soft, mushy or wet spots",
+   "Mold, black powder or fuzzy growth",
+   "Sour or rotten smell",
+   "Slimy outer layers"
+  ],
+  "store": [
+   "Keep them in a cool, dark, dry place with good airflow",
+   "Store them away from potatoes",
+   "Keep cut halves wrapped tightly in the fridge"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Red onion can be frozen chopped, but turns soft and loses its color. Use it in cooked dishes, not raw in salads."
+  },
+  "opened": "Once cut, wrap it tightly and use it soon."
+ },
+ "garlic": {
+  "about": "Garlic keeps for a long time when dry, but sprouts, softens and eventually dries out or molds.",
+  "signs": [
+   "Soft, mushy or slimy cloves",
+   "Mold or dark, powdery spots",
+   "Yellow or brown, discolored cloves",
+   "Sour or rotten smell"
+  ],
+  "store": [
+   "Keep whole bulbs in a cool, dark, dry place with airflow",
+   "Do not store them in the fridge or in a sealed container",
+   "Use cloves soon after breaking the bulb apart"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Garlic freezes well peeled, minced or whole. It softens when thawed, so use it in cooking."
+  },
+  "opened": "A green sprout in the middle is safe but can taste bitter, so remove it. Throw out soft or moldy cloves."
+ },
+ "potato": {
+  "about": "Potatoes keep well in a cool, dark place, but sprout, soften and turn green if kept warm or in light.",
+  "signs": [
+   "Soft, mushy or wrinkled flesh",
+   "Large green patches or many long sprouts",
+   "Mold, or a sour, rotten smell",
+   "Wet, leaking spots"
+  ],
+  "store": [
+   "Keep them in a cool, dark, dry, ventilated spot such as a paper bag or basket",
+   "Do not store them in the fridge or near onions",
+   "Keep them out of sunlight, which turns them green"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Raw potatoes do not freeze well and turn mushy and dark. Cook them first, such as mashed or par-cooked, then freeze."
+  },
+  "opened": "Cut away small green spots and sprouts with a wide margin. Throw out the potato if it is mostly green, soft or bitter-smelling."
+ },
+ "grapes": {
+  "about": "Grapes keep fairly well in the fridge, but soften, wrinkle and can ferment or mold once they begin to age.",
+  "signs": [
+   "Mold, white or fuzzy, especially near the stems",
+   "Soft, mushy or leaking grapes",
+   "Wrinkled, shriveled skin",
+   "Fermented or sour smell"
+  ],
+  "store": [
+   "Keep them in the fridge in their bag or a loose container",
+   "Do not wash them until you are ready to eat them",
+   "Remove bad grapes right away so they do not spoil the bunch"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Grapes freeze well as a cold snack. They turn soft when thawed, so enjoy them frozen or use them in smoothies."
+  },
+  "opened": "Once off the stem or washed, they spoil faster, so eat them soon."
+ },
+ "blueberries": {
+  "about": "Blueberries keep better than most berries, but they soften, wrinkle and get moldy if damp or left too long.",
+  "signs": [
+   "White or gray fuzzy mold",
+   "Soft, mushy or leaking berries",
+   "Wrinkled, shriveled skin",
+   "Sour or fermented smell"
+  ],
+  "store": [
+   "Keep them dry and unwashed in the fridge, in their container with a paper towel",
+   "Pull out any moldy or squashed berries right away",
+   "Wash them only just before eating"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Blueberries freeze very well. Spread them on a tray first, then bag them; use them in smoothies, pancakes and muffins."
+  },
+  "opened": "Once washed, they spoil faster, so dry them well and eat them soon."
+ },
+ "raspberries": {
+  "about": "Raspberries are very delicate and soft, so they mold and mush faster than almost any other berry.",
+  "signs": [
+   "White, gray or fuzzy mold",
+   "Mushy, leaking or collapsed berries",
+   "Sour or fermented smell",
+   "Dark, wet spots in the container"
+  ],
+  "store": [
+   "Keep them dry, unwashed and in a single layer if you can, with a paper towel",
+   "Remove any moldy berries right away",
+   "Keep them near the front of the fridge so you use them first"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Raspberries freeze well on a tray, then bagged. They turn soft when thawed, so use them in smoothies, sauces and baking."
+  },
+  "opened": "Once washed, they go bad quickly, so only wash what you will eat."
+ },
+ "cherries": {
+  "about": "Sweet cherries keep for a short time in the fridge, then soften, wrinkle and can grow mold.",
+  "signs": [
+   "Mold, especially at the stem",
+   "Soft, mushy or leaking fruit",
+   "Wrinkled, dull, shriveled skin",
+   "Fermented or sour smell"
+  ],
+  "store": [
+   "Keep them dry and unwashed in a bag or container in the fridge",
+   "Leave the stems on until you eat them",
+   "Remove any bruised or moldy cherries right away"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Cherries freeze well, ideally pitted and spread on a tray first. They turn soft when thawed, so use them in smoothies, baking and sauces."
+  },
+  "opened": "Once washed, eat them soon, as the extra water speeds up spoilage."
+ },
+ "celery": {
+  "about": "Celery stays crisp for a good while in the fridge, but goes limp, rubbery and eventually slimy if it dries out or gets wet.",
+  "signs": [
+   "Slimy, mushy stalks",
+   "Brown, black or moldy patches",
+   "Bendy, rubbery stalks that will not crisp up",
+   "Sour or rotten smell"
+  ],
+  "store": [
+   "Keep the whole bunch in the crisper drawer, wrapped in foil or a loose bag",
+   "Or stand cut stalks in a container of water",
+   "Wash it only as you use it"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Celery can be frozen chopped, but turns soft and watery when thawed. Use it in soups, stews and stock, not raw."
+  },
+  "opened": "Once cut, keep the sticks in water or wrapped, and use them soon."
+ },
+ "kale": {
+  "about": "Kale is a sturdy leafy green that holds up better than lettuce, but it still yellows, wilts and turns slimy as it ages.",
+  "signs": [
+   "Yellow, brown or slimy leaves",
+   "Wet, mushy stems",
+   "Sour or rotten smell",
+   "Mold in the bag"
+  ],
+  "store": [
+   "Keep it unwashed in a loose bag in the crisper, with a paper towel to soak up moisture",
+   "Wash and dry it only when ready to use it",
+   "Remove any wilted leaves so they do not spoil the rest"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Kale freezes well, especially blanched, but goes soft when thawed. Use it in soups, smoothies, sauces and casseroles, not raw."
+  },
+  "opened": "Once the bag is opened, it wilts faster, so use it sooner."
+ },
+ "cabbage": {
+  "about": "Cabbage is among the longer-lasting vegetables, but outer leaves wilt and a whole head can get slimy or moldy if damp.",
+  "signs": [
+   "Slimy, mushy or watery leaves",
+   "Black spots or mold between leaves",
+   "Strong, rotten or sulfur smell",
+   "Soft, collapsed center"
+  ],
+  "store": [
+   "Keep the whole head unwashed in the crisper drawer",
+   "Peel away wilted outer leaves, but leave the rest intact",
+   "Wrap cut cabbage tightly to keep it from drying out"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Cabbage freezes best blanched, and goes soft when thawed. Use it in soups, stews, stir-fries and cooked rolls, not raw slaw."
+  },
+  "opened": "Once cut, the exposed side dries out, so wrap it tight and use it sooner."
+ },
+ "cauliflower": {
+  "about": "Cauliflower keeps fairly well in the fridge, but it gets brown spots, softens and can smell strongly as it ages.",
+  "signs": [
+   "Slimy or mushy florets",
+   "Dark brown or black spots that are soft or wet",
+   "Mold",
+   "Strong, sour or rotten smell"
+  ],
+  "store": [
+   "Keep it unwashed in a loose bag in the crisper drawer",
+   "Store it head side up, so water does not collect in the florets",
+   "Trim off small brown spots, which are usually surface only"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Cauliflower freezes well after blanching, but goes soft when thawed. Use it in soups, roasts, mash and cauliflower rice."
+  },
+  "opened": "Once cut into florets, it dries out faster, so keep it covered and use it soon."
+ },
+ "corn": {
+  "about": "Sweet corn is sweetest right after picking, and sugars turn starchy as it sits, with husks drying and kernels shriveling.",
+  "signs": [
+   "Slimy, wet or moldy husk",
+   "Dried, shriveled, dull kernels",
+   "Sour or fermented smell",
+   "Mold on the kernels"
+  ],
+  "store": [
+   "Keep ears in their husks in the fridge, in a loose bag",
+   "Do not shuck until ready to cook",
+   "Use it as soon as you can for the best flavor"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Corn freezes very well. Blanch it first, then freeze the ears or cut the kernels off and bag them."
+  },
+  "opened": "Once shucked or cut, kernels dry out fast, so cook or freeze them quickly."
+ },
+ "green_beans": {
+  "about": "Green beans snap when fresh and turn limp, rubbery and brown as they age, and they spoil faster if stored wet.",
+  "signs": [
+   "Slimy or mushy beans",
+   "Brown or black spots and wrinkled skin",
+   "Limp, rubbery texture instead of a snap",
+   "Mold, or a sour smell"
+  ],
+  "store": [
+   "Keep them dry and unwashed in a loose bag in the crisper drawer",
+   "Wash them only just before cooking",
+   "Remove any slimy or moldy beans right away"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Green beans freeze well after blanching. They turn soft when thawed, so use them in cooked dishes, soups and casseroles."
+  },
+  "opened": "Once trimmed or cut, they dry out faster, so use them soon."
+ },
+ "asparagus": {
+  "about": "Asparagus is delicate, and the tips turn mushy and slimy within days, while the cut ends dry out.",
+  "signs": [
+   "Slimy, mushy or dark tips",
+   "Limp, wrinkled, rubbery spears",
+   "Sour or rotten smell",
+   "Mold or wet, soft patches"
+  ],
+  "store": [
+   "Stand the spears upright in a jar with a little water, loosely covered",
+   "Or wrap the cut ends in a damp paper towel and bag them",
+   "Keep it unwashed until you cook it"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Asparagus freezes well after blanching. It turns soft when thawed, so use it in soups, pasta, eggs and cooked dishes."
+  },
+  "opened": "Once trimmed or cut, it dries out and spoils faster, so use it soon."
+ },
+ "ginger": {
+  "about": "Ginger root keeps for a good while when dry, but shrivels, softens and can mold if stored damp.",
+  "signs": [
+   "Soft, mushy or wet spots",
+   "Mold, white or green",
+   "Dried-out, shriveled, hard skin",
+   "Sour or fermented smell"
+  ],
+  "store": [
+   "Keep it unpeeled in a bag in the crisper drawer",
+   "Keep it dry and wrap cut ends in paper",
+   "Do not store peeled ginger uncovered"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Ginger freezes very well whole or grated. Grate it straight from frozen into cooking and tea."
+  },
+  "opened": "Once cut or peeled, wrap the exposed part and use it soon. Cut away small dry or moldy areas only if the rest is firm; throw it out if it is soft or moldy overall."
+ },
+ "jalapeno": {
+  "about": "Jalapenos and other hot peppers wrinkle, soften and go slimy as they age, and can mold when stored damp.",
+  "signs": [
+   "Soft, mushy or slimy peppers",
+   "Black, sunken or moldy spots",
+   "Wrinkled skin that is also leaking",
+   "Sour or rotten smell"
+  ],
+  "store": [
+   "Keep them unwashed in a paper or loose bag in the crisper drawer",
+   "Keep them dry and pull out any soft ones",
+   "Wash them only when ready to use"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Hot peppers freeze well whole or sliced, no blanching needed. They turn soft when thawed, so use them in cooked dishes, salsa and sauces."
+  },
+  "opened": "Wear gloves when cutting hot peppers, and keep cut pieces covered in the fridge."
+ },
+ "green_onions": {
+  "about": "Green onions are tender and wilt, slime and yellow fast, especially the green tops.",
+  "signs": [
+   "Slimy, wet or mushy tops",
+   "Yellow, brown or see-through green stalks",
+   "Sour or rotten smell",
+   "Mold on the roots or stalks"
+  ],
+  "store": [
+   "Stand them in a jar with a little water in the fridge, loosely covered",
+   "Or wrap them in a damp paper towel in a bag",
+   "Change the water now and then and trim off any slimy bits"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Green onions can be sliced and frozen. They go soft, so use them in cooked dishes, soups and sauces, not as a fresh garnish."
+  },
+  "opened": "Once cut, they spoil faster, so keep them covered and use them soon."
+ },
+ "kiwi": {
+  "about": "Kiwis ripen on the counter and soften quickly once ripe, then turn mushy and fermented.",
+  "signs": [
+   "Very soft, mushy or leaking fruit",
+   "Mold on the skin",
+   "Fermented or sour smell",
+   "Wet, dark or sunken patches"
+  ],
+  "store": [
+   "Ripen hard kiwis on the counter, away from other fruit",
+   "Once ripe, move them to the fridge to slow down softening",
+   "Keep them away from apples and bananas, which speed up ripening"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Kiwi freezes well peeled and sliced, but turns soft when thawed. Use it in smoothies, sauces and frozen treats."
+  },
+  "opened": "Once cut, cover and chill it, and eat it soon."
+ },
+ "brussels_sprouts": {
+  "about": "Brussels sprouts keep fairly well, but the outer leaves yellow and wilt, and they can turn smelly and slimy as they age.",
+  "signs": [
+   "Slimy, mushy or soft sprouts",
+   "Black spots or mold",
+   "Strong sulfur or rotten smell",
+   "Yellow, wilted leaves that peel away to reveal rot"
+  ],
+  "store": [
+   "Keep them unwashed in a loose bag in the crisper drawer",
+   "Store them dry and wash them only before cooking",
+   "Trim off any yellow outer leaves"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Brussels sprouts freeze well after blanching. They turn soft when thawed, so use them in roasting, soups and cooked dishes."
+  },
+  "opened": "Once trimmed or halved, they dry out faster, so use them soon."
+ },
+ "pear": {
+  "about": "Pears ripen from the inside out, going from hard to juicy fast, then turn soft and mealy.",
+  "signs": [
+   "Soft, mushy or brown spots",
+   "Mold, often near the stem",
+   "Fermented or sour smell",
+   "Leaking juice or sunken skin"
+  ],
+  "store": [
+   "Ripen hard pears on the counter, then move ripe ones to the fridge",
+   "Check them near the stem; gentle give means ripe",
+   "Keep them away from other produce, since pears release ripening gas"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Pears can be frozen sliced, ideally with a little lemon juice, but go soft when thawed. Use them in baking, sauces and smoothies."
+  },
+  "opened": "Cut pear browns quickly. Brown alone is not a safety problem, but throw it out if slimy, moldy or sour."
+ },
+ "pineapple": {
+  "about": "Pineapple does not ripen much after picking and goes from sweet to fermented as it ages, especially once cut.",
+  "signs": [
+   "Sour, fermented or boozy smell",
+   "Soft, mushy or leaking flesh",
+   "Mold on the skin or cut fruit",
+   "Dark, wet spots at the base"
+  ],
+  "store": [
+   "Keep a whole pineapple on the counter until you cut it",
+   "Once cut, store pieces in a sealed container in the fridge",
+   "Keep cut fruit away from strong-smelling foods"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Pineapple freezes well in chunks. It turns soft when thawed, so use it in smoothies, cooking and frozen treats."
+  },
+  "opened": "Once cut, it spoils faster, so keep it chilled and covered and eat it soon."
+ },
+ "watermelon": {
+  "about": "A whole watermelon keeps well on the counter, but cut watermelon is very wet and spoils quickly.",
+  "signs": [
+   "Slimy, sticky or mushy flesh",
+   "Sour or fermented smell",
+   "Mold, or a cracked, leaking rind",
+   "Dry, mealy or fizzy flesh"
+  ],
+  "store": [
+   "Keep a whole melon in a cool spot on the counter",
+   "Once cut, cover it well and keep it in the fridge",
+   "Wash the rind before cutting so bacteria are not pushed into the flesh"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Watermelon can be frozen in cubes, but turns watery and mushy when thawed. Use it frozen in drinks, slushes and smoothies."
+  },
+  "opened": "Once cut, keep it chilled and covered, and use it soon."
+ },
+ "mango": {
+  "about": "Mangoes ripen on the counter and are sweetest when they give slightly to a gentle press, then soften and ferment fast.",
+  "signs": [
+   "Very mushy, leaking or sunken skin",
+   "Dark, wet spots or mold",
+   "Sour, fermented or boozy smell",
+   "Stringy, brown flesh inside"
+  ],
+  "store": [
+   "Ripen firm mangoes on the counter, away from direct sun",
+   "Once ripe, move them to the fridge to slow things down",
+   "Keep whole mangoes dry and unbruised"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Mango freezes very well in cubes. It turns soft when thawed, so use it in smoothies, salsa and desserts."
+  },
+  "opened": "Once cut, cover and chill it, and eat it soon."
+ },
+ "peach": {
+  "about": "Peaches and nectarines ripen on the counter, then go soft and bruise easily, and spoil quickly when very ripe.",
+  "signs": [
+   "Very soft, mushy or leaking spots",
+   "Mold, often near the stem or on bruises",
+   "Fermented or sour smell",
+   "Brown, slimy flesh inside"
+  ],
+  "store": [
+   "Ripen firm peaches on the counter, stem side down, in a single layer",
+   "Once ripe, move them to the fridge to slow things down",
+   "Handle them gently, since bruises spoil quickly"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Peaches freeze well sliced, ideally with a little lemon juice. They turn soft when thawed, so use them in baking, smoothies and sauces."
+  },
+  "opened": "Once cut, cover and chill it, and eat it soon, since cut peach browns."
+ },
+ "sweet_potato": {
+  "about": "Sweet potatoes keep well in a cool, dark spot but turn hard, sprout or go soft and moldy if kept cold, warm or damp.",
+  "signs": [
+   "Soft, mushy or wet spots",
+   "Mold, white or black",
+   "Sour or rotten smell",
+   "Dry, shriveled skin with dark, hard patches inside"
+  ],
+  "store": [
+   "Keep them in a cool, dark, dry, ventilated spot, not the fridge",
+   "Cold can make them hard in the center and change their taste",
+   "Store them away from onions and keep them unwashed until use"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Sweet potatoes freeze well cooked, such as baked, mashed or cubed. Raw ones turn dark and mushy, so cook them first."
+  },
+  "opened": "Once cut, wrap and chill it, and use it soon. Cut away small bruises, but throw it out if soft or moldy."
+ },
+ "butternut_squash": {
+  "about": "Winter squash like butternut keeps for a long time with its hard skin intact, but spoils quickly once cut.",
+  "signs": [
+   "Soft, sunken or mushy spots",
+   "Mold, or leaking liquid",
+   "Sour or rotten smell",
+   "Slimy or stringy, wet flesh when cut"
+  ],
+  "store": [
+   "Keep whole squash in a cool, dry, dark spot with airflow",
+   "Do not store it in the fridge until cut",
+   "Wrap cut squash tightly and chill it"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Squash freezes well cooked, such as roasted, mashed or pureed. Raw cubes can be frozen but turn soft; use them in soups and stews."
+  },
+  "opened": "Once cut, it spoils faster, so wrap it well and use it soon."
+ },
+ "chicken": {
+  "about": "Raw chicken is highly perishable and can carry harmful bacteria, so how it is stored and cooked matters more than how it looks.",
+  "signs": [
+   "Sour or off smell",
+   "Slimy, sticky or tacky surface",
+   "Gray, green or dull color",
+   "Leaking, puffed-up or damaged packaging"
+  ],
+  "store": [
+   "Keep it on the lowest shelf in a sealed container or on a plate so juices cannot drip onto other food",
+   "Keep it in its original wrapping or sealed well, and in the coldest part of the fridge",
+   "Wash hands, boards and knives after handling it, and do not rinse raw chicken"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Raw chicken freezes very well. Wrap it tightly or bag it, and thaw it in the fridge, never on the counter. Cook it fully after thawing."
+  },
+  "opened": "Once the pack is opened, cook or freeze it soon, and always cook chicken all the way through."
+ },
+ "beef_steak": {
+  "about": "Raw steak stays fresh longer than ground meat, but it still spoils, and the outside is where bacteria sit.",
+  "signs": [
+   "Sour or off smell",
+   "Slimy or sticky surface",
+   "Gray, brown or green patches beyond normal darkening",
+   "Packaging leaking or bulging"
+  ],
+  "store": [
+   "Keep it on the lowest shelf in a sealed container or on a plate to catch juices",
+   "Store it in the coldest part of the fridge",
+   "Keep raw meat away from ready-to-eat foods"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Steak freezes well. Wrap it tightly to avoid freezer burn, thaw it in the fridge, and cook it soon after thawing."
+  },
+  "opened": "Once the pack is opened, cook or freeze it soon."
+ },
+ "ground_beef": {
+  "about": "Ground meat spoils faster than whole cuts because grinding spreads bacteria throughout, so handle it with extra care.",
+  "signs": [
+   "Sour or off smell",
+   "Slimy or sticky texture",
+   "Packaging puffed up or leaking",
+   "Brown or gray color alone is normal and does not mean it has spoiled; go by smell and feel"
+  ],
+  "store": [
+   "Keep it on the lowest shelf in a sealed container or on a plate to catch drips",
+   "Store it in the coldest part of the fridge",
+   "Keep it sealed and away from foods you will not cook"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Ground meat freezes very well. Freeze it flat in a bag so it thaws faster, thaw it in the fridge, and cook it soon after."
+  },
+  "opened": "Once you open the package, cook or freeze it right away. Color is not a safe test of doneness: check it with a food thermometer."
+ },
+ "lamb": {
+  "about": "Raw lamb is perishable and should be handled like other fresh meat, with close attention to cold storage.",
+  "signs": [
+   "Sour or off smell",
+   "Slimy, sticky surface",
+   "Gray, green or dull color",
+   "Leaking or bloated packaging"
+  ],
+  "store": [
+   "Keep it on the lowest shelf in a sealed container to catch juices",
+   "Store it in the coldest part of the fridge",
+   "Keep it apart from ready-to-eat foods"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Lamb freezes well when wrapped tightly. Thaw it in the fridge and cook it soon after thawing."
+  },
+  "opened": "Once the pack is opened, cook or freeze it soon."
+ },
+ "salmon": {
+  "about": "Raw fish spoils faster than most meats, so it needs cold storage and quick use, and a fishy smell is a warning.",
+  "signs": [
+   "Strong fishy, sour or ammonia smell",
+   "Slimy or sticky surface",
+   "Dull, gray or brown flesh",
+   "Flesh that falls apart or feels mushy"
+  ],
+  "store": [
+   "Keep it in the coldest part of the fridge, in a sealed container or on a plate",
+   "Keep it on the lowest shelf so juices do not drip on other food",
+   "Cook or freeze it soon after buying"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Salmon freezes well when wrapped tightly. Thaw it in the fridge, never on the counter, and cook it soon after thawing."
+  },
+  "opened": "Once opened, cook or freeze it quickly, and cook fish all the way through."
+ },
+ "shrimp": {
+  "about": "Shrimp is usually sold frozen. It keeps best that way, and spoils quickly once thawed.",
+  "signs": [
+   "Strong ammonia or sour smell",
+   "Slimy or sticky texture",
+   "Black spots on the shell or gray, mushy flesh",
+   "Ice crystals, freezer burn or damaged packaging showing it thawed and refroze"
+  ],
+  "store": [
+   "Keep it frozen until you are ready to use it",
+   "Thaw it overnight in the fridge, or in a sealed bag under cold running water",
+   "Cook it soon after thawing and never refreeze thawed shrimp raw"
+  ],
+  "freeze": {
+   "verdict": "frozen",
+   "text": "Shrimp is sold frozen, so keep it frozen until you need it. Thaw only what you will cook, and do not refreeze it after thawing."
+  },
+  "opened": "Once thawed, cook it soon and keep it cold."
+ },
+ "bacon": {
+  "about": "Bacon is cured, so it lasts longer than raw pork, but it still spoils and gets slimy or rancid once opened.",
+  "signs": [
+   "Sour or off smell",
+   "Slimy or sticky surface",
+   "Gray, green or dull color",
+   "Rancid, fatty odor"
+  ],
+  "store": [
+   "Keep it sealed in its package, or wrapped well after opening",
+   "Store it in the coldest part of the fridge",
+   "Keep it away from ready-to-eat foods"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Bacon freezes well raw or cooked. Wrap it tightly in portions, and thaw it in the fridge."
+  },
+  "opened": "Once opened, it spoils faster, so reseal it well and use it soon."
+ },
+ "sausage": {
+  "about": "Fresh sausage is raw ground meat in a casing, so it spoils faster than cured sausage and needs careful handling.",
+  "signs": [
+   "Sour or off smell",
+   "Slimy or sticky casing",
+   "Gray, green or dull color",
+   "Leaking or puffed-up packaging"
+  ],
+  "store": [
+   "Keep it in the coldest part of the fridge, on the lowest shelf",
+   "Keep it sealed in its package or in a covered container",
+   "Keep it sealed and away from ready-to-eat foods"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Sausage freezes very well raw or cooked. Wrap it tightly, thaw it in the fridge, and cook it all the way through."
+  },
+  "opened": "Once opened, cook or freeze it soon. Cured, smoked sausages like kielbasa or chorizo keep longer than fresh ones, so follow the label."
+ },
+ "turkey": {
+  "about": "Sliced deli turkey is ready to eat but is a food that can grow bacteria, even in the fridge, so it should be used quickly once opened.",
+  "signs": [
+   "Sour or off smell",
+   "Slimy or sticky surface",
+   "Gray or green slimy slices",
+   "Puffed-up or leaking package"
+  ],
+  "store": [
+   "Keep it in its sealed package or tightly wrapped, in the coldest part of the fridge",
+   "Use clean hands and utensils, and keep it away from raw meat",
+   "Pregnant women, older adults and people with weak immune systems should heat deli meat until steaming hot before eating it"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Deli turkey can be frozen, but turns a little watery and soft when thawed. Freeze in small, well-wrapped portions, thaw in the fridge, and use it in cooked dishes or sandwiches."
+  },
+  "opened": "Once opened, it spoils much faster than a sealed pack, so use it soon and keep it cold."
+ },
+ "ham": {
+  "about": "Deli ham and cooked or cured ham keep longer than raw meat, but they still spoil, especially once sliced or opened.",
+  "signs": [
+   "Sour or off smell",
+   "Slimy or sticky surface",
+   "Dull, gray, green or iridescent patches",
+   "Puffy or leaking packaging"
+  ],
+  "store": [
+   "Keep it in its sealed package or well wrapped, in the coldest part of the fridge",
+   "Use clean hands and utensils when handling it",
+   "Keep it away from raw meat"
+  ],
+  "freeze": {
+   "verdict": "texture",
+   "text": "Ham can be frozen but turns watery and a bit dry when thawed. Freeze it in small, well-wrapped portions, thaw in the fridge, and use it in cooked dishes."
+  },
+  "opened": "Once opened or sliced, ham spoils faster, so reseal it well and use it soon. Dry-cured types like prosciutto follow the label."
+ },
+ "pork_chops": {
+  "about": "Raw pork is perishable and should be handled like any fresh meat, with cold storage and thorough cooking.",
+  "signs": [
+   "Sour or off smell",
+   "Slimy or sticky surface",
+   "Gray, green or dull color",
+   "Leaking or bloated packaging"
+  ],
+  "store": [
+   "Keep it on the lowest shelf in a sealed container or on a plate to catch juices",
+   "Store it in the coldest part of the fridge",
+   "Keep raw pork away from ready-to-eat foods"
+  ],
+  "freeze": {
+   "verdict": "yes",
+   "text": "Pork chops freeze well when wrapped tightly. Freeze them flat, thaw them in the fridge, and cook them soon after thawing."
+  },
+  "opened": "Once the pack is opened, cook or freeze it soon, and cook pork all the way through."
+ }
+}
