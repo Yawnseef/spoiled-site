@@ -1,38 +1,44 @@
 // Builds the home page (index.html) and puts the shared header and footer into the plain pages
 // (support, privacy, terms, 404). Their text is never touched. Usage: node scripts/build-home.mjs
-// Run it after scripts/build-food-pages.mjs so the food count and links match the built guide.
+// Run it after scripts/build-food-pages.mjs so the food count, links and times match the built guide.
+//
+// The page follows the research playbook's beats, in order: stage-lit hero, pinned 3-step walkthrough,
+// tappable expiry-ring demo, uneven feature grid, proof and pledge, food library, closing call and footer.
+// Colours come from tokens in style.css only. Only real features and checked facts go on the page.
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { APP_ID, SITE, STORE_URL, badge, daysClass, daysWord, esc, food, footer, headShared, header, phone, root } from './site.mjs';
+import { APP_ID, SITE, STORE_URL, badge, colAt, esc, food, footer, headShared, header, lifePos, phone, ring, root, ticks } from './site.mjs';
 
-// ── Food guide teaser: real pages only ─────────────────────────────────────────
+// ── From the built food guide: real pages, real names, real times ───────────────
 const slugs = readdirSync(join(root, 'food'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
-const WANT = ['milk', 'raw-chicken', 'strawberries', 'eggs', 'spinach', 'avocados', 'bread', 'bananas'];
-const guide = WANT.filter((s) => slugs.includes(s)).map((slug) => {
+const hub = readFileSync(join(root, 'food/index.html'), 'utf8');
+const groups = [...hub.matchAll(/<h2 id="([a-z]+)">([^<]+)<\/h2>/g)].map(([, k, label]) => [k, label.replace(/&amp;/g, '&')]);
+const tileOf = (slug) => {
+  const m = hub.match(new RegExp(`<a href="/food/${slug}/"[^>]*><img src="/assets/food/([^".]+)\\.webp"[^>]*><span><strong>([^<]+)</strong><span>([^<]+)</span>`));
+  return m ? { slug, art: m[1], name: m[2], time: m[3] } : null;
+};
+const library = ['milk', 'raw-chicken', 'strawberries', 'spinach', 'eggs', 'bread'].map(tileOf).filter(Boolean);
+if (library.length < 6) throw new Error('home page: one of the six food-library pages is missing from /food/');
+/** Shelf life in days and the first rescue recipe, straight from a built food page. */
+const fromPage = (slug) => {
   const html = readFileSync(join(root, 'food', slug, 'index.html'), 'utf8');
-  return { slug, name: html.match(/<li aria-current="page">([^<]+)</)[1], art: html.match(/og:image" content="[^"]*\/assets\/food\/([^".]+)\.webp/)[1] };
-});
-if (guide.length < 6) throw new Error('home page: fewer than 6 of the teaser foods exist in /food/');
+  const r = html.match(/<ul class="recipes">\s*<li><strong>([^<]+)<\/strong> <span class="soft">(\d+) min/);
+  return { shelf: +html.match(/data-shelf="(\d+)"/)[1], recipe: r[1].replace(/&amp;/g, '&'), minutes: +r[2] };
+};
 
 // ── Content ────────────────────────────────────────────────────────────────────
 const title = 'Spoiled: scan your receipt, eat it before it spoils';
 const description = 'Spoiled is an iPhone app. Scan your grocery receipt and it fills in your fridge, freezer and pantry, shows what goes bad first, and picks a dinner that uses it up.';
-const SHELF = [['milk', 'Whole milk', 1, 7], ['chicken', 'Chicken thighs', 2, 3], ['strawberry', 'Strawberries', 2, 5], ['spinach', 'Baby spinach', 3, 6],
-  ['avocado', 'Avocados', 4, 6], ['yogurt', 'Greek yogurt', 9, 14], ['eggs', 'Eggs', 18, 28]];
-const DEMO = [['eggs', 'Eggs', 18, 21], ['yogurt', 'Yogurt', 9, 14], ['strawberry', 'Berries', 4, 5], ['milk', 'Milk', 2, 7]];
 const STEPS = [
-  ['scan', 'Scan your receipt', 'Take one photo when you get home. Every food goes in by itself, with its own timer.', 'The app reading a grocery receipt'],
-  ['fridge', 'See what goes bad first', 'Your fridge, freezer and pantry, each with the foods to use first standing in front.', 'The Fridge screen with milk, chicken and strawberries to use first'],
-  ['tonight', 'Cook it tonight', 'Spoiled picks a dinner that uses it up, with what you already have.', 'The Tonight screen suggesting sheet-pan chicken fajitas'],
+  ['scan', 'Scan any grocery receipt', 'Take one photo when you get home. Every food goes in by itself, with its own timer.', 'The app reading a grocery receipt'],
+  ['fridge', 'Watch expiry rings tick down across Fridge, Freezer and Pantry', 'Each food stands in a ring that shows the life it has left. The ones to use first stand in front.', 'The Fridge screen with milk, chicken and strawberries to use first'],
+  ['tonight', 'Cook rescue recipes before food turns', 'Spoiled picks a dinner that uses what is about to go, with what you already have.', 'The Tonight screen suggesting sheet-pan chicken fajitas'],
 ];
-const FAQ = [
-  ['Do I have to type in my food?', 'No. Take a photo of your grocery receipt and Spoiled reads it. You can add a food by hand too.'],
-  ['How does it know when food goes bad?', 'It uses storage times based on USDA FoodKeeper and FDA guidance and counts from the day you shopped. They are estimates. Always check the date on the package, and when in doubt, throw it out.'],
-  ['What happens to my receipt photo?', 'It is read to find your groceries, then deleted. We do not sell your data. The <a href="/privacy">Privacy Policy</a> says exactly what we keep.'],
-  ['Is the food guide free?', `Yes. All ${slugs.length} food pages on this site are free to read, with no sign-up.`],
-  ['Is there an Android app?', 'Not yet. Spoiled is an iPhone app.'],
-];
-const check = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+// The four foods of the ring demo: icon, label, days since it was bought. Shelf life and recipe come from its own page.
+const DEMO = [['spinach', 'spinach', 'Spinach', 3], ['raw-chicken', 'chicken', 'Chicken', 1], ['strawberries', 'strawberry', 'Strawberries', 2], ['milk', 'milk', 'Milk', 2]]
+  .map(([slug, art, name, age]) => { const p = fromPage(slug); return { slug, art, name, left: p.shelf - age, ...p }; });
+const leftWord = (d) => (d <= 0 ? 'Use it today' : d === 1 ? '1 day left' : `${d} days left`);
+const check = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 const cartRow = (art, name, why) => `<li><i>${check}</i><img src="/assets/food/${art}.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><span>${name}<small>${why}</small></span></li>`;
 const note = (t, s) => `<div class="nt"><img src="/assets/app/icon.png" width="192" height="192" alt="" loading="lazy" decoding="async"><span><b>${t}</b>${s}</span></div>`;
 
@@ -44,132 +50,131 @@ const jsonld = { '@context': 'https://schema.org', '@graph': [
 ] };
 
 const CSS = `
-body{--flow-h:1040px}
-section{padding:112px 0}
-.hero{padding:44px 0 0;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 590px;gap:36px;align-items:center}
-.hero .lead{margin:24px 0 32px}
-.cta{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
-.cta .more{color:var(--ink);font-family:var(--head);font-weight:600;text-decoration:underline;text-decoration-color:rgba(30,42,22,.3);text-underline-offset:5px;padding:12px 0}
-.tiny{font-size:.9375rem;color:var(--soft);margin:14px 0 0}
-.fan{position:relative;height:610px;margin:0 -24px;-webkit-mask-image:linear-gradient(#000 76%,transparent 99%);mask-image:linear-gradient(#000 76%,transparent 99%)}
-.fan .phone{position:absolute;left:50%}
-.fan .f1{--pw:304px;margin-left:-152px;top:12px;z-index:2}
-.fan .f0{--pw:244px;margin-left:-296px;top:78px}
-.fan .f2{--pw:244px;margin-left:52px;top:78px}
-.shelf{position:relative;z-index:3;margin-top:-4px}
-.shelf .row,.shelf .tags{display:flex;padding:0 3%}
-.shelf .row>span,.shelf .tags>span{flex:1;display:flex;justify-content:center;text-align:center}
-.shelf .fr{--s:112px;margin-bottom:-3px}
-.shelf .tags{padding-top:14px}
-.shelf .tags>span{flex-direction:column;font:600 .9375rem/1.3 var(--head)}
-.tags em,.life em{font-style:normal;font-family:var(--body);font-weight:400;font-size:.9375rem;color:var(--soft)}
-em.soon{color:var(--soon)!important;font-weight:600!important}em.late{color:var(--late)!important;font-weight:600!important}
-.head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px}
-.head .lead{max-width:26em;margin:0}
-/* how it works: the phone stays put while the three steps scroll past */
-.how{background:radial-gradient(48% 40% at 88% 44%,rgba(114,212,166,.5),transparent 100%),radial-gradient(38% 34% at 2% 60%,rgba(190,230,92,.38),transparent 100%)}
-.how .grid2{display:grid;grid-template-columns:1fr 420px;gap:64px}
-.step{min-height:min(54vh,500px);display:flex;flex-direction:column;justify-content:center;max-width:460px;transition:opacity .3s var(--ease)}
-.step .n{font:600 6rem/1 var(--head);letter-spacing:-.04em;color:#B4CC9C;margin-bottom:18px}
-.step h3{font-size:clamp(1.625rem,2.8vw,2.375rem);letter-spacing:-.025em}.step p{color:var(--soft);margin:12px 0 0;font-size:1.25rem;line-height:1.5}
-.how.js .step{opacity:.34}
-.how.js[data-step="0"] .step[data-i="0"],.how.js[data-step="1"] .step[data-i="1"],.how.js[data-step="2"] .step[data-i="2"]{opacity:1}
-.stage{position:sticky;top:clamp(24px,calc(50vh - 345px),140px);height:690px;display:grid;place-items:center}
-.stage .phone{--pw:286px;grid-area:1/1;opacity:0;transition:opacity .24s var(--ease)}
-.how[data-step="0"] .stage .phone:nth-child(1),.how[data-step="1"] .stage .phone:nth-child(2),.how[data-step="2"] .stage .phone:nth-child(3){opacity:1}
+main>section{padding:112px 0}
+.head{max-width:680px;margin-bottom:48px}
+.head .lead{margin:16px 0 0}
+/* 1 hero: one lamp, one line, one phone. The only centred block besides the closing call. */
+.hero{padding:72px 0 0;text-align:center;overflow:hidden}
+.hero h1{max-width:17em;margin:0 auto}
+.hero .lead{margin:24px auto 0;max-width:33em}
+.cta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;margin-top:24px}
+.tiny{font-size:.875rem;color:var(--ink-3);margin:4px auto 0}
+.stage{position:relative;height:560px;margin-top:40px}
+.stage::before{content:"";position:absolute;left:50%;top:-140px;width:1100px;height:760px;margin-left:-550px;background:var(--halo);pointer-events:none}
+.stage .phone{--pw:340px;position:absolute;left:50%;top:0;margin-left:-170px}
+.stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(transparent,var(--bg-canvas) 88%);pointer-events:none}
+.lift{position:absolute;z-index:2;text-align:left;display:flex;gap:12px;align-items:center;padding:12px 16px 12px 12px;border-radius:var(--r);background:var(--surface-2);border:1px solid var(--border-hairline);box-shadow:var(--card-shadow);-webkit-backdrop-filter:blur(12px) saturate(135%);backdrop-filter:blur(12px) saturate(135%);font-size:.875rem;line-height:1.35}
+.lift b{display:block;font:600 1rem/1.25 var(--head)}
+.lift .fr{--s:64px}
+.lift img.app{width:40px;height:40px;border-radius:10px;flex:none}
+.l1{right:calc(50% + 196px);top:150px}.l2{left:calc(50% + 196px);top:264px;max-width:300px}
+em{font-style:normal}em.soon{color:var(--soon)}em.late{color:var(--late)}em.ok{color:var(--ink-2)}
+@keyframes bloom{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){body::before{animation:bloom .6s var(--ease) both}.hero h1,.hero .stage{animation:rise .6s var(--ease) both}}
+/* 2 walkthrough: the phone stays put, the three steps scroll past it */
+.how .grid2{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:64px}
+.how ol{list-style:none;margin:0;padding:0;counter-reset:s}
+.step{counter-increment:s;min-height:min(56vh,500px);display:flex;flex-direction:column;justify-content:center;max-width:460px}
+.step h3{font-size:clamp(1.375rem,2.2vw,1.875rem);line-height:1.18;letter-spacing:-.025em}
+.step h3::before{content:counter(s) ". ";color:var(--ink-3)}
+.step p{margin:12px 0 0;font-size:1.0625rem}
+.how.js .step h3{color:var(--ink-2)}.how.js .step p{color:var(--ink-3)}
+.how.js[data-step="0"] .step[data-i="0"] h3,.how.js[data-step="1"] .step[data-i="1"] h3,.how.js[data-step="2"] .step[data-i="2"] h3{color:var(--ink)}
+.how.js[data-step="0"] .step[data-i="0"] p,.how.js[data-step="1"] .step[data-i="1"] p,.how.js[data-step="2"] .step[data-i="2"] p{color:var(--ink-2)}
+.pin{position:sticky;top:14vh;height:660px;display:grid;place-items:center;background:var(--halo)}
+.pin .phone{--pw:286px;grid-area:1/1;opacity:0;transform:scale(.985);transition:opacity .24s var(--ease),transform .24s var(--ease)}
+.how[data-step="0"] .pin .phone:nth-child(1),.how[data-step="1"] .pin .phone:nth-child(2),.how[data-step="2"] .pin .phone:nth-child(3){opacity:1;transform:none}
 .win{display:none}
-/* bento */
-.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
-.bx{position:relative;border-radius:var(--r);padding:36px;min-height:430px;display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow)}
-.bx h3{font-size:clamp(1.5rem,2.3vw,1.9375rem);line-height:1.12;letter-spacing:-.02em}.bx p{color:var(--soft);margin:12px 0 0;max-width:27em}
-.c7{grid-column:span 7}.c5{grid-column:span 5}
-.t-fridge{background:linear-gradient(165deg,#DDF3E2 0%,#B9E7CD 55%,#8FDBBB 100%)}
-.t-pantry{background:radial-gradient(120% 95% at 100% 100%,#F0A847 0%,#F6CF85 42%,#FBEFD0 82%)}
-.t-freezer{background:radial-gradient(120% 95% at 0% 100%,#77B3EA 0%,#B4D5F4 44%,#E9F2FA 84%)}
-.t-plain{background:var(--surface)}
-.life{display:flex;justify-content:space-between;margin-top:auto;padding-top:30px}
-.life>span{display:flex;flex-direction:column;align-items:center;font:600 1rem/1.3 var(--head)}
-.life .fr{--s:98px;margin-bottom:8px}
-.demo{margin-top:22px;padding:14px 18px;border-radius:14px;background:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 #fff;display:flex;align-items:center;gap:16px;font-size:.9375rem}
-.demo label{flex:none;color:var(--soft)}.demo output{flex:none;min-width:6.4em;text-align:right;font:600 1rem var(--head)}
-.demo input{flex:1;min-width:0;height:44px;accent-color:var(--accent);margin:0}
-.dish{position:absolute;right:-64px;bottom:-78px;width:390px;filter:drop-shadow(0 28px 34px rgba(90,50,10,.4))}
-.nts{margin-top:auto;padding-top:28px}
-.nt{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:22px;background:rgba(255,255,255,.82);box-shadow:inset 0 1px 0 #fff,0 18px 34px -18px rgba(20,60,110,.5);font-size:.9375rem;line-height:1.35;color:var(--soft)}
-.nt img{width:44px;height:44px;border-radius:11px;flex:none}.nt b{display:block;color:var(--ink);font-weight:600}
-.nt+.nt{margin:10px 14px 0;opacity:.6}
-.cart{list-style:none;margin:auto 0 0;padding:30px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cart li{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--note);font:600 1rem/1.25 var(--head)}
-.cart img{width:40px;height:40px;flex:none}.cart small{display:block;font:400 .875rem var(--body);color:var(--soft)}
-.cart i{width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;flex:none}
-/* privacy pledge */
-.pledge{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:14px 8px}
-.pledge div{padding:22px 28px}.pledge div+div{border-left:1px solid var(--line)}
-.pledge p{color:var(--soft);margin:8px 0 0;font-size:1rem}
-/* food guide: the pantry */
-.band{border-radius:56px 56px 0 0;padding:104px 0 96px;background-color:var(--bg);background-image:url(/assets/grain.png),var(--pantry);background-size:64px 64px,100% 100%,100% 100%,100% 100%;background-repeat:repeat,no-repeat,no-repeat,no-repeat}
-.foods,.names{display:flex;padding:0 2%}
-.foods a{flex:1;display:flex;justify-content:center;transition:transform .26s var(--ease)}
-.foods a:hover{transform:translateY(-6px)}
-.foods img{width:86px;height:86px;margin-bottom:-2px;filter:drop-shadow(0 8px 8px rgba(90,60,10,.3))}
-.names{padding-top:14px}
-.names a{flex:1;text-align:center;color:var(--ink);text-decoration:none;font:600 1rem var(--head);padding:6px 0}
-.names a:hover{text-decoration:underline}
-/* questions */
-.faqgrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
-.faq details{background:var(--surface);border-radius:20px;box-shadow:var(--shadow);margin-bottom:12px;padding:0 24px}
-.faq summary{list-style:none;cursor:pointer;padding:20px 36px 20px 0;font:600 1.1875rem/1.3 var(--head);position:relative}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"";position:absolute;right:4px;top:50%;width:9px;height:9px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:translateY(-70%) rotate(45deg);transition:transform .24s var(--ease)}
-.faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
-.faq p{color:var(--soft);padding:0 20px 22px 0;margin:0}
-/* closing: the freezer */
-.close{margin:0 var(--gut);border-radius:48px;padding:104px 28px 100px;text-align:center;position:relative;overflow:hidden;background-color:#CFE3F4;background-image:url(/assets/grain.png),radial-gradient(60% 80% at 92% 0%,rgba(96,200,222,.6),transparent 72%),radial-gradient(56% 76% at 6% 0%,rgba(150,226,200,.65),transparent 72%),radial-gradient(125% 120% at 50% -12%,#6FAEEB 0%,#A3CCF3 34%,#D5E7F6 74%);background-size:64px 64px,auto,auto,auto}
-.close::after{content:"";position:absolute;inset:0 0 45% 0;background-image:radial-gradient(rgba(255,255,255,.9) .8px,transparent 1.3px),radial-gradient(rgba(255,255,255,.7) .6px,transparent 1.1px);background-size:37px 41px,23px 29px;background-position:0 0,11px 17px;opacity:.5;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent);pointer-events:none}
-.close>*{position:relative;z-index:1}
-.close .lead{margin:16px auto 30px;color:#2F4257}
+/* 3 ring demo */
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding:48px}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.picks button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px 0 8px;border-radius:9999px;border:1px solid var(--border-hairline);background:var(--surface-2);color:var(--ink-2);font:1rem var(--body);cursor:pointer;transition:background .16s var(--ease),color .16s var(--ease),border-color .16s var(--ease)}
+.picks button:hover{background:var(--surface-hover);color:var(--ink)}
+.picks button[aria-pressed="true"]{color:var(--ink);border-color:var(--accent);background:var(--surface-hover)}
+.picks img{width:32px;height:32px}
+.dial{display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--halo);background-size:100% 320px;background-repeat:no-repeat;padding-top:8px}
+.dial .fr{--s:232px}
+.dial .ring path[style]{transition:opacity .14s var(--ease);transition-delay:calc(var(--i)*5ms)}
+.dial .ring.reset path[style]{opacity:0;transition:none}
+.dial p{margin:16px 0 0;max-width:22em}
+.dial .left{font:600 1.5rem/1.2 var(--head);color:var(--ink)}
+/* 4 feature grid: one tall wide card, two narrow ones */
+.bento{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
+.bx{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:32px}
+.bx h3{font-size:clamp(1.25rem,1.9vw,1.625rem);line-height:1.2;letter-spacing:-.02em}
+.bx p{margin:8px 0 0;max-width:27em}
+.wide{grid-row:span 2;background-image:var(--spot)}
+.wide .shot{margin:36px auto -210px;position:relative}
+.wide .phone{--pw:300px}
+.dish{align-self:flex-end;width:250px;margin:16px -56px -70px 0;filter:drop-shadow(0 24px 30px var(--shade))}
+.cart{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:8px}
+.cart li{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:var(--r-in);background:var(--surface-2);color:var(--ink);font:600 .9375rem/1.25 var(--head)}
+.cart img{width:36px;height:36px;flex:none}.cart small{display:block;font:400 .8125rem var(--body);color:var(--ink-2)}
+.cart i{width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;flex:none}
+/* 5 proof and pledge */
+.proof{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px;align-items:start}
+.pledge{margin:0;padding:0;list-style:none}
+.pledge li{font:600 clamp(1.5rem,2.6vw,2.125rem)/1.2 var(--head);letter-spacing:-.025em;color:var(--ink);padding:20px 0;border-bottom:1px solid var(--border-hairline)}
+.pledge li:first-child{padding-top:0}
+.facts{margin:0}
+.facts div{padding:0 0 24px}
+.facts dt{font:600 1.0625rem var(--head);color:var(--ink)}
+.facts dd{margin:4px 0 0}
+/* 6 food library: six lit cards */
+.lib{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.lib a{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 8px 20px;text-decoration:none;background-image:var(--spot);transition:background-color .2s var(--ease),border-color .2s var(--ease)}
+.lib a:hover{background-color:var(--surface-hover)}
+.lib img{width:84px;height:84px;margin-bottom:16px;filter:drop-shadow(0 12px 10px var(--shade))}
+.lib b{font:600 1.0625rem var(--head)}
+.lib span{font-size:.875rem;color:var(--ink-2)}
+.more{margin-top:32px}
+@keyframes drift{from{transform:translateY(-18px)}to{transform:translateY(18px)}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){.lib img{animation:drift 1ms linear both;animation-timeline:view()}}}
+/* 7 closing call: the lamp again */
+main>.close{position:relative;isolation:isolate;text-align:center;padding:128px 0 32px}
+.close::before{content:"";position:absolute;left:0;right:0;top:0;height:600px;z-index:-1;pointer-events:none;background:var(--light-core),var(--light-cone);-webkit-mask-image:linear-gradient(transparent,black 26%);mask-image:linear-gradient(transparent,black 26%)}
+.close h2{max-width:16em;margin:0 auto}
+.close .lead{margin:16px auto 0}
+/* lock-screen messages inside the wide card */
+.nt{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:var(--r-in);background:var(--surface-2);border:1px solid var(--border-hairline);font-size:.875rem;line-height:1.35;color:var(--ink-2)}
+.nt img{width:40px;height:40px;border-radius:10px;flex:none}.nt b{display:block}
 @media (max-width:920px){
- body{--flow-h:900px}
- section{padding:72px 0}
- .hero{padding-top:20px}
- .hero .wrap{grid-template-columns:1fr;gap:34px}
- .fan{height:430px;margin:0 calc(var(--gut)*-1)}.fan .f1{--pw:232px;margin-left:-116px;top:0}.fan .f0,.fan .f2{--pw:184px;top:58px}.fan .f0{margin-left:-236px}.fan .f2{margin-left:52px}
- .shelf{margin-top:-8px}.shelf .fr{--s:78px}
- .shelf .row>span:nth-child(n+5),.shelf .tags>span:nth-child(n+5){display:none}
- .shelf .tags>span{font-size:.8125rem}.tags em{font-size:.8125rem}
- .head{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:34px}
- .how .grid2{grid-template-columns:1fr}.stage{display:none}
- .step{min-height:0;max-width:none;background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);padding:28px 24px 0;margin-bottom:16px;overflow:hidden}
- .how.js .step{opacity:1}
- .step .n{font-size:3.75rem;margin-bottom:10px}.step p{font-size:1.0625rem}
- .win{display:flex;justify-content:center;align-items:flex-start;height:290px;margin:24px -24px 0;padding-top:26px;overflow:hidden;background:linear-gradient(165deg,#C9ECD4,#8FDBBB)}
- .win .phone{--pw:226px}
- .bento{display:flex;flex-direction:column}.bx{padding:28px 22px;min-height:0}
- .life .fr{--s:68px}.life>span{font-size:.875rem}.life em{font-size:.8125rem}
- .demo{flex-wrap:wrap;gap:4px 12px}.demo input{flex-basis:100%;order:3}.demo output{margin-left:auto}
- .dish{position:relative;right:auto;bottom:auto;width:84%;margin:18px auto -64px}
- .cart{grid-template-columns:1fr}
- .pledge{grid-template-columns:1fr;padding:6px 4px}.pledge div{padding:18px 20px}.pledge div+div{border-left:0;border-top:1px solid var(--line)}
- .band{border-radius:36px 36px 0 0;padding:72px 0 64px}
- .foods a:nth-child(n+5),.names a:nth-child(n+5){display:none}.foods img{width:66px;height:66px}.names a{font-size:.875rem}
- .faqgrid{grid-template-columns:1fr;gap:26px}
- .close{margin:0 12px;border-radius:32px;padding:72px 20px}
+ main>section{padding:72px 0}
+ .head{margin-bottom:32px}
+ .hero{padding-top:32px}
+ .stage{height:400px;margin-top:32px}.stage .phone{--pw:264px;margin-left:-132px}.stage::before{width:640px;height:560px;margin-left:-320px;top:-170px}
+ .lift{display:none}
+ .how .grid2{grid-template-columns:1fr}.pin{display:none}
+ .step{min-height:0;max-width:none;padding:24px 20px 0;margin-bottom:12px;overflow:hidden;background:var(--surface-1);border:1px solid var(--border-hairline);border-radius:var(--r);box-shadow:var(--card-shadow)}
+ .how.js .step h3{color:var(--ink)}.how.js .step p{color:var(--ink-2)}
+ .win{display:flex;justify-content:center;align-items:flex-start;height:280px;margin:24px -20px 0;padding-top:24px;overflow:hidden;background:var(--halo)}
+ .win .phone{--pw:224px}
+ .demo{grid-template-columns:1fr;gap:32px;padding:24px 20px 28px}.dial .fr{--s:196px}
+ .bento{grid-template-columns:1fr}.bx{padding:24px 20px}.wide{grid-row:auto}.wide .shot{margin-bottom:-250px}.wide .phone{--pw:260px}
+ .dish{width:210px;margin-right:-44px}
+ .proof{grid-template-columns:1fr;gap:40px}
+ .lib{grid-template-columns:repeat(2,minmax(0,1fr))}
+ main>.close{padding:88px 0 16px}
 }`.replace(/\n\s*/g, '\n').trim();
 
-const JS = `(function(){var S=[[0,[198,59,40]],[.24,[194,122,10]],[.46,[111,154,30]],[.74,[46,154,99]],[1,[46,154,99]]];
-function col(t){for(var i=1;i<5;i++)if(t<=S[i][0]){var a=S[i-1],b=S[i],u=(t-a[0])/(b[0]-a[0]||1);return'rgb('+a[1].map(function(c,j){return Math.round(c+(b[1][j]-c)*u)})+')'}return'rgb(46,154,99)'}
-var r=document.getElementById('days'),o=document.getElementById('daysout');
-if(r){var F=[].slice.call(document.querySelectorAll('.life [data-d]'));
-function draw(){var add=+r.value;F.forEach(function(el){var s=+el.dataset.s,d=+el.dataset.d-add,p=el.querySelectorAll('path'),n=p.length,x=d<0,pos=x?0:d<=3?.03+.07*d:.34+.66*Math.min(1,d/s),lit=x?0:Math.max(1,Math.round(pos*n)),c=col(pos);
-for(var i=0;i<n;i++)p[i].setAttribute('stroke',i<lit?c:x?'rgba(198,59,40,.42)':'rgba(30,42,22,.13)');
-var t=el.querySelector('em');t.textContent=x?'Expired':d===0?'Today':d===1?'1 day':d+' days';t.className=x?'late':d<=3?'soon':'ok'});
-o.textContent=add===0?'Today':add===1?'Tomorrow':'In '+add+' days'}
-r.addEventListener('input',draw)}
+// Ring demo data for the page script: the same numbers the food pages carry.
+const demoData = DEMO.map((f) => ({ a: f.art, n: f.name, d: f.left, s: f.shelf, r: f.recipe, m: f.minutes, u: `/food/${f.slug}/` }));
+const JS = `(function(){var D=${JSON.stringify(demoData)},S=[[0,[244,126,110]],[.24,[243,180,67]],[.46,[183,217,106]],[.74,[91,212,154]],[1,[91,212,154]]];
+function col(t){for(var i=1;i<5;i++)if(t<=S[i][0]){var a=S[i-1],b=S[i],u=(t-a[0])/(b[0]-a[0]||1);return'rgb('+a[1].map(function(c,j){return Math.round(c+(b[1][j]-c)*u)})+')'}return'rgb(91,212,154)'}
+var box=document.querySelector('.dial');
+if(box){var fr=box.querySelector('.fr'),img=fr.querySelector('img'),left=box.querySelector('.left'),rec=box.querySelector('.rec'),bs=[].slice.call(document.querySelectorAll('.picks button'));
+function show(k){var f=D[k],s=f.s,n=Math.round(24*Math.max(.62,Math.min(1,.62+.38*Math.log(Math.max(1,s))/Math.log(60)))),p=f.d<=3?.03+.07*Math.max(0,f.d):.34+.66*Math.min(1,f.d/s),lit=Math.max(1,Math.round(p*n)),c=col(p),q='';
+for(var i=0;i<n;i++){var a=i/n*Math.PI*2-Math.PI/2,x=Math.cos(a),y=Math.sin(a);q+='<path d="M'+(50+x*47.2).toFixed(1)+' '+(50+y*47.2).toFixed(1)+'L'+(50+x*37.2).toFixed(1)+' '+(50+y*37.2).toFixed(1)+'"'+(i<lit?' style="stroke:'+c+';--i:'+i+'"':'')+'/>'}
+var old=fr.querySelector('svg'),sv=old.cloneNode(false);sv.setAttribute('class','ring reset');sv.innerHTML=q;fr.replaceChild(sv,old);img.src='/assets/food/'+f.a+'.webp';
+left.textContent=f.n+': '+(f.d<=0?'use it today':f.d===1?'1 day left':f.d+' days left');rec.innerHTML='Rescue recipe: <a href="'+f.u+'">'+f.r+'</a>, '+f.m+' min.';
+bs.forEach(function(b,i){b.setAttribute('aria-pressed',i===k?'true':'false')});requestAnimationFrame(function(){requestAnimationFrame(function(){sv.setAttribute('class','ring')})})}
+bs.forEach(function(b,i){b.addEventListener('click',function(){show(i)})})}
 var h=document.querySelector('.how');
 if(h&&'IntersectionObserver'in window){h.classList.add('js');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)h.dataset.step=e.target.dataset.i})},{rootMargin:'-45% 0px -45% 0px'});
 [].forEach.call(h.querySelectorAll('.step'),function(s){io.observe(s)})}})();`;
 
+const d0 = DEMO[0];
 const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -179,7 +184,7 @@ const html = `<!DOCTYPE html>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${SITE}/">
 ${headShared}
-<link rel="preload" as="image" href="/assets/app/fridge.webp" imagesrcset="/assets/app/fridge-s.webp 468w, /assets/app/fridge.webp 780w" imagesizes="304px" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/app/fridge.webp" imagesrcset="/assets/app/fridge-s.webp 468w, /assets/app/fridge.webp 780w" imagesizes="340px" fetchpriority="high">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Spoiled">
 <meta property="og:title" content="${esc(title)}">
@@ -197,84 +202,75 @@ ${APP_ID ? `<meta name="apple-itunes-app" content="app-id=${esc(APP_ID)}">\n` : 
 </head>
 <body>
 ${header('/')}<main id="main">
-<div class="hero">
-  <div class="wrap">
-    <div>
-      <h1>Scan your receipt. Eat what's in your fridge before it spoils.</h1>
-      <p class="lead">One photo of your grocery receipt fills in your fridge, freezer and pantry. Spoiled shows what to use first and picks a dinner for it.</p>
-      <div class="cta" id="get">${badge()}<a class="more" href="#how">See how it works</a></div>
-      <p class="tiny">${STORE_URL ? 'Available on the App Store for iPhone.' : 'An iPhone app. Coming soon to the App Store.'}</p>
-    </div>
-    <div class="fan">
-      ${phone('freezer', 'The Freezer screen in Spoiled', { css: 244, lazy: false, cls: 'f0' })}
-      ${phone('pantry', 'The Pantry screen in Spoiled', { css: 244, lazy: false, cls: 'f2' })}
-      ${phone('fridge', 'The Fridge screen in Spoiled: milk, chicken thighs and strawberries stand on the top shelf to use first', { css: 304, lazy: false, cls: 'f1' })}
-    </div>
+<div class="hero"><div class="wrap">
+  <h1>Scan your receipt. Eat what's in your fridge before it spoils.</h1>
+  <p class="lead">One photo fills in your fridge, freezer and pantry. Spoiled shows what goes bad first and picks a dinner that uses it.</p>
+  <div class="cta" id="get"><a class="btn" href="#how">See how it works</a>${badge()}</div>
+  <p class="tiny">${STORE_URL ? 'Available on the App Store for iPhone.' : 'Made for iPhone.'}</p>
+  <div class="stage">
+    <div class="lift l1">${food('chicken', 1, 2, { lazy: false })}<span><b>Chicken thighs</b><em class="soon">1 day left</em></span></div>
+    <div class="lift l2"><img class="app" src="/assets/app/icon.png" width="192" height="192" alt=""><span><b>Your chicken thighs go bad tomorrow</b>Tonight: Sheet-Pan Chicken Fajitas</span></div>
+    ${phone('fridge', 'The Fridge screen in Spoiled: milk, chicken thighs and strawberries stand on the top shelf, each in a ring that shows the days it has left', { css: 340, lazy: false })}
   </div>
-</div>
-
-<div class="shelf"><div class="wrap">
-  <div class="row">${SHELF.map(([art, , d, s]) => `<span>${food(art, d, s, { lazy: false })}</span>`).join('')}</div>
-  <div class="ledge"></div>
-  <div class="tags">${SHELF.map(([, name, d]) => `<span>${name}<em class="${daysClass(d)}">${daysWord(d)}</em></span>`).join('')}</div>
 </div></div>
 
-<section class="how" id="how" data-step="0"><div class="wrap">
-  <div class="head"><h2>From receipt to dinner in three small steps.</h2><p class="lead">You shop like always. Spoiled does the remembering.</p></div>
+<section class="how" id="how" data-step="0" aria-labelledby="how-h"><div class="wrap">
+  <div class="head"><h2 id="how-h">From receipt to dinner in three steps.</h2><p class="lead">You shop like always. Spoiled does the remembering.</p></div>
   <div class="grid2">
-    <div>
-${STEPS.map(([shot, h, p, alt], i) => `      <div class="step" data-i="${i}"><div class="n" aria-hidden="true">${i + 1}</div><h3>${h}</h3><p>${p}</p><div class="win">${phone(shot, alt, { css: 226 })}</div></div>`).join('\n')}
+    <ol>
+${STEPS.map(([shot, h, p, alt], i) => `      <li class="step" data-i="${i}"><h3>${h}</h3><p>${p}</p><div class="win">${phone(shot, alt, { css: 224 })}</div></li>`).join('\n')}
+    </ol>
+    <div><div class="pin" aria-hidden="true">${STEPS.map(([shot]) => phone(shot, '', { css: 286 })).join('')}</div></div>
+  </div>
+</div></section>
+
+<section aria-labelledby="ring-h" style="padding-top:0"><div class="wrap">
+  <div class="card demo rv">
+    <div><h2 id="ring-h">Every food gets a ring.</h2><p class="lead" style="margin-top:16px">The lit part is the life it has left. Pick a food to see its ring, and what Spoiled would cook with it.</p>
+      <div class="picks" role="group" aria-label="Pick a food">${DEMO.map((f, i) => `<button type="button" aria-pressed="${i === 0}"><img src="/assets/food/${f.art}.webp" width="256" height="256" alt="" loading="lazy" decoding="async">${f.name}</button>`).join('')}</div></div>
+    <div class="dial" role="status" aria-live="polite">
+      ${food(d0.art, d0.left, d0.shelf)}
+      <p class="left">${d0.name}: ${leftWord(d0.left).toLowerCase()}</p>
+      <p class="rec">Rescue recipe: <a href="/food/${d0.slug}/">${esc(d0.recipe)}</a>, ${d0.minutes} min.</p>
     </div>
-    <div><div class="stage" aria-hidden="true">${STEPS.map(([shot]) => phone(shot, '', { css: 286 })).join('')}</div></div>
   </div>
 </div></section>
 
-<section style="padding-top:0"><div class="wrap">
-  <div class="head"><h2>Small things that save the food.</h2><p class="lead">Four quiet helpers. None of them ask for your time.</p></div>
+<section aria-labelledby="feat-h" style="padding-top:0"><div class="wrap">
+  <div class="head"><h2 id="feat-h">Three quiet helpers.</h2><p class="lead">None of them ask for your time.</p></div>
   <div class="bento">
-    <div class="bx t-fridge c7 rv"><h3>A little clock on every food.</h3><p>Each food gets a ring that shows how much life is left. Green means plenty of time. Amber means use it soon.</p>
-      <div class="life">${DEMO.map(([art, name, d, s]) => `<span data-d="${d}" data-s="${s}">${food(art, d, s)}${name}<em class="${daysClass(d)}">${daysWord(d)}</em></span>`).join('')}</div>
-      <div class="demo"><label for="days">Move time forward</label><input type="range" id="days" min="0" max="20" value="0"><output id="daysout" for="days">Today</output></div></div>
-    <div class="bx t-pantry c5 rv"><h3>Dinner from what you already bought.</h3><p>Rescue recipes use the foods that are about to turn.</p>
+    <div class="card bx wide rv"><h3>One nudge, right when you ask what's for dinner.</h3><p>Around the time you cook, Spoiled tells you what needs using and a dish for it. One message a day.</p>
+      <div class="shot">${phone('lock', 'An iPhone lock screen with a Spoiled message: your chicken thighs go bad tomorrow, tonight sheet-pan chicken fajitas', { css: 300 })}</div></div>
+    <div class="card bx rv"><h3>Dinner from what you already bought.</h3><p>Rescue recipes use the foods that are about to turn.</p>
       <img class="dish" src="/assets/dishes/creamy-tuscan-chicken-spinach-pasta.webp" width="480" height="480" alt="A bowl of creamy chicken and spinach pasta" loading="lazy" decoding="async"></div>
-    <div class="bx t-freezer c5 rv"><h3>One nudge, right when you ask what's for dinner.</h3><p>The dinner nudge is one message a day. No nagging.</p>
-      <div class="nts">${note('Your chicken thighs go bad tomorrow', 'Tonight: Sheet-Pan Chicken Fajitas')}${note('Your strawberries go bad in 2 days', 'Tap for a recipe that uses it up.')}</div></div>
-    <div class="bx t-plain c7 rv"><h3>Your next list writes itself.</h3><p>Finish the milk and it lands in your restock cart. So do foods that ran out of time.</p>
-      <ul class="cart">${cartRow('milk', 'Whole milk', 'Finished today')}${cartRow('eggs', 'Eggs', 'Running low')}${cartRow('banana', 'Bananas', 'Finished yesterday')}${cartRow('garlic', 'Garlic', 'Expired')}</ul></div>
+    <div class="card bx rv"><h3>Your next list writes itself.</h3><p>Finish the milk and it lands in your restock cart.</p>
+      <ul class="cart">${cartRow('milk', 'Whole milk', 'Finished today')}${cartRow('eggs', 'Eggs', 'Running low')}${cartRow('banana', 'Bananas', 'Finished yesterday')}</ul></div>
   </div>
 </div></section>
 
-<section style="padding-top:0"><div class="wrap">
-  <div class="card pledge rv">
-    <div><h3>Read, then deleted.</h3><p>Your receipt photo is read to find your groceries. Then we delete it.</p></div>
-    <div><h3>Never sold.</h3><p>We do not sell your data. We do not track you across other apps or websites.</p></div>
-    <div><h3>Plain rules.</h3><p>The <a href="/privacy">Privacy Policy</a> says what we keep, in words you can read.</p></div>
-  </div>
+<section aria-labelledby="proof-h" style="padding-top:0"><div class="wrap proof">
+  <div><h2 id="proof-h" class="head" style="margin-bottom:32px">Our pledge.</h2>
+    <ul class="pledge"><li>Built independently for iPhone.</li><li>Your receipt photo is read, then deleted.</li><li>We do not sell your data.</li></ul></div>
+  <dl class="facts">
+    <div><dt>Times from USDA and FDA guidance</dt><dd>Storage times are based on USDA FoodKeeper and FDA guidance. They are estimates, so always check the date on the package.</dd></div>
+    <div><dt>${slugs.length} food pages, free to read</dt><dd>Each one has a working "Is it still good?" calculator. No sign-up.</dd></div>
+    <div><dt>Plain rules</dt><dd>The <a href="/privacy">Privacy Policy</a> says what we keep, in words you can read.</dd></div>
+  </dl>
 </div></section>
 
-<div class="band"><div class="wrap">
-  <div class="head"><h2>How long does it really last?</h2><div><p class="lead" style="margin-bottom:20px;color:#4A3D22">A free guide with plain answers for ${slugs.length} everyday foods, based on USDA FoodKeeper and FDA guidance. Each page has a quick "Is it still good?" check.</p><a class="btn" href="/food/">Open the food guide</a></div></div>
-  <div class="rv">
-    <div class="foods">${guide.map((g) => `<a href="/food/${g.slug}/" tabindex="-1" aria-hidden="true"><img src="/assets/food/${g.art}.webp" width="256" height="256" alt="" loading="lazy" decoding="async"></a>`).join('')}</div>
-    <div class="ledge"></div>
-    <div class="names">${guide.map((g) => `<a href="/food/${g.slug}/">${esc(g.name)}</a>`).join('')}</div>
-  </div>
-</div></div>
-
-<section id="faq"><div class="wrap faqgrid">
-  <div><h2>Questions</h2><p class="lead" style="margin-top:16px">Something else? Write to <a href="mailto:support@tryspoiled.com">support@tryspoiled.com</a>.</p></div>
-  <div class="faq">
-${FAQ.map(([q, a], i) => `    <details${i === 0 ? ' open' : ''}><summary>${q}</summary><p>${a}</p></details>`).join('\n')}
-  </div>
+<section aria-labelledby="lib-h" style="padding-top:0"><div class="wrap">
+  <div class="head"><h2 id="lib-h">How long does it really last?</h2><p class="lead">Look up any of ${slugs.length} everyday foods. Every page gives the time, the signs it has gone bad, and how to store it.</p></div>
+  <div class="lib">${library.map((g) => `<a class="card" href="/food/${g.slug}/"><img src="/assets/food/${g.art}.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><b>${esc(g.name)}</b><span>${esc(g.time)}</span></a>`).join('')}</div>
+  <p class="more"><a href="/food/">See all ${slugs.length} foods</a></p>
 </div></section>
 
-<div class="close rv">
+<div class="close"><div class="wrap">
   <h2>Tonight, cook what you already bought.</h2>
   <p class="lead">Scan one receipt and see what to use first.</p>
-  ${badge()}
-</div>
+  <div class="cta"><a class="btn" href="${STORE_URL || '#get'}">Get Spoiled</a></div>
+</div></div>
 </main>
-${footer}<script>${JS}</script>
+${footer(groups)}<script>${JS}</script>
 </body>
 </html>
 `;
@@ -285,9 +281,9 @@ for (const [file, href] of [['support.html', '/support'], ['privacy.html', '/pri
   const path = join(root, file);
   if (!existsSync(path)) continue;
   let page = readFileSync(path, 'utf8');
-  const cut = (re, to) => { if (!re.test(page)) throw new Error(`${file}: cannot find ${re}`); page = page.replace(re, to); };
+  const cut = (re, to) => { if (!re.test(page)) throw new Error(`${file}: cannot find ${re}`); page = page.replace(re, () => to); };
   cut(/(?:<a class="skip"[^>]*>[^<]*<\/a>\s*)?<header class="site">[\s\S]*?<\/header>\r?\n?/, header(href));
-  cut(/<footer class="site">[\s\S]*?<\/footer>\r?\n?/, footer);
+  cut(/<footer class="site">[\s\S]*?<\/footer>\r?\n?/, footer(groups));
   cut(/(?:<meta name="color-scheme"[^>]*>\r?\n<meta name="theme-color"[^>]*>\r?\n)?<link rel="icon"[^>]*>\r?\n(?:<link rel="preload"[^>]*>\r?\n)?<link rel="stylesheet" href="\/style\.css">/, headShared);
   page = page.replace(/<main id="main"(?: class="plain")?>/, '<main id="main" class="plain">');
   writeFileSync(path, page);

@@ -13,7 +13,7 @@
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { APP_ID, SITE, STORE_URL, badge, config, esc, footer, headShared, header, phone, ring, root } from './site.mjs';
+import { APP_ID, SITE, STORE_URL, config, esc, footer, headShared, header, phone, ring, root } from './site.mjs';
 
 const readJson = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
 const { foods, commit, commitDate } = readJson('food-data/catalog.json');
@@ -167,7 +167,7 @@ function related(p) {
 // ── HTML ────────────────────────────────────────────────────────────────────
 // The header, footer and shared tags come from scripts/site.mjs, so every page of the site carries the same ones.
 // `place` sets the colour flow at the top of the page: a fridge food is mint, a pantry food warm, a freezer food blue.
-function head({ title, description, url, image, type = 'article', jsonld, scripts = '', place = 'fridge' }) {
+function head({ title, description, url, image, type = 'article', jsonld, scripts = '' }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -192,26 +192,30 @@ ${headShared}
 ${APP_ID ? `<meta name="apple-itunes-app" content="app-id=${esc(APP_ID)}, app-argument=${url}">\n` : ''}${scripts}<style>${CSS}</style>
 <script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>
 </head>
-<body class="p-${place}">
+<body>
 ${header('/food/')}`;
 }
 
 const NOTE = `<p class="meta fine">Storage times are estimates based on USDA FoodKeeper and FDA guidance, not a guarantee that a food is safe. Always check the date on the package. When in doubt, throw it out. <a href="/terms">Terms</a> &middot; Food icons: <a href="/assets/food/LICENSE.md">credits</a></p>
 `;
-const FOOT = `${footer}</body>
+const GROUPS = CATEGORIES.filter(([k]) => pages.some((p) => p.category === k));
+const FOOT = `${footer(GROUPS)}</body>
 </html>
 `;
+// Every page's JSON-LD names the same publisher and site.
+const ORG = { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Spoiled', url: `${SITE}/`, logo: { '@type': 'ImageObject', url: `${SITE}/favicon.svg` } };
+const WEBSITE = { '@type': 'WebSite', '@id': `${SITE}/#site`, url: `${SITE}/`, name: 'Spoiled', publisher: { '@id': `${SITE}/#org` } };
 
 function cta(p) {
   const what = p ? `Scan your grocery receipt and Spoiled adds ${p.low} to your fridge, freezer or pantry by itself, then reminds you before ${verb(p, 'it goes', 'they go')} bad.`
     : 'Scan your grocery receipt and Spoiled fills your fridge, freezer and pantry by itself, then reminds you before food goes bad.';
-  return `<section class="cta" aria-labelledby="cta-h">
+  return `<section class="cta card" aria-labelledby="cta-h">
 <div>
 <h2 id="cta-h">Track ${p ? esc(p.low) : 'your food'} in Spoiled</h2>
 <p>${esc(what)} It also suggests recipes that use up what is about to spoil.</p>
-${badge()}
+<p><a class="btn" href="${STORE_URL || '/#get'}">Get Spoiled</a></p>
 </div>
-<div class="shot" aria-hidden="true">${phone('fridge', '', { css: 240 })}</div>
+<div class="shot" aria-hidden="true">${phone('fridge', '', { css: 200 })}</div>
 </section>
 `;
 }
@@ -241,6 +245,7 @@ function calcSection(p) {
   const radio = (name, value, label, checked) => `<label class="chip"><input type="radio" name="${name}" value="${value}"${checked ? ' checked' : ''}><span>${esc(label)}</span></label>`;
   const verbNoun = ['meat', 'seafood', 'other'].includes(p.category) ? 'buy or cook' : 'buy';
   return `<section class="calc" id="still-good" aria-labelledby="${id('h')}" data-shelf="${p.shelfLifeDays}" data-prime="${p.primeDays}" data-place="${p.storage}" data-freeze="${p.n.freeze.verdict}" data-sealed="${SEALED(p) ? 1 : 0}" data-cold="${COLD(p) ? 1 : 0}" data-fresh="${FRESH(p) ? 1 : 0}" data-opened="${esc(p.n.opened ?? '')}" data-name="${esc(p.low)}" data-many="${p.many ? 1 : 0}" data-art="/assets/food/${p.art}.webp">
+<div class="calc-art"><span class="fr">${ring(p.shelfLifeDays, p.shelfLifeDays)}<img src="/assets/food/${p.art}.webp" width="256" height="256" alt="3D illustration of ${esc(p.low)}" fetchpriority="high" decoding="async" style="view-transition-name:food-icon-${p.slug}"></span></div>
 <h2 id="${id('h')}">Is it still good?</h2>
 <fieldset><legend>When did you ${verbNoun} ${verb(p, 'it', 'them')}?</legend>
 <div class="chips">${chipsFor(p.shelfLifeDays).map(([d, l], i) => radio('bought', d, l, i === 0)).join('')}<label class="chip date"><input type="radio" name="bought" value="date"><span>Pick a date</span></label><input type="date" class="pick" aria-label="Date you got it" hidden></div>
@@ -251,8 +256,8 @@ function calcSection(p) {
 <fieldset><legend>${FRESH(p) ? 'Whole or cut?' : 'Opened?'}</legend>
 <div class="chips">${radio('opened', 0, FRESH(p) ? 'Whole' : 'Unopened', true)}${radio('opened', 1, FRESH(p) ? 'Cut' : 'Opened', false)}</div>
 </fieldset>
-<output class="calc-out" aria-live="polite"><span><strong>${esc(answer(p))}</strong> Choose when you got ${verb(p, 'it', 'them')} to see a date.</span></output>
-<p class="calc-cta"><a class="btn" href="${STORE_URL || '/#get'}">Get a reminder in Spoiled</a></p>
+<output class="calc-out" role="status" aria-live="polite"><span><strong>${esc(answer(p))}</strong> Choose when you got ${verb(p, 'it', 'them')} to see a date.</span></output>
+<p class="calc-cta"><a href="${STORE_URL || '/#get'}">Get a reminder before ${verb(p, 'it goes', 'they go')} bad, in Spoiled</a></p>
 </section>
 `;
 }
@@ -271,6 +276,16 @@ ${v.description ? `<p class="soft">${esc(v.description)}</p>` : ''}
 const videoLd = (p) => (p.video?.src ? [{ '@type': 'VideoObject', name: p.video.title || `${p.name} in under a minute`,
   description: p.video.description || answer(p), thumbnailUrl: `${SITE}${p.video.poster || `/assets/food/${p.art}.webp`}`,
   uploadDate: p.video.uploadDate || MODIFIED, contentUrl: `${SITE}${p.video.src}`, ...(p.video.duration ? { duration: p.video.duration } : {}) }] : []);
+
+// Build-time lifespan bar for the place the food is kept: the best-quality stretch, then the rest of its safe time.
+// Both numbers are the catalog's own (primeDays, shelfLifeDays).
+function lifeBar(p) {
+  const best = Math.min(p.primeDays, p.shelfLifeDays); const pct = Math.round(best / p.shelfLifeDays * 1000) / 10;
+  const two = best < p.shelfLifeDays;
+  return `<div class="lifebar" role="img" aria-label="${two ? `Best within ${span(best)}, lasts about ${span(p.shelfLifeDays)}` : `Lasts about ${span(p.shelfLifeDays)}`} in the ${PLACE[p.storage]}"><i style="width:${two ? pct : 100}%"></i></div>
+<p class="lifekey">${two ? `<span>Best within ${span(best)}</span>` : ''}<span>Lasts about ${span(p.shelfLifeDays)} in the ${PLACE[p.storage]}</span></p>
+`;
+}
 
 function foodPage(p) {
   const ans = answer(p);
@@ -298,13 +313,12 @@ function foodPage(p) {
   const jsonld = {
     '@context': 'https://schema.org',
     '@graph': [
+      ORG, WEBSITE,
       { '@type': 'Article', '@id': `${p.url}#article`, headline: cap(h1), description, image: img, inLanguage: 'en-US',
         datePublished: config.published, dateModified: MODIFIED, mainEntityOfPage: p.url,
         about: { '@type': 'Thing', name: p.name },
-        author: { '@type': 'Organization', name: 'Spoiled', url: `${SITE}/` },
-        publisher: { '@type': 'Organization', name: 'Spoiled', url: `${SITE}/`, logo: { '@type': 'ImageObject', url: `${SITE}/favicon.svg` } },
+        author: { '@id': `${SITE}/#org` }, publisher: { '@id': `${SITE}/#org` }, isPartOf: { '@id': `${SITE}/#site` },
         citation: ['https://www.foodsafety.gov/keep-food-safe/foodkeeper-app', 'https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely'] },
-      { '@type': 'FAQPage', '@id': `${p.url}#faq`, mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
         { '@type': 'ListItem', position: 2, name: 'Food storage guide', item: `${SITE}/food/` },
@@ -321,16 +335,13 @@ function foodPage(p) {
 <li><a href="/food/">Food storage guide</a></li>
 ${CAT[p.category] === p.name ? '' : `<li><a href="/food/#${p.category}">${esc(CAT[p.category])}</a></li>\n`}<li aria-current="page">${esc(p.name)}</li>
 </ol></nav>
-<div class="fhero">
-<div class="ftxt">
+<div class="fgrid">
+<div class="fhead">
 <h1>${esc(cap(h1))}</h1>
 <p class="answer"><strong>${esc(ans)}</strong> ${esc(n.about)}</p>
-<p class="meta">Updated <time datetime="${MODIFIED}">${new Date(`${MODIFIED}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time>. Based on USDA FoodKeeper and FDA guidance.</p>
+${lifeBar(p)}<p class="meta">Updated <time datetime="${MODIFIED}">${new Date(`${MODIFIED}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time>. Source: USDA FoodKeeper and FDA guidance. Fridge at or below 40°F (4°C), freezer at 0°F (-18°C).</p>
 </div>
-<div class="fart"><span class="fr">${ring(p.shelfLifeDays, p.shelfLifeDays)}<img src="/assets/food/${p.art}.webp" width="256" height="256" alt="3D illustration of ${esc(p.low)}" fetchpriority="high" decoding="async"></span><div class="ledge"></div></div>
-</div>
-<div class="fbody">
-${calcSection(p)}<article class="card">
+${calcSection(p)}<article>
 <h2 id="how-long" class="first">${esc(p.name)} storage times</h2>
 <div class="table"><table>
 <caption>How long ${esc(p.low)} ${verb(p, 'keeps', 'keep')} in each place</caption>
@@ -344,7 +355,8 @@ ${cmp ? `<p>${esc(cmp)}</p>\n` : ''}
 <ul>
 ${n.signs.map((s) => `<li>${esc(s)}</li>`).join('\n')}
 </ul>
-<p class="safety"><strong>When in doubt, throw it out.</strong> Storage times are estimates, and a food can spoil sooner if it was left out, kept too warm or handled with dirty hands.${COLD(p) ? ' USDA advises not leaving perishable food at room temperature for more than 2 hours (1 hour above 90°F).' : ''} Never taste food to check if it is safe. Follow the package label if it says something different.</p>
+${COLD(p) ? `<div class="twohour"><p><strong>Out of the fridge: 2 hours at most.</strong> 1 hour if it is hotter than 90°F.</p><div class="bar" role="img" aria-label="A bar showing 2 hours as the limit, and 1 hour on a hot day"><i></i></div><p class="key"><span>Now</span><span>1 hour</span><span>2 hours</span></p></div>
+` : ''}<p class="safety"><strong>When in doubt, throw it out.</strong> Storage times are estimates, and a food can spoil sooner if it was left out, kept too warm or handled with dirty hands.${COLD(p) ? ' USDA advises not leaving perishable food at room temperature for more than 2 hours (1 hour above 90°F).' : ''} Never taste food to check if it is safe. Follow the package label if it says something different.</p>
 
 <h2 id="store">How to store ${esc(p.low)} so ${verb(p, 'it lasts', 'they last')} longer</h2>
 <ul>
@@ -382,8 +394,8 @@ ${rel.map((q) => tile(q)).join('\n')}
 ${FOOT}`;
 }
 
-function tile(q) {
-  return `<li><a href="/food/${q.slug}/"><img src="/assets/food/${q.art}.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>${esc(q.name)}</strong><span>${esc(span(q.shelfLifeDays))}, ${PLACE[q.storage]}</span></span></a></li>`;
+function tile(q, morph) {
+  return `<li><a href="/food/${q.slug}/"><img src="/assets/food/${q.art}.webp" width="48" height="48" alt="" loading="lazy" decoding="async"${morph === true ? ` style="view-transition-name:food-icon-${q.slug}"` : ''}><span><strong>${esc(q.name)}</strong><span>${esc(span(q.shelfLifeDays))}, ${PLACE[q.storage]}</span></span></a></li>`;
 }
 
 function indexPage() {
@@ -393,8 +405,9 @@ function indexPage() {
   const groups = CATEGORIES.map(([k, label]) => [k, label, pages.filter((p) => p.category === k).sort((a, b) => a.name.localeCompare(b.name))])
     .filter(([, , list]) => list.length);
   const jsonld = { '@context': 'https://schema.org', '@graph': [
+    ORG, WEBSITE,
     { '@type': 'CollectionPage', '@id': `${url}#page`, name: 'Food storage guide', description, url, inLanguage: 'en-US',
-      dateModified: MODIFIED, publisher: { '@type': 'Organization', name: 'Spoiled', url: `${SITE}/` },
+      dateModified: MODIFIED, publisher: { '@id': `${SITE}/#org` }, isPartOf: { '@id': `${SITE}/#site` },
       mainEntity: { '@type': 'ItemList', numberOfItems: pages.length,
         itemListElement: pages.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: p.url })) } },
     { '@type': 'BreadcrumbList', itemListElement: [
@@ -413,14 +426,14 @@ function indexPage() {
 ${groups.map(([k, label]) => `<li><a href="#${k}">${esc(label)}</a></li>`).join('\n')}
 </ul></nav>
 </div>
-${groups.map(([k, label, list]) => `<section class="card group" aria-labelledby="${k}">
+${groups.map(([k, label, list]) => `<section class="group" aria-labelledby="${k}">
 <h2 id="${k}">${esc(label)}</h2>
 <ul class="tiles">
-${list.map(tile).join('\n')}
+${list.map((q) => tile(q, true)).join('\n')}
 </ul>
 </section>`).join('\n')}
 ${cta(null)}
-<div class="card group">
+<div class="group">
 ${SOURCES}${NOTE}</div>
 </main>
 ${FOOT}`;

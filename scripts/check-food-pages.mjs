@@ -85,7 +85,9 @@ for (const file of pages) {
         if (g.itemListElement.at(-1).item !== url) bad(file, 'last breadcrumb is not this page');
       }
     }
-    if (file !== 'food/index.html' && !(types.includes('Article') && types.includes('FAQPage'))) bad(file, 'food page needs Article and FAQPage');
+    if (file !== 'food/index.html' && !types.includes('Article')) bad(file, 'food page needs Article');
+    for (const t of ['FAQPage', 'HowTo', 'SoftwareApplication']) if (types.includes(t)) bad(file, `${t} JSON-LD does not belong on a food page`);
+    if (!graph.some((g) => g['@id'] === `${SITE}/#org`)) bad(file, 'JSON-LD has no Organization with the site id');
   }
 
   // The direct answer must come in the first 50 words of the main content.

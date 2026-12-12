@@ -29,29 +29,34 @@
     return new Date(+p[0], +p[1] - 1, +p[2]);
   }
 
-  // The answer shows the food in its tick ring, the same ring the app draws: the lit share is the life left.
+  // The card's tick ring is the same ring the app draws: the lit share is the life left. It is drawn at build time,
+  // so it is there without this script; each choice redraws it.
   var life = null; // days left for the ring; null draws an empty ring, below zero a red one
-  var STOPS = [[0, [198, 59, 40]], [.24, [194, 122, 10]], [.46, [111, 154, 30]], [.74, [46, 154, 99]], [1, [46, 154, 99]]];
+  var art = box.querySelector('.calc-art .fr');
+  var STOPS = [[0, [244, 126, 110]], [.24, [243, 180, 67]], [.46, [183, 217, 106]], [.74, [91, 212, 154]], [1, [91, 212, 154]]];
   function col(t) {
     for (var i = 1; i < 5; i++) if (t <= STOPS[i][0]) {
       var a = STOPS[i - 1], b = STOPS[i], u = (t - a[0]) / (b[0] - a[0] || 1);
       return 'rgb(' + a[1].map(function (c, j) { return Math.round(c + (b[1][j] - c) * u); }) + ')';
     }
-    return 'rgb(46,154,99)';
+    return 'rgb(91,212,154)';
   }
   function ring() {
-    if (!d.art) return '';
+    if (!art) return;
     var k = .62 + .38 * Math.log(Math.max(1, shelf)) / Math.log(60), n = Math.round(24 * Math.max(.62, Math.min(1, k)));
     var gone = life !== null && life < 0;
     var pos = life === null || gone ? 0 : life <= 3 ? .03 + .07 * life : .34 + .66 * Math.min(1, life / shelf);
     var lit = life === null || gone ? 0 : Math.max(1, Math.round(pos * n)), c = col(pos), q = '';
     for (var i = 0; i < n; i++) {
       var a = i / n * Math.PI * 2 - Math.PI / 2, x = Math.cos(a), y = Math.sin(a);
-      q += '<path d="M' + (50 + x * 47.2).toFixed(1) + ' ' + (50 + y * 47.2).toFixed(1) + 'L' + (50 + x * 37.2).toFixed(1) + ' ' + (50 + y * 37.2).toFixed(1) + '" stroke="' + (i < lit ? c : gone ? 'rgba(198,59,40,.42)' : 'rgba(30,42,22,.13)') + '"/>';
+      q += '<path d="M' + (50 + x * 47.2).toFixed(1) + ' ' + (50 + y * 47.2).toFixed(1) + 'L' + (50 + x * 37.2).toFixed(1) + ' ' + (50 + y * 37.2).toFixed(1) + '"' + (i < lit ? ' style="stroke:' + c + '"' : '') + '/>';
     }
-    return '<span class="fr"><svg viewBox="0 0 100 100" fill="none" stroke-width="4.6" stroke-linecap="round" aria-hidden="true">' + q + '</svg><img src="' + esc(d.art) + '" width="256" height="256" alt=""></span>';
+    var old = art.querySelector('svg'), fresh = old.cloneNode(false);
+    fresh.setAttribute('class', gone ? 'ring gone' : 'ring');
+    fresh.innerHTML = q;
+    art.replaceChild(fresh, old);
   }
-  function say(html) { out.innerHTML = ring() + '<span>' + html + '</span>'; }
+  function say(html) { ring(); out.innerHTML = '<span>' + html + '</span>'; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   function update() {

@@ -1,7 +1,8 @@
 // Shared parts of every page: header, footer, the App Store badge, the tick ring and the phone frame.
-// Used by scripts/build-home.mjs (home page, legal pages) and scripts/build-food-pages.mjs (food guide).
-// The look is the app's light palette (Pistachio) with the three place colours as soft colour flows:
-// fridge = mint, pantry = warm butter, freezer = ice blue. One accent (leaf green) for buttons and links.
+// Used by scripts/build-home.mjs (home page, plain pages) and scripts/build-food-pages.mjs (food guide).
+// The look follows the owner's research playbook: a dark canvas lit from overhead, glass cards, one accent.
+// Colours live only in style.css (:root). This file writes no colour except the tick ring's lit ticks,
+// which are the app's own freshness colours and belong inside the ring.
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,71 +17,70 @@ export const FONT = '/assets/fonts/outfit-600semibold.woff2';
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-/** Tags every page shares. `place` picks the colour flow behind the top of the page: fridge, pantry or freezer. */
-export const headShared = `<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#CFEBD2">
+/** Tags every page shares. */
+export const headShared = `<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080A">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${FONT}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">`;
 
 export function header(current = '') {
-  const a = (href, label, cls = '') => `<a href="${href}"${cls ? ` class="${cls}"` : ''}${current === href ? ' aria-current="page"' : ''}>${label}</a>`;
+  const a = (href, label) => `<a href="${href}"${current === href ? ' aria-current="page"' : ''}>${label}</a>`;
   return `<a class="skip" href="#main">Skip to content</a>
-<header class="site">
-  <a class="brand" href="/" aria-label="Spoiled home">Spoiled<span>.</span></a>
+<header class="site"><div>
+  <a class="brand" href="/" aria-label="Spoiled home">Spoiled</a>
   <nav class="site" aria-label="Pages">
     ${a('/food/', 'Food guide')}
     ${a('/support', 'Support')}
     <a class="get" href="${STORE_URL || '/#get'}">Get the app</a>
   </nav>
-</header>
+</div></header>
 `;
 }
 
-export const footer = `<footer class="site">
-  <span>Spoiled &middot; <a href="mailto:support@tryspoiled.com">support@tryspoiled.com</a></span>
-  <nav aria-label="Footer">
-    <a href="/food/">Food guide</a>
-    <a href="/support">Support</a>
-    <a href="/privacy">Privacy Policy</a>
-    <a href="/terms">Terms of Use</a>
-  </nav>
-</footer>
+/** Four columns. Every link goes to a page that exists. `groups` are the food guide's own sections. */
+export function footer(groups = []) {
+  const col = (title, links) => `  <div><h2>${title}</h2><ul>${links.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join('')}</ul></div>`;
+  return `<footer class="site"><div>
+${col('Spoiled', [[STORE_URL || '/#get', 'Get the app'], ['/#how', 'How it works'], ['/support', 'Support'], ['mailto:support@tryspoiled.com', 'support@tryspoiled.com']])}
+${col('Storage guides', groups.length ? groups.slice(0, 5).map(([k, label]) => [`/food/#${k}`, label]) : [['/food/', 'All food groups']])}
+${col('Tools', [['/food/milk/#still-good', 'Is it still good? calculator'], ['/food/', 'All foods A to Z']])}
+${col('Legal', [['/privacy', 'Privacy Policy'], ['/terms', 'Terms of Use'], ['/terms', 'Food safety notice']])}
+  <p class="fine">Storage times on this site are estimates based on USDA FoodKeeper and FDA guidance. When in doubt, throw it out.</p>
+</div></footer>
 `;
+}
 
-// Stand-in for Apple's badge. At launch, swap the inner markup for Apple's official artwork (unchanged, 40px or taller).
-const APPLE = 'M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701';
+/** Apple's official "Download on the App Store" badge (assets/app-store-badge.svg, artwork unchanged). One per screen. */
 export function badge() {
-  return `<a class="badge" href="${STORE_URL || '/#get'}"${STORE_URL ? '' : ' data-soon'} aria-label="${STORE_URL ? 'Download on the App Store' : 'Spoiled is coming to the App Store'}"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="${APPLE}"/></svg><span><small>${STORE_URL ? 'Download on the' : 'Coming soon to the'}</small><b>App Store</b></span></a>`;
+  return `<a class="badge" href="${STORE_URL || '/#get'}"><img src="/assets/app-store-badge.svg" width="120" height="40" alt="Download on the App Store"></a>`;
 }
 
-// ── Tick ring: the app's expiry ring (src/theme/ticks.ts), light palette. The lit share is the life left. ──
-const STOPS = [[0, [198, 59, 40]], [0.24, [194, 122, 10]], [0.46, [111, 154, 30]], [0.74, [46, 154, 99]], [1, [46, 154, 99]]];
+// ── Tick ring: the app's expiry ring (src/theme/ticks.ts). The lit share is the life left. ──
+const STOPS = [[0, [244, 126, 110]], [0.24, [243, 180, 67]], [0.46, [183, 217, 106]], [0.74, [91, 212, 154]], [1, [91, 212, 154]]];
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
-function colAt(t) {
+export function colAt(t) {
   for (let i = 1; i < STOPS.length; i++) {
     if (t <= STOPS[i][0]) {
       const [a, ca] = STOPS[i - 1]; const [b, cb] = STOPS[i]; const u = (t - a) / (b - a || 1);
       return `rgb(${ca.map((c, j) => Math.round(c + (cb[j] - c) * u)).join(',')})`;
     }
   }
-  return 'rgb(46,154,99)';
+  return 'rgb(91,212,154)';
 }
-/** d = days left (negative = expired), s = shelf life in days. Returns an inline SVG, 100 units wide. */
+/** How many ticks a food's ring has: short-lived foods get fewer (about two thirds at 2 days, all 24 at 60 days). */
+export const ticks = (s) => Math.round(24 * clamp(0.62 + 0.38 * Math.log(Math.max(1, s)) / Math.log(60), 0.62, 1));
+export const lifePos = (d, s) => (d < 0 ? 0 : d <= 3 ? 0.03 + 0.21 * clamp(d, 0, 3) / 3 : 0.34 + 0.66 * clamp(d / s));
+/** d = days left (negative = expired), s = shelf life in days. Inline SVG, 100 units wide. Unlit ticks take the track token. */
 export function ring(d, s) {
-  const k = 0.62 + 0.38 * Math.log(Math.max(1, s)) / Math.log(60);
-  const n = Math.round(24 * clamp(k, 0.62, 1));
-  const expired = d < 0;
-  const pos = expired ? 0 : d <= 3 ? 0.03 + 0.21 * clamp(d, 0, 3) / 3 : 0.34 + 0.66 * clamp(d / s);
-  const lit = expired ? 0 : Math.max(1, Math.round(pos * n));
-  const col = colAt(pos);
-  const track = expired ? 'rgba(198,59,40,.42)' : 'rgba(30,42,22,.13)';
+  const n = ticks(s); const gone = d < 0; const pos = lifePos(d, s);
+  const lit = gone ? 0 : Math.max(1, Math.round(pos * n)); const col = colAt(pos);
   let q = '';
   for (let i = 0; i < n; i++) {
     const a = i / n * Math.PI * 2 - Math.PI / 2; const c = Math.cos(a); const si = Math.sin(a);
-    q += `<path d="M${(50 + c * 47.2).toFixed(1)} ${(50 + si * 47.2).toFixed(1)}L${(50 + c * 37.2).toFixed(1)} ${(50 + si * 37.2).toFixed(1)}" stroke="${i < lit ? col : track}"/>`;
+    q += `<path d="M${(50 + c * 47.2).toFixed(1)} ${(50 + si * 47.2).toFixed(1)}L${(50 + c * 37.2).toFixed(1)} ${(50 + si * 37.2).toFixed(1)}"${i < lit ? ` style="stroke:${col}"` : ''}/>`;
   }
-  return `<svg viewBox="0 0 100 100" fill="none" stroke-width="4.6" stroke-linecap="round" aria-hidden="true">${q}</svg>`;
+  return `<svg class="ring${gone ? ' gone' : ''}" viewBox="0 0 100 100" aria-hidden="true">${q}</svg>`;
 }
 /** A food icon standing in its tick ring. */
 export function food(art, d, s, { alt = '', lazy = true, cls = '' } = {}) {
@@ -89,11 +89,11 @@ export function food(art, d, s, { alt = '', lazy = true, cls = '' } = {}) {
 export function daysWord(d) {
   if (d < 0) return 'Expired';
   if (d === 0) return 'Today';
-  return d === 1 ? '1 day' : `${d} days`;
+  return d === 1 ? '1 day left' : `${d} days left`;
 }
 export const daysClass = (d) => (d < 0 ? 'late' : d <= 3 ? 'soon' : 'ok');
 
-/** An iPhone showing one real app screen (assets/app/<name>.webp, drawn from the app's own design). */
+/** An iPhone, straight on, showing one real app screen (assets/app/<name>.webp, drawn from the app's own design). */
 export function phone(name, alt, { css = 300, lazy = true, cls = '' } = {}) {
   return `<span class="phone${cls ? ` ${cls}` : ''}"><img src="/assets/app/${name}.webp" srcset="/assets/app/${name}-s.webp 468w, /assets/app/${name}.webp 780w" sizes="${css}px" width="780" height="1688" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async"></span>`;
 }

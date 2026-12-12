@@ -6,8 +6,8 @@
 <title>How Long Does Food Last? Fridge, Freezer and Pantry Guide | Spoiled</title>
 <meta name="description" content="How long 67 everyday foods last in the fridge, freezer and pantry, how to tell when they have gone bad, and how to store them. Based on USDA FoodKeeper and FDA guidance.">
 <link rel="canonical" href="https://tryspoiled.com/food/">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#CFEBD2">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080A">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/outfit-600semibold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
@@ -23,113 +23,119 @@
 <meta name="twitter:title" content="How Long Does Food Last? Fridge, Freezer and Pantry Guide | Spoiled">
 <meta name="twitter:description" content="How long 67 everyday foods last in the fridge, freezer and pantry, how to tell when they have gone bad, and how to store them. Based on USDA FoodKeeper and FDA guidance.">
 <meta name="twitter:image" content="https://tryspoiled.com/assets/food/milk.webp">
-<style>/* Food guide styles, inlined into each food page after /style.css (palette, colour flows, header, footer, cards). */
-body { --flow-h: 640px; }
-main { padding-bottom: 40px; }
-h1 { font-size: clamp(2rem, 4.2vw, 3.25rem); line-height: 1.06; }
-a { text-decoration-thickness: 1.5px; }
-.crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 2px 8px; padding: 0; margin: 6px 0 0; font-size: .9375rem; color: var(--soft); }
-.crumbs a { color: var(--soft); text-decoration: none; display: inline-block; padding: 7px 0; }
-.crumbs li[aria-current] { padding: 7px 0; }
+<style>/* Food guide styles, inlined into each food page after /style.css (tokens, light, header, footer, cards).
+Layout from the research playbook: a 1080 px, 12-column page. The guide takes 7 columns; the calculator and
+the food's tick ring take 5 and stay in view. On a phone the answer and the calculator come first. */
+:root { --wrap: 1080px; --light-h: 720px; }
+main { padding-top: 24px; }
+h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.08; letter-spacing: -.03em; }
+.crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0 8px; padding: 0; margin: 0 0 16px; font-size: .875rem; color: var(--ink-3); }
+.crumbs a { color: var(--ink-2); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+.crumbs li { display: inline-flex; align-items: center; min-height: 44px; }
 .crumbs a:hover { color: var(--ink); text-decoration: underline; }
-.crumbs li + li::before { content: "/"; margin-right: 8px; opacity: .6; }
-.fhero { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 56px; align-items: center; padding: 26px 0 56px; }
-.fart { display: flex; flex-direction: column; align-items: center; }
-.fart .fr { --s: 216px; margin-bottom: -4px; }
-.fart .ledge { width: 100%; }
-.answer { font-size: clamp(1.125rem, 1.6vw, 1.3125rem); color: var(--soft); margin: 22px 0 0; max-width: 36em; }
-.answer strong { color: var(--ink); font-weight: 600; }
-.meta { margin: 14px 0 0; }
+.crumbs li + li::before { content: "/"; margin-right: 8px; }
+.fgrid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
+.fhead { grid-column: 1 / span 7; padding-bottom: 40px; }
+.fgrid > article { grid-column: 1 / span 7; }
+.fgrid > .calc { grid-column: 8 / span 5; grid-row: 1 / span 2; position: sticky; top: calc(var(--bar-h) + 24px); }
+.answer { font-size: clamp(1.0625rem, 1.5vw, 1.25rem); line-height: 1.55; margin: 20px 0 0; }
+.meta { margin: 16px 0 0; font-size: .875rem; }
 .soft { font-size: .9375rem; }
-.fine { margin-top: 26px; font-size: .875rem; }
-.fbody { display: grid; grid-template-columns: minmax(0, 1fr) 404px; gap: 28px; align-items: start; }
-.fbody > article { order: 1; padding: 34px 40px 38px; }
-.fbody > .calc { order: 2; position: sticky; top: 20px; }
-h2 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.015em; margin: 36px 0 12px; padding-top: 26px; border-top: 1px solid var(--line); }
+.fine { margin-top: 24px; font-size: .875rem; }
+/* lifespan bar: best-quality stretch, then the rest of the safe time */
+.lifebar { height: 12px; border-radius: 6px; margin: 28px 0 0; background: var(--surface-hover); overflow: hidden; }
+.lifebar i { display: block; height: 100%; border-radius: 6px 0 0 6px; background: var(--fresh); }
+.lifekey { display: flex; justify-content: space-between; gap: 16px; margin: 8px 0 0; font-size: .875rem; color: var(--ink-2); max-width: none; }
+.lifekey span:first-child { color: var(--ink); }
+h2 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.02em; margin: 40px 0 12px; padding-top: 32px; border-top: 1px solid var(--border-hairline); }
 h2.first, .calc h2, .cta h2, .related h2, .group h2 { margin-top: 0; padding-top: 0; border: 0; }
 h3 { font-size: 1.0625rem; letter-spacing: 0; margin: 20px 0 4px; }
 li { margin: 0 0 8px; }
-article p, article li { max-width: 70ch; }
+article p, article li { max-width: 68ch; }
 .table { overflow-x: auto; }
-table { font-size: 1rem; margin: 4px 0 14px; }
-caption { text-align: left; color: var(--soft); font-size: .9375rem; padding-bottom: 6px; }
-thead th { font-size: .875rem; }
-tbody th { color: var(--ink); }
-tr.main td:nth-child(2) { font-weight: 600; }
-.safety { background: var(--note); border-radius: 14px; padding: 14px 18px; font-size: 1rem; }
-.mistake { background: var(--note); border-radius: 14px; padding: 16px 18px 6px; margin: 16px 0; }
-.mistake h3 { margin-top: 0; color: var(--accent); font-family: var(--head); }
+caption { text-align: left; color: var(--ink-3); font-size: .875rem; padding-bottom: 8px; }
+thead th { font-size: .875rem; color: var(--ink-2); font-weight: 400; }
+tr.main td:nth-child(2) { font-weight: 600; color: var(--ink); }
+.safety, .mistake, .twohour { background: var(--surface-1); border: 1px solid var(--border-hairline); border-radius: var(--r-in); padding: 16px 20px; margin: 16px 0; }
+.safety { font-size: .9375rem; max-width: none; }
+.mistake { padding-bottom: 4px; }
+.mistake h3 { margin-top: 0; font-family: var(--head); }
+.twohour p { margin: 0; }
+.twohour .bar { height: 8px; border-radius: 4px; margin: 14px 0 0; background: var(--late); overflow: hidden; }
+.twohour .bar i { display: block; width: 50%; height: 100%; background: var(--soon); }
+.twohour .key { display: flex; justify-content: space-between; margin-top: 6px; font-size: .8125rem; color: var(--ink-3); max-width: none; }
 .recipes { list-style: none; padding: 0; }
-.recipes li { padding: 12px 0; border-bottom: 1px solid var(--line); }
-.sources { font-size: 1rem; }
-/* "Is it still good?" */
-.calc { background: var(--surface); border-radius: var(--r); box-shadow: var(--shadow); padding: 28px 26px 26px; }
-.calc h2 { font-size: 1.625rem; margin-bottom: 18px; }
-.calc fieldset { border: 0; padding: 0; margin: 0 0 18px; }
-.calc legend { font-weight: 600; font-size: .9375rem; color: var(--soft); padding: 0; margin-bottom: 8px; }
+.recipes li { padding: 12px 0; border-bottom: 1px solid var(--border-hairline); }
+.sources { font-size: .9375rem; }
+/* "Is it still good?": the ring on top, then the three choices, then the verdict */
+.calc { background-color: var(--surface-1); border: 1px solid var(--border-hairline); border-radius: var(--r); box-shadow: var(--card-shadow); padding: 12px 24px 24px; background-image: var(--spot); background-size: 100% 300px; background-repeat: no-repeat; }
+.calc-art { display: grid; place-items: center; padding: 16px 0 12px; }
+.calc-art .fr { --s: 184px; }
+@keyframes ringin { from { opacity: 0; } to { opacity: 1; } }
+.calc-art .ring { animation: ringin .26s var(--ease); }
+.calc h2 { font-size: 1.5rem; margin-bottom: 16px; }
+.calc fieldset { border: 0; padding: 0; margin: 0 0 16px; }
+.calc legend { font-size: .875rem; color: var(--ink-2); padding: 0; margin-bottom: 8px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { position: relative; }
 .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.chip span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--note); font-size: 1rem; transition: background .16s var(--ease), color .16s var(--ease); }
-.chip input:checked + span { background: var(--ink); color: #fff; font-weight: 600; }
-.chip input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
-.pick { font: inherit; color: var(--ink); background: var(--note); border: 1px solid var(--line); border-radius: 12px; padding: 6px 10px; min-height: 44px; }
-.calc-out { display: flex; align-items: center; gap: 14px; background: var(--note); border-radius: 14px; padding: 14px 16px; min-height: 104px; line-height: 1.45; }
-.calc-out strong { font-weight: 600; font-family: var(--head); font-size: 1.125rem; display: block; margin-bottom: 2px; }
-.calc-out .fr { --s: 76px; }
-.calc-cta { margin: 14px 0 0; }
-.calc-cta .btn { width: 100%; }
-/* app card */
-.cta { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; margin: 36px 0 0; padding: 0 0 0 30px; border-radius: 24px; overflow: hidden; background: linear-gradient(165deg, #DDF3E2 0%, #B9E7CD 55%, #8FDBBB 100%); }
-.cta > div:first-child { padding: 30px 0; }
-.cta p { color: var(--soft); }
-.cta .shot { height: 270px; padding: 30px 26px 0 0; overflow: hidden; }
+.chip span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 9999px; background: var(--surface-2); border: 1px solid var(--border-hairline); color: var(--ink-2); font-size: .9375rem; transition: background .16s var(--ease), color .16s var(--ease), border-color .16s var(--ease); }
+.chip:hover span { background: var(--surface-hover); }
+.chip input:checked + span { background: var(--surface-hover); border-color: var(--accent); color: var(--ink); }
+.chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+.pick { font: inherit; color: var(--ink); background: var(--surface-2); border: 1px solid var(--border-hairline); border-radius: var(--r-in); padding: 0 12px; min-height: 44px; color-scheme: dark; }
+.calc-out { display: block; background: var(--surface-2); border-radius: var(--r-in); padding: 16px; min-height: 96px; line-height: 1.5; color: var(--ink-2); }
+.calc-out strong { font: 600 1.125rem/1.3 var(--head); display: block; margin-bottom: 4px; }
+.calc-cta { margin: 16px 0 0; font-size: .9375rem; }
+/* app card after the guide: one calm card, straight-on phone */
+.cta { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; margin: 40px 0 0; padding: 0 0 0 28px; overflow: hidden; }
+.cta > div:first-child { padding: 28px 0; }
+.cta .shot { height: 260px; padding: 28px 28px 0 0; overflow: hidden; }
 .cta .phone { --pw: 190px; }
-main > .cta { margin: 28px 0; }
+main > .cta { margin: 16px 0 40px; }
 /* tiles: related foods and the index */
-.related { margin-top: 56px; }
-.related h2 { margin-bottom: 18px; }
-.tiles { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.related { margin-top: 72px; }
+.related h2 { margin-bottom: 20px; }
+.tiles { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(208px, 1fr)); }
 .tiles li { margin: 0; }
-.tiles a { display: flex; gap: 12px; align-items: center; background: var(--surface); border-radius: 18px; padding: 8px 14px; text-decoration: none; min-height: 64px; color: var(--ink); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(30, 42, 22, .05); transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
-.tiles a:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(30, 42, 22, .05), 0 14px 22px -14px rgba(38, 70, 30, .5); }
+.tiles a { display: flex; gap: 12px; align-items: center; background: var(--surface-1); border: 1px solid var(--border-hairline); border-radius: var(--r-in); padding: 8px 12px; text-decoration: none; min-height: 64px; transition: background .16s var(--ease); }
+.tiles a:hover { background: var(--surface-hover); }
 .tiles img { width: 44px; height: 44px; flex: none; }
-.tiles strong { display: block; font-weight: 600; line-height: 1.25; }
-.tiles span span { color: var(--soft); font-size: .9375rem; }
-.group .tiles a { background: var(--note); box-shadow: none; }
-.ihero { padding: 26px 0 44px; max-width: 880px; }
-.group { margin-bottom: 16px; padding: 28px 30px 30px; }
+.tiles strong { display: block; line-height: 1.25; font-family: var(--head); }
+.tiles span span { color: var(--ink-2); font-size: .875rem; }
+.ihero { padding: 16px 0 56px; max-width: 760px; }
+.group { margin-bottom: 48px; }
 .group h2 { font-size: 1.375rem; margin-bottom: 16px; }
-.jump ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; }
+.jump ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0 20px; margin: 24px 0 0; }
 .jump li { margin: 0; }
-.jump a { display: inline-flex; align-items: center; min-height: 44px; background: rgba(255, 255, 255, .6); box-shadow: inset 0 1px 0 #fff; border-radius: 999px; padding: 0 16px; font-size: 1rem; color: var(--ink); text-decoration: none; }
-.jump a:hover { background: #fff; }
-.video video { width: 100%; max-width: 360px; height: auto; border-radius: 18px; background: #000; }
+.jump a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; font-size: .9375rem; color: var(--ink-2); }
+.jump a:hover { color: var(--ink); }
+.video video { width: 100%; max-width: 360px; height: auto; border-radius: var(--r-in); background: var(--bg-canvas); }
 @media (max-width: 920px) {
-.fhero { grid-template-columns: 1fr; gap: 22px; padding: 10px 0 30px; }
-.fart { order: -1; align-items: flex-start; width: 190px; }
-.fart .fr { --s: 150px; margin-left: 20px; }
-.fbody { grid-template-columns: 1fr; gap: 16px; }
-.fbody > article, .fbody > .calc { order: 0; position: static; }
-.fbody > article { padding: 26px 20px 30px; }
-.calc { padding: 24px 18px 22px; }
-.cta { grid-template-columns: 1fr; padding: 0 22px; }
-.cta .shot { height: 230px; padding: 0; display: flex; justify-content: center; }
-.group { padding: 22px 18px 24px; }
-.related { margin-top: 40px; }
+main { padding-top: 8px; }
+.fgrid { display: block; }
+.fhead { padding-bottom: 24px; }
+.fgrid > .calc { position: static; margin-bottom: 40px; padding: 8px 16px 20px; }
+.calc-art { padding: 8px 0 4px; }
+.calc-art .fr { --s: 132px; }
+.cta { grid-template-columns: 1fr; padding: 0 20px; }
+.cta > div:first-child { padding: 24px 0 0; }
+.cta .shot { height: 220px; padding: 16px 0 0; display: flex; justify-content: center; }
+.related { margin-top: 48px; }
+.ihero { padding-bottom: 40px; }
 }</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://tryspoiled.com/food/#page","name":"Food storage guide","description":"How long 67 everyday foods last in the fridge, freezer and pantry, how to tell when they have gone bad, and how to store them. Based on USDA FoodKeeper and FDA guidance.","url":"https://tryspoiled.com/food/","inLanguage":"en-US","dateModified":"2026-12-11","publisher":{"@type":"Organization","name":"Spoiled","url":"https://tryspoiled.com/"},"mainEntity":{"@type":"ItemList","numberOfItems":67,"itemListElement":[{"@type":"ListItem","position":1,"name":"Milk","url":"https://tryspoiled.com/food/milk/"},{"@type":"ListItem","position":2,"name":"Heavy Cream","url":"https://tryspoiled.com/food/heavy-cream/"},{"@type":"ListItem","position":3,"name":"Sour Cream","url":"https://tryspoiled.com/food/sour-cream/"},{"@type":"ListItem","position":4,"name":"Yogurt","url":"https://tryspoiled.com/food/yogurt/"},{"@type":"ListItem","position":5,"name":"Feta Cheese","url":"https://tryspoiled.com/food/feta-cheese/"},{"@type":"ListItem","position":6,"name":"Cheddar Cheese","url":"https://tryspoiled.com/food/cheddar-cheese/"},{"@type":"ListItem","position":7,"name":"Parmesan Cheese","url":"https://tryspoiled.com/food/parmesan-cheese/"},{"@type":"ListItem","position":8,"name":"Butter","url":"https://tryspoiled.com/food/butter/"},{"@type":"ListItem","position":9,"name":"Eggs","url":"https://tryspoiled.com/food/eggs/"},{"@type":"ListItem","position":10,"name":"Cream Cheese","url":"https://tryspoiled.com/food/cream-cheese/"},{"@type":"ListItem","position":11,"name":"Mozzarella","url":"https://tryspoiled.com/food/mozzarella/"},{"@type":"ListItem","position":12,"name":"Tofu","url":"https://tryspoiled.com/food/tofu/"},{"@type":"ListItem","position":13,"name":"Hummus","url":"https://tryspoiled.com/food/hummus/"},{"@type":"ListItem","position":14,"name":"Spinach","url":"https://tryspoiled.com/food/spinach/"},{"@type":"ListItem","position":15,"name":"Lettuce","url":"https://tryspoiled.com/food/lettuce/"},{"@type":"ListItem","position":16,"name":"Fresh Dill","url":"https://tryspoiled.com/food/fresh-dill/"},{"@type":"ListItem","position":17,"name":"Fresh Parsley","url":"https://tryspoiled.com/food/fresh-parsley/"},{"@type":"ListItem","position":18,"name":"Cilantro","url":"https://tryspoiled.com/food/cilantro/"},{"@type":"ListItem","position":19,"name":"Fresh Basil","url":"https://tryspoiled.com/food/fresh-basil/"},{"@type":"ListItem","position":20,"name":"Tomatoes","url":"https://tryspoiled.com/food/tomatoes/"},{"@type":"ListItem","position":21,"name":"Cucumbers","url":"https://tryspoiled.com/food/cucumbers/"},{"@type":"ListItem","position":22,"name":"Zucchini","url":"https://tryspoiled.com/food/zucchini/"},{"@type":"ListItem","position":23,"name":"Bell Peppers","url":"https://tryspoiled.com/food/bell-peppers/"},{"@type":"ListItem","position":24,"name":"Carrots","url":"https://tryspoiled.com/food/carrots/"},{"@type":"ListItem","position":25,"name":"Broccoli","url":"https://tryspoiled.com/food/broccoli/"},{"@type":"ListItem","position":26,"name":"Avocados","url":"https://tryspoiled.com/food/avocados/"},{"@type":"ListItem","position":27,"name":"Lemons","url":"https://tryspoiled.com/food/lemons/"},{"@type":"ListItem","position":28,"name":"Limes","url":"https://tryspoiled.com/food/limes/"},{"@type":"ListItem","position":29,"name":"Apples","url":"https://tryspoiled.com/food/apples/"},{"@type":"ListItem","position":30,"name":"Bananas","url":"https://tryspoiled.com/food/bananas/"},{"@type":"ListItem","position":31,"name":"Strawberries","url":"https://tryspoiled.com/food/strawberries/"},{"@type":"ListItem","position":32,"name":"Mushrooms","url":"https://tryspoiled.com/food/mushrooms/"},{"@type":"ListItem","position":33,"name":"Onions","url":"https://tryspoiled.com/food/onions/"},{"@type":"ListItem","position":34,"name":"Red Onions","url":"https://tryspoiled.com/food/red-onions/"},{"@type":"ListItem","position":35,"name":"Garlic","url":"https://tryspoiled.com/food/garlic/"},{"@type":"ListItem","position":36,"name":"Potatoes","url":"https://tryspoiled.com/food/potatoes/"},{"@type":"ListItem","position":37,"name":"Blueberries","url":"https://tryspoiled.com/food/blueberries/"},{"@type":"ListItem","position":38,"name":"Raspberries","url":"https://tryspoiled.com/food/raspberries/"},{"@type":"ListItem","position":39,"name":"Celery","url":"https://tryspoiled.com/food/celery/"},{"@type":"ListItem","position":40,"name":"Kale","url":"https://tryspoiled.com/food/kale/"},{"@type":"ListItem","position":41,"name":"Cabbage","url":"https://tryspoiled.com/food/cabbage/"},{"@type":"ListItem","position":42,"name":"Cauliflower","url":"https://tryspoiled.com/food/cauliflower/"},{"@type":"ListItem","position":43,"name":"Sweet Corn","url":"https://tryspoiled.com/food/sweet-corn/"},{"@type":"ListItem","position":44,"name":"Green Beans","url":"https://tryspoiled.com/food/green-beans/"},{"@type":"ListItem","position":45,"name":"Fresh Ginger","url":"https://tryspoiled.com/food/fresh-ginger/"},{"@type":"ListItem","position":46,"name":"Jalapeños","url":"https://tryspoiled.com/food/jalapenos/"},{"@type":"ListItem","position":47,"name":"Green Onions","url":"https://tryspoiled.com/food/green-onions/"},{"@type":"ListItem","position":48,"name":"Sweet Potatoes","url":"https://tryspoiled.com/food/sweet-potatoes/"},{"@type":"ListItem","position":49,"name":"Raw Chicken","url":"https://tryspoiled.com/food/raw-chicken/"},{"@type":"ListItem","position":50,"name":"Raw Steak","url":"https://tryspoiled.com/food/raw-steak/"},{"@type":"ListItem","position":51,"name":"Ground Beef","url":"https://tryspoiled.com/food/ground-beef/"},{"@type":"ListItem","position":52,"name":"Raw Salmon","url":"https://tryspoiled.com/food/raw-salmon/"},{"@type":"ListItem","position":53,"name":"Frozen Shrimp","url":"https://tryspoiled.com/food/frozen-shrimp/"},{"@type":"ListItem","position":54,"name":"Bacon","url":"https://tryspoiled.com/food/bacon/"},{"@type":"ListItem","position":55,"name":"Fresh Sausage","url":"https://tryspoiled.com/food/fresh-sausage/"},{"@type":"ListItem","position":56,"name":"Deli Ham","url":"https://tryspoiled.com/food/deli-ham/"},{"@type":"ListItem","position":57,"name":"Pork Chops","url":"https://tryspoiled.com/food/pork-chops/"},{"@type":"ListItem","position":58,"name":"Raw Cod","url":"https://tryspoiled.com/food/raw-cod/"},{"@type":"ListItem","position":59,"name":"Bread","url":"https://tryspoiled.com/food/bread/"},{"@type":"ListItem","position":60,"name":"Pita Bread","url":"https://tryspoiled.com/food/pita-bread/"},{"@type":"ListItem","position":61,"name":"Flour Tortillas","url":"https://tryspoiled.com/food/flour-tortillas/"},{"@type":"ListItem","position":62,"name":"Hamburger Buns","url":"https://tryspoiled.com/food/hamburger-buns/"},{"@type":"ListItem","position":63,"name":"Frozen Peas","url":"https://tryspoiled.com/food/frozen-peas/"},{"@type":"ListItem","position":64,"name":"Rotisserie Chicken","url":"https://tryspoiled.com/food/rotisserie-chicken/"},{"@type":"ListItem","position":65,"name":"Cooked Chicken","url":"https://tryspoiled.com/food/cooked-chicken/"},{"@type":"ListItem","position":66,"name":"Salad Kits","url":"https://tryspoiled.com/food/salad-kits/"},{"@type":"ListItem","position":67,"name":"Arugula","url":"https://tryspoiled.com/food/arugula/"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tryspoiled.com/"},{"@type":"ListItem","position":2,"name":"Food storage guide","item":"https://tryspoiled.com/food/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tryspoiled.com/#org","name":"Spoiled","url":"https://tryspoiled.com/","logo":{"@type":"ImageObject","url":"https://tryspoiled.com/favicon.svg"}},{"@type":"WebSite","@id":"https://tryspoiled.com/#site","url":"https://tryspoiled.com/","name":"Spoiled","publisher":{"@id":"https://tryspoiled.com/#org"}},{"@type":"CollectionPage","@id":"https://tryspoiled.com/food/#page","name":"Food storage guide","description":"How long 67 everyday foods last in the fridge, freezer and pantry, how to tell when they have gone bad, and how to store them. Based on USDA FoodKeeper and FDA guidance.","url":"https://tryspoiled.com/food/","inLanguage":"en-US","dateModified":"2026-12-11","publisher":{"@id":"https://tryspoiled.com/#org"},"isPartOf":{"@id":"https://tryspoiled.com/#site"},"mainEntity":{"@type":"ItemList","numberOfItems":67,"itemListElement":[{"@type":"ListItem","position":1,"name":"Milk","url":"https://tryspoiled.com/food/milk/"},{"@type":"ListItem","position":2,"name":"Heavy Cream","url":"https://tryspoiled.com/food/heavy-cream/"},{"@type":"ListItem","position":3,"name":"Sour Cream","url":"https://tryspoiled.com/food/sour-cream/"},{"@type":"ListItem","position":4,"name":"Yogurt","url":"https://tryspoiled.com/food/yogurt/"},{"@type":"ListItem","position":5,"name":"Feta Cheese","url":"https://tryspoiled.com/food/feta-cheese/"},{"@type":"ListItem","position":6,"name":"Cheddar Cheese","url":"https://tryspoiled.com/food/cheddar-cheese/"},{"@type":"ListItem","position":7,"name":"Parmesan Cheese","url":"https://tryspoiled.com/food/parmesan-cheese/"},{"@type":"ListItem","position":8,"name":"Butter","url":"https://tryspoiled.com/food/butter/"},{"@type":"ListItem","position":9,"name":"Eggs","url":"https://tryspoiled.com/food/eggs/"},{"@type":"ListItem","position":10,"name":"Cream Cheese","url":"https://tryspoiled.com/food/cream-cheese/"},{"@type":"ListItem","position":11,"name":"Mozzarella","url":"https://tryspoiled.com/food/mozzarella/"},{"@type":"ListItem","position":12,"name":"Tofu","url":"https://tryspoiled.com/food/tofu/"},{"@type":"ListItem","position":13,"name":"Hummus","url":"https://tryspoiled.com/food/hummus/"},{"@type":"ListItem","position":14,"name":"Spinach","url":"https://tryspoiled.com/food/spinach/"},{"@type":"ListItem","position":15,"name":"Lettuce","url":"https://tryspoiled.com/food/lettuce/"},{"@type":"ListItem","position":16,"name":"Fresh Dill","url":"https://tryspoiled.com/food/fresh-dill/"},{"@type":"ListItem","position":17,"name":"Fresh Parsley","url":"https://tryspoiled.com/food/fresh-parsley/"},{"@type":"ListItem","position":18,"name":"Cilantro","url":"https://tryspoiled.com/food/cilantro/"},{"@type":"ListItem","position":19,"name":"Fresh Basil","url":"https://tryspoiled.com/food/fresh-basil/"},{"@type":"ListItem","position":20,"name":"Tomatoes","url":"https://tryspoiled.com/food/tomatoes/"},{"@type":"ListItem","position":21,"name":"Cucumbers","url":"https://tryspoiled.com/food/cucumbers/"},{"@type":"ListItem","position":22,"name":"Zucchini","url":"https://tryspoiled.com/food/zucchini/"},{"@type":"ListItem","position":23,"name":"Bell Peppers","url":"https://tryspoiled.com/food/bell-peppers/"},{"@type":"ListItem","position":24,"name":"Carrots","url":"https://tryspoiled.com/food/carrots/"},{"@type":"ListItem","position":25,"name":"Broccoli","url":"https://tryspoiled.com/food/broccoli/"},{"@type":"ListItem","position":26,"name":"Avocados","url":"https://tryspoiled.com/food/avocados/"},{"@type":"ListItem","position":27,"name":"Lemons","url":"https://tryspoiled.com/food/lemons/"},{"@type":"ListItem","position":28,"name":"Limes","url":"https://tryspoiled.com/food/limes/"},{"@type":"ListItem","position":29,"name":"Apples","url":"https://tryspoiled.com/food/apples/"},{"@type":"ListItem","position":30,"name":"Bananas","url":"https://tryspoiled.com/food/bananas/"},{"@type":"ListItem","position":31,"name":"Strawberries","url":"https://tryspoiled.com/food/strawberries/"},{"@type":"ListItem","position":32,"name":"Mushrooms","url":"https://tryspoiled.com/food/mushrooms/"},{"@type":"ListItem","position":33,"name":"Onions","url":"https://tryspoiled.com/food/onions/"},{"@type":"ListItem","position":34,"name":"Red Onions","url":"https://tryspoiled.com/food/red-onions/"},{"@type":"ListItem","position":35,"name":"Garlic","url":"https://tryspoiled.com/food/garlic/"},{"@type":"ListItem","position":36,"name":"Potatoes","url":"https://tryspoiled.com/food/potatoes/"},{"@type":"ListItem","position":37,"name":"Blueberries","url":"https://tryspoiled.com/food/blueberries/"},{"@type":"ListItem","position":38,"name":"Raspberries","url":"https://tryspoiled.com/food/raspberries/"},{"@type":"ListItem","position":39,"name":"Celery","url":"https://tryspoiled.com/food/celery/"},{"@type":"ListItem","position":40,"name":"Kale","url":"https://tryspoiled.com/food/kale/"},{"@type":"ListItem","position":41,"name":"Cabbage","url":"https://tryspoiled.com/food/cabbage/"},{"@type":"ListItem","position":42,"name":"Cauliflower","url":"https://tryspoiled.com/food/cauliflower/"},{"@type":"ListItem","position":43,"name":"Sweet Corn","url":"https://tryspoiled.com/food/sweet-corn/"},{"@type":"ListItem","position":44,"name":"Green Beans","url":"https://tryspoiled.com/food/green-beans/"},{"@type":"ListItem","position":45,"name":"Fresh Ginger","url":"https://tryspoiled.com/food/fresh-ginger/"},{"@type":"ListItem","position":46,"name":"Jalapeños","url":"https://tryspoiled.com/food/jalapenos/"},{"@type":"ListItem","position":47,"name":"Green Onions","url":"https://tryspoiled.com/food/green-onions/"},{"@type":"ListItem","position":48,"name":"Sweet Potatoes","url":"https://tryspoiled.com/food/sweet-potatoes/"},{"@type":"ListItem","position":49,"name":"Raw Chicken","url":"https://tryspoiled.com/food/raw-chicken/"},{"@type":"ListItem","position":50,"name":"Raw Steak","url":"https://tryspoiled.com/food/raw-steak/"},{"@type":"ListItem","position":51,"name":"Ground Beef","url":"https://tryspoiled.com/food/ground-beef/"},{"@type":"ListItem","position":52,"name":"Raw Salmon","url":"https://tryspoiled.com/food/raw-salmon/"},{"@type":"ListItem","position":53,"name":"Frozen Shrimp","url":"https://tryspoiled.com/food/frozen-shrimp/"},{"@type":"ListItem","position":54,"name":"Bacon","url":"https://tryspoiled.com/food/bacon/"},{"@type":"ListItem","position":55,"name":"Fresh Sausage","url":"https://tryspoiled.com/food/fresh-sausage/"},{"@type":"ListItem","position":56,"name":"Deli Ham","url":"https://tryspoiled.com/food/deli-ham/"},{"@type":"ListItem","position":57,"name":"Pork Chops","url":"https://tryspoiled.com/food/pork-chops/"},{"@type":"ListItem","position":58,"name":"Raw Cod","url":"https://tryspoiled.com/food/raw-cod/"},{"@type":"ListItem","position":59,"name":"Bread","url":"https://tryspoiled.com/food/bread/"},{"@type":"ListItem","position":60,"name":"Pita Bread","url":"https://tryspoiled.com/food/pita-bread/"},{"@type":"ListItem","position":61,"name":"Flour Tortillas","url":"https://tryspoiled.com/food/flour-tortillas/"},{"@type":"ListItem","position":62,"name":"Hamburger Buns","url":"https://tryspoiled.com/food/hamburger-buns/"},{"@type":"ListItem","position":63,"name":"Frozen Peas","url":"https://tryspoiled.com/food/frozen-peas/"},{"@type":"ListItem","position":64,"name":"Rotisserie Chicken","url":"https://tryspoiled.com/food/rotisserie-chicken/"},{"@type":"ListItem","position":65,"name":"Cooked Chicken","url":"https://tryspoiled.com/food/cooked-chicken/"},{"@type":"ListItem","position":66,"name":"Salad Kits","url":"https://tryspoiled.com/food/salad-kits/"},{"@type":"ListItem","position":67,"name":"Arugula","url":"https://tryspoiled.com/food/arugula/"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tryspoiled.com/"},{"@type":"ListItem","position":2,"name":"Food storage guide","item":"https://tryspoiled.com/food/"}]}]}</script>
 </head>
-<body class="p-fridge">
+<body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site">
-  <a class="brand" href="/" aria-label="Spoiled home">Spoiled<span>.</span></a>
+<header class="site"><div>
+  <a class="brand" href="/" aria-label="Spoiled home">Spoiled</a>
   <nav class="site" aria-label="Pages">
     <a href="/food/" aria-current="page">Food guide</a>
     <a href="/support">Support</a>
     <a class="get" href="/#get">Get the app</a>
   </nav>
-</header>
+</div></header>
 <main id="main" class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><ol>
 <li><a href="/">Home</a></li>
@@ -150,128 +156,128 @@ main > .cta { margin: 28px 0; }
 <li><a href="#frozen">Frozen foods</a></li>
 </ul></nav>
 </div>
-<section class="card group" aria-labelledby="produce">
+<section class="group" aria-labelledby="produce">
 <h2 id="produce">Fruits and vegetables</h2>
 <ul class="tiles">
-<li><a href="/food/apples/"><img src="/assets/food/apple.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Apples</strong><span>30 days, fridge</span></span></a></li>
-<li><a href="/food/arugula/"><img src="/assets/food/arugula.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Arugula</strong><span>3 days, fridge</span></span></a></li>
-<li><a href="/food/avocados/"><img src="/assets/food/avocado.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Avocados</strong><span>5 days, fridge</span></span></a></li>
-<li><a href="/food/bananas/"><img src="/assets/food/banana.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Bananas</strong><span>6 days, pantry</span></span></a></li>
-<li><a href="/food/bell-peppers/"><img src="/assets/food/pepper.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Bell Peppers</strong><span>10 days, fridge</span></span></a></li>
-<li><a href="/food/blueberries/"><img src="/assets/food/blueberries.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Blueberries</strong><span>8 days, fridge</span></span></a></li>
-<li><a href="/food/broccoli/"><img src="/assets/food/broccoli.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Broccoli</strong><span>7 days, fridge</span></span></a></li>
-<li><a href="/food/cabbage/"><img src="/assets/food/cabbage.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Cabbage</strong><span>3 weeks, fridge</span></span></a></li>
-<li><a href="/food/carrots/"><img src="/assets/food/carrot.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Carrots</strong><span>24 days, fridge</span></span></a></li>
-<li><a href="/food/cauliflower/"><img src="/assets/food/cauliflower.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Cauliflower</strong><span>7 days, fridge</span></span></a></li>
-<li><a href="/food/celery/"><img src="/assets/food/celery.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Celery</strong><span>2 weeks, fridge</span></span></a></li>
-<li><a href="/food/cucumbers/"><img src="/assets/food/cucumber.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Cucumbers</strong><span>7 days, fridge</span></span></a></li>
-<li><a href="/food/fresh-ginger/"><img src="/assets/food/ginger.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Fresh Ginger</strong><span>3 weeks, fridge</span></span></a></li>
-<li><a href="/food/garlic/"><img src="/assets/food/garlic.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Garlic</strong><span>2 months, pantry</span></span></a></li>
-<li><a href="/food/green-beans/"><img src="/assets/food/green_beans.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Green Beans</strong><span>6 days, fridge</span></span></a></li>
-<li><a href="/food/green-onions/"><img src="/assets/food/green_onions.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Green Onions</strong><span>9 days, fridge</span></span></a></li>
-<li><a href="/food/jalapenos/"><img src="/assets/food/jalapeno.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Jalapeños</strong><span>12 days, fridge</span></span></a></li>
-<li><a href="/food/kale/"><img src="/assets/food/kale.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Kale</strong><span>7 days, fridge</span></span></a></li>
-<li><a href="/food/lemons/"><img src="/assets/food/lemon.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Lemons</strong><span>3 weeks, fridge</span></span></a></li>
-<li><a href="/food/lettuce/"><img src="/assets/food/lettuce.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Lettuce</strong><span>7 days, fridge</span></span></a></li>
-<li><a href="/food/limes/"><img src="/assets/food/lime.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Limes</strong><span>18 days, fridge</span></span></a></li>
-<li><a href="/food/mushrooms/"><img src="/assets/food/mushroom.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Mushrooms</strong><span>6 days, fridge</span></span></a></li>
-<li><a href="/food/onions/"><img src="/assets/food/onion.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Onions</strong><span>30 days, pantry</span></span></a></li>
-<li><a href="/food/potatoes/"><img src="/assets/food/potato.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Potatoes</strong><span>5 weeks, pantry</span></span></a></li>
-<li><a href="/food/raspberries/"><img src="/assets/food/raspberries.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Raspberries</strong><span>3 days, fridge</span></span></a></li>
-<li><a href="/food/red-onions/"><img src="/assets/food/red_onion.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Red Onions</strong><span>30 days, pantry</span></span></a></li>
-<li><a href="/food/salad-kits/"><img src="/assets/food/salad_kit.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Salad Kits</strong><span>3 days, fridge</span></span></a></li>
-<li><a href="/food/spinach/"><img src="/assets/food/spinach.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Spinach</strong><span>6 days, fridge</span></span></a></li>
-<li><a href="/food/strawberries/"><img src="/assets/food/strawberry.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Strawberries</strong><span>4 days, fridge</span></span></a></li>
-<li><a href="/food/sweet-corn/"><img src="/assets/food/corn.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Sweet Corn</strong><span>4 days, fridge</span></span></a></li>
-<li><a href="/food/sweet-potatoes/"><img src="/assets/food/sweet_potato.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Sweet Potatoes</strong><span>4 weeks, pantry</span></span></a></li>
-<li><a href="/food/tomatoes/"><img src="/assets/food/tomato.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Tomatoes</strong><span>7 days, fridge</span></span></a></li>
-<li><a href="/food/zucchini/"><img src="/assets/food/zucchini.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Zucchini</strong><span>7 days, fridge</span></span></a></li>
+<li><a href="/food/apples/"><img src="/assets/food/apple.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-apples"><span><strong>Apples</strong><span>30 days, fridge</span></span></a></li>
+<li><a href="/food/arugula/"><img src="/assets/food/arugula.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-arugula"><span><strong>Arugula</strong><span>3 days, fridge</span></span></a></li>
+<li><a href="/food/avocados/"><img src="/assets/food/avocado.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-avocados"><span><strong>Avocados</strong><span>5 days, fridge</span></span></a></li>
+<li><a href="/food/bananas/"><img src="/assets/food/banana.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-bananas"><span><strong>Bananas</strong><span>6 days, pantry</span></span></a></li>
+<li><a href="/food/bell-peppers/"><img src="/assets/food/pepper.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-bell-peppers"><span><strong>Bell Peppers</strong><span>10 days, fridge</span></span></a></li>
+<li><a href="/food/blueberries/"><img src="/assets/food/blueberries.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-blueberries"><span><strong>Blueberries</strong><span>8 days, fridge</span></span></a></li>
+<li><a href="/food/broccoli/"><img src="/assets/food/broccoli.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-broccoli"><span><strong>Broccoli</strong><span>7 days, fridge</span></span></a></li>
+<li><a href="/food/cabbage/"><img src="/assets/food/cabbage.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-cabbage"><span><strong>Cabbage</strong><span>3 weeks, fridge</span></span></a></li>
+<li><a href="/food/carrots/"><img src="/assets/food/carrot.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-carrots"><span><strong>Carrots</strong><span>24 days, fridge</span></span></a></li>
+<li><a href="/food/cauliflower/"><img src="/assets/food/cauliflower.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-cauliflower"><span><strong>Cauliflower</strong><span>7 days, fridge</span></span></a></li>
+<li><a href="/food/celery/"><img src="/assets/food/celery.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-celery"><span><strong>Celery</strong><span>2 weeks, fridge</span></span></a></li>
+<li><a href="/food/cucumbers/"><img src="/assets/food/cucumber.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-cucumbers"><span><strong>Cucumbers</strong><span>7 days, fridge</span></span></a></li>
+<li><a href="/food/fresh-ginger/"><img src="/assets/food/ginger.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-fresh-ginger"><span><strong>Fresh Ginger</strong><span>3 weeks, fridge</span></span></a></li>
+<li><a href="/food/garlic/"><img src="/assets/food/garlic.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-garlic"><span><strong>Garlic</strong><span>2 months, pantry</span></span></a></li>
+<li><a href="/food/green-beans/"><img src="/assets/food/green_beans.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-green-beans"><span><strong>Green Beans</strong><span>6 days, fridge</span></span></a></li>
+<li><a href="/food/green-onions/"><img src="/assets/food/green_onions.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-green-onions"><span><strong>Green Onions</strong><span>9 days, fridge</span></span></a></li>
+<li><a href="/food/jalapenos/"><img src="/assets/food/jalapeno.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-jalapenos"><span><strong>Jalapeños</strong><span>12 days, fridge</span></span></a></li>
+<li><a href="/food/kale/"><img src="/assets/food/kale.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-kale"><span><strong>Kale</strong><span>7 days, fridge</span></span></a></li>
+<li><a href="/food/lemons/"><img src="/assets/food/lemon.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-lemons"><span><strong>Lemons</strong><span>3 weeks, fridge</span></span></a></li>
+<li><a href="/food/lettuce/"><img src="/assets/food/lettuce.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-lettuce"><span><strong>Lettuce</strong><span>7 days, fridge</span></span></a></li>
+<li><a href="/food/limes/"><img src="/assets/food/lime.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-limes"><span><strong>Limes</strong><span>18 days, fridge</span></span></a></li>
+<li><a href="/food/mushrooms/"><img src="/assets/food/mushroom.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-mushrooms"><span><strong>Mushrooms</strong><span>6 days, fridge</span></span></a></li>
+<li><a href="/food/onions/"><img src="/assets/food/onion.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-onions"><span><strong>Onions</strong><span>30 days, pantry</span></span></a></li>
+<li><a href="/food/potatoes/"><img src="/assets/food/potato.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-potatoes"><span><strong>Potatoes</strong><span>5 weeks, pantry</span></span></a></li>
+<li><a href="/food/raspberries/"><img src="/assets/food/raspberries.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-raspberries"><span><strong>Raspberries</strong><span>3 days, fridge</span></span></a></li>
+<li><a href="/food/red-onions/"><img src="/assets/food/red_onion.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-red-onions"><span><strong>Red Onions</strong><span>30 days, pantry</span></span></a></li>
+<li><a href="/food/salad-kits/"><img src="/assets/food/salad_kit.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-salad-kits"><span><strong>Salad Kits</strong><span>3 days, fridge</span></span></a></li>
+<li><a href="/food/spinach/"><img src="/assets/food/spinach.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-spinach"><span><strong>Spinach</strong><span>6 days, fridge</span></span></a></li>
+<li><a href="/food/strawberries/"><img src="/assets/food/strawberry.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-strawberries"><span><strong>Strawberries</strong><span>4 days, fridge</span></span></a></li>
+<li><a href="/food/sweet-corn/"><img src="/assets/food/corn.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-sweet-corn"><span><strong>Sweet Corn</strong><span>4 days, fridge</span></span></a></li>
+<li><a href="/food/sweet-potatoes/"><img src="/assets/food/sweet_potato.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-sweet-potatoes"><span><strong>Sweet Potatoes</strong><span>4 weeks, pantry</span></span></a></li>
+<li><a href="/food/tomatoes/"><img src="/assets/food/tomato.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-tomatoes"><span><strong>Tomatoes</strong><span>7 days, fridge</span></span></a></li>
+<li><a href="/food/zucchini/"><img src="/assets/food/zucchini.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-zucchini"><span><strong>Zucchini</strong><span>7 days, fridge</span></span></a></li>
 </ul>
 </section>
-<section class="card group" aria-labelledby="herbs">
+<section class="group" aria-labelledby="herbs">
 <h2 id="herbs">Fresh herbs</h2>
 <ul class="tiles">
-<li><a href="/food/cilantro/"><img src="/assets/food/cilantro.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Cilantro</strong><span>7 days, fridge</span></span></a></li>
-<li><a href="/food/fresh-basil/"><img src="/assets/food/basil.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Fresh Basil</strong><span>6 days, pantry</span></span></a></li>
-<li><a href="/food/fresh-dill/"><img src="/assets/food/dill.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Fresh Dill</strong><span>7 days, fridge</span></span></a></li>
-<li><a href="/food/fresh-parsley/"><img src="/assets/food/parsley.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Fresh Parsley</strong><span>8 days, fridge</span></span></a></li>
+<li><a href="/food/cilantro/"><img src="/assets/food/cilantro.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-cilantro"><span><strong>Cilantro</strong><span>7 days, fridge</span></span></a></li>
+<li><a href="/food/fresh-basil/"><img src="/assets/food/basil.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-fresh-basil"><span><strong>Fresh Basil</strong><span>6 days, pantry</span></span></a></li>
+<li><a href="/food/fresh-dill/"><img src="/assets/food/dill.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-fresh-dill"><span><strong>Fresh Dill</strong><span>7 days, fridge</span></span></a></li>
+<li><a href="/food/fresh-parsley/"><img src="/assets/food/parsley.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-fresh-parsley"><span><strong>Fresh Parsley</strong><span>8 days, fridge</span></span></a></li>
 </ul>
 </section>
-<section class="card group" aria-labelledby="dairy">
+<section class="group" aria-labelledby="dairy">
 <h2 id="dairy">Dairy</h2>
 <ul class="tiles">
-<li><a href="/food/butter/"><img src="/assets/food/butter.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Butter</strong><span>2 months, fridge</span></span></a></li>
-<li><a href="/food/cheddar-cheese/"><img src="/assets/food/cheese.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Cheddar Cheese</strong><span>4 weeks, fridge</span></span></a></li>
-<li><a href="/food/cream-cheese/"><img src="/assets/food/cream_cheese.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Cream Cheese</strong><span>3 weeks, fridge</span></span></a></li>
-<li><a href="/food/feta-cheese/"><img src="/assets/food/feta.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Feta Cheese</strong><span>30 days, fridge</span></span></a></li>
-<li><a href="/food/heavy-cream/"><img src="/assets/food/cream.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Heavy Cream</strong><span>10 days, fridge</span></span></a></li>
-<li><a href="/food/milk/"><img src="/assets/food/milk.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Milk</strong><span>7 days, fridge</span></span></a></li>
-<li><a href="/food/mozzarella/"><img src="/assets/food/mozzarella.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Mozzarella</strong><span>3 weeks, fridge</span></span></a></li>
-<li><a href="/food/parmesan-cheese/"><img src="/assets/food/parmesan.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Parmesan Cheese</strong><span>45 days, fridge</span></span></a></li>
-<li><a href="/food/sour-cream/"><img src="/assets/food/sour_cream.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Sour Cream</strong><span>2 weeks, fridge</span></span></a></li>
-<li><a href="/food/yogurt/"><img src="/assets/food/yogurt.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Yogurt</strong><span>2 weeks, fridge</span></span></a></li>
+<li><a href="/food/butter/"><img src="/assets/food/butter.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-butter"><span><strong>Butter</strong><span>2 months, fridge</span></span></a></li>
+<li><a href="/food/cheddar-cheese/"><img src="/assets/food/cheese.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-cheddar-cheese"><span><strong>Cheddar Cheese</strong><span>4 weeks, fridge</span></span></a></li>
+<li><a href="/food/cream-cheese/"><img src="/assets/food/cream_cheese.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-cream-cheese"><span><strong>Cream Cheese</strong><span>3 weeks, fridge</span></span></a></li>
+<li><a href="/food/feta-cheese/"><img src="/assets/food/feta.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-feta-cheese"><span><strong>Feta Cheese</strong><span>30 days, fridge</span></span></a></li>
+<li><a href="/food/heavy-cream/"><img src="/assets/food/cream.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-heavy-cream"><span><strong>Heavy Cream</strong><span>10 days, fridge</span></span></a></li>
+<li><a href="/food/milk/"><img src="/assets/food/milk.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-milk"><span><strong>Milk</strong><span>7 days, fridge</span></span></a></li>
+<li><a href="/food/mozzarella/"><img src="/assets/food/mozzarella.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-mozzarella"><span><strong>Mozzarella</strong><span>3 weeks, fridge</span></span></a></li>
+<li><a href="/food/parmesan-cheese/"><img src="/assets/food/parmesan.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-parmesan-cheese"><span><strong>Parmesan Cheese</strong><span>45 days, fridge</span></span></a></li>
+<li><a href="/food/sour-cream/"><img src="/assets/food/sour_cream.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-sour-cream"><span><strong>Sour Cream</strong><span>2 weeks, fridge</span></span></a></li>
+<li><a href="/food/yogurt/"><img src="/assets/food/yogurt.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-yogurt"><span><strong>Yogurt</strong><span>2 weeks, fridge</span></span></a></li>
 </ul>
 </section>
-<section class="card group" aria-labelledby="eggs">
+<section class="group" aria-labelledby="eggs">
 <h2 id="eggs">Eggs</h2>
 <ul class="tiles">
-<li><a href="/food/eggs/"><img src="/assets/food/eggs.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Eggs</strong><span>4 weeks, fridge</span></span></a></li>
+<li><a href="/food/eggs/"><img src="/assets/food/eggs.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-eggs"><span><strong>Eggs</strong><span>4 weeks, fridge</span></span></a></li>
 </ul>
 </section>
-<section class="card group" aria-labelledby="meat">
+<section class="group" aria-labelledby="meat">
 <h2 id="meat">Meat and poultry</h2>
 <ul class="tiles">
-<li><a href="/food/bacon/"><img src="/assets/food/bacon.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Bacon</strong><span>2 weeks, fridge</span></span></a></li>
-<li><a href="/food/cooked-chicken/"><img src="/assets/food/cooked_chicken.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Cooked Chicken</strong><span>3 days, fridge</span></span></a></li>
-<li><a href="/food/deli-ham/"><img src="/assets/food/ham.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Deli Ham</strong><span>5 days, fridge</span></span></a></li>
-<li><a href="/food/fresh-sausage/"><img src="/assets/food/sausage.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Fresh Sausage</strong><span>2 days, fridge</span></span></a></li>
-<li><a href="/food/ground-beef/"><img src="/assets/food/ground_beef.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Ground Beef</strong><span>2 days, fridge</span></span></a></li>
-<li><a href="/food/pork-chops/"><img src="/assets/food/pork_chops.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Pork Chops</strong><span>3 days, fridge</span></span></a></li>
-<li><a href="/food/raw-chicken/"><img src="/assets/food/chicken.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Raw Chicken</strong><span>2 days, fridge</span></span></a></li>
-<li><a href="/food/raw-steak/"><img src="/assets/food/steak.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Raw Steak</strong><span>3 days, fridge</span></span></a></li>
-<li><a href="/food/rotisserie-chicken/"><img src="/assets/food/rotisserie_chicken.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Rotisserie Chicken</strong><span>3 days, fridge</span></span></a></li>
+<li><a href="/food/bacon/"><img src="/assets/food/bacon.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-bacon"><span><strong>Bacon</strong><span>2 weeks, fridge</span></span></a></li>
+<li><a href="/food/cooked-chicken/"><img src="/assets/food/cooked_chicken.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-cooked-chicken"><span><strong>Cooked Chicken</strong><span>3 days, fridge</span></span></a></li>
+<li><a href="/food/deli-ham/"><img src="/assets/food/ham.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-deli-ham"><span><strong>Deli Ham</strong><span>5 days, fridge</span></span></a></li>
+<li><a href="/food/fresh-sausage/"><img src="/assets/food/sausage.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-fresh-sausage"><span><strong>Fresh Sausage</strong><span>2 days, fridge</span></span></a></li>
+<li><a href="/food/ground-beef/"><img src="/assets/food/ground_beef.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-ground-beef"><span><strong>Ground Beef</strong><span>2 days, fridge</span></span></a></li>
+<li><a href="/food/pork-chops/"><img src="/assets/food/pork_chops.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-pork-chops"><span><strong>Pork Chops</strong><span>3 days, fridge</span></span></a></li>
+<li><a href="/food/raw-chicken/"><img src="/assets/food/chicken.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-raw-chicken"><span><strong>Raw Chicken</strong><span>2 days, fridge</span></span></a></li>
+<li><a href="/food/raw-steak/"><img src="/assets/food/steak.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-raw-steak"><span><strong>Raw Steak</strong><span>3 days, fridge</span></span></a></li>
+<li><a href="/food/rotisserie-chicken/"><img src="/assets/food/rotisserie_chicken.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-rotisserie-chicken"><span><strong>Rotisserie Chicken</strong><span>3 days, fridge</span></span></a></li>
 </ul>
 </section>
-<section class="card group" aria-labelledby="seafood">
+<section class="group" aria-labelledby="seafood">
 <h2 id="seafood">Fish and seafood</h2>
 <ul class="tiles">
-<li><a href="/food/frozen-shrimp/"><img src="/assets/food/shrimp.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Frozen Shrimp</strong><span>6 months, freezer</span></span></a></li>
-<li><a href="/food/raw-cod/"><img src="/assets/food/cod.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Raw Cod</strong><span>2 days, fridge</span></span></a></li>
-<li><a href="/food/raw-salmon/"><img src="/assets/food/fish.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Raw Salmon</strong><span>2 days, fridge</span></span></a></li>
+<li><a href="/food/frozen-shrimp/"><img src="/assets/food/shrimp.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-frozen-shrimp"><span><strong>Frozen Shrimp</strong><span>6 months, freezer</span></span></a></li>
+<li><a href="/food/raw-cod/"><img src="/assets/food/cod.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-raw-cod"><span><strong>Raw Cod</strong><span>2 days, fridge</span></span></a></li>
+<li><a href="/food/raw-salmon/"><img src="/assets/food/fish.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-raw-salmon"><span><strong>Raw Salmon</strong><span>2 days, fridge</span></span></a></li>
 </ul>
 </section>
-<section class="card group" aria-labelledby="other">
+<section class="group" aria-labelledby="other">
 <h2 id="other">Deli, tofu and ready meals</h2>
 <ul class="tiles">
-<li><a href="/food/hummus/"><img src="/assets/food/hummus.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Hummus</strong><span>2 weeks, fridge</span></span></a></li>
-<li><a href="/food/tofu/"><img src="/assets/food/tofu.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Tofu</strong><span>3 weeks, fridge</span></span></a></li>
+<li><a href="/food/hummus/"><img src="/assets/food/hummus.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-hummus"><span><strong>Hummus</strong><span>2 weeks, fridge</span></span></a></li>
+<li><a href="/food/tofu/"><img src="/assets/food/tofu.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-tofu"><span><strong>Tofu</strong><span>3 weeks, fridge</span></span></a></li>
 </ul>
 </section>
-<section class="card group" aria-labelledby="bakery">
+<section class="group" aria-labelledby="bakery">
 <h2 id="bakery">Bread and bakery</h2>
 <ul class="tiles">
-<li><a href="/food/bread/"><img src="/assets/food/bread.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Bread</strong><span>6 days, pantry</span></span></a></li>
-<li><a href="/food/flour-tortillas/"><img src="/assets/food/tortillas.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Flour Tortillas</strong><span>2 weeks, pantry</span></span></a></li>
-<li><a href="/food/hamburger-buns/"><img src="/assets/food/buns.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Hamburger Buns</strong><span>6 days, pantry</span></span></a></li>
-<li><a href="/food/pita-bread/"><img src="/assets/food/pita.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Pita Bread</strong><span>7 days, pantry</span></span></a></li>
+<li><a href="/food/bread/"><img src="/assets/food/bread.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-bread"><span><strong>Bread</strong><span>6 days, pantry</span></span></a></li>
+<li><a href="/food/flour-tortillas/"><img src="/assets/food/tortillas.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-flour-tortillas"><span><strong>Flour Tortillas</strong><span>2 weeks, pantry</span></span></a></li>
+<li><a href="/food/hamburger-buns/"><img src="/assets/food/buns.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-hamburger-buns"><span><strong>Hamburger Buns</strong><span>6 days, pantry</span></span></a></li>
+<li><a href="/food/pita-bread/"><img src="/assets/food/pita.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-pita-bread"><span><strong>Pita Bread</strong><span>7 days, pantry</span></span></a></li>
 </ul>
 </section>
-<section class="card group" aria-labelledby="frozen">
+<section class="group" aria-labelledby="frozen">
 <h2 id="frozen">Frozen foods</h2>
 <ul class="tiles">
-<li><a href="/food/frozen-peas/"><img src="/assets/food/peas.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Frozen Peas</strong><span>8 months, freezer</span></span></a></li>
+<li><a href="/food/frozen-peas/"><img src="/assets/food/peas.webp" width="48" height="48" alt="" loading="lazy" decoding="async" style="view-transition-name:food-icon-frozen-peas"><span><strong>Frozen Peas</strong><span>8 months, freezer</span></span></a></li>
 </ul>
 </section>
-<section class="cta" aria-labelledby="cta-h">
+<section class="cta card" aria-labelledby="cta-h">
 <div>
 <h2 id="cta-h">Track your food in Spoiled</h2>
 <p>Scan your grocery receipt and Spoiled fills your fridge, freezer and pantry by itself, then reminds you before food goes bad. It also suggests recipes that use up what is about to spoil.</p>
-<a class="badge" href="/#get" data-soon aria-label="Spoiled is coming to the App Store"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Coming soon to the</small><b>App Store</b></span></a>
+<p><a class="btn" href="/#get">Get Spoiled</a></p>
 </div>
-<div class="shot" aria-hidden="true"><span class="phone"><img src="/assets/app/fridge.webp" srcset="/assets/app/fridge-s.webp 468w, /assets/app/fridge.webp 780w" sizes="240px" width="780" height="1688" alt="" loading="lazy" decoding="async"></span></div>
+<div class="shot" aria-hidden="true"><span class="phone"><img src="/assets/app/fridge.webp" srcset="/assets/app/fridge-s.webp 468w, /assets/app/fridge.webp 780w" sizes="200px" width="780" height="1688" alt="" loading="lazy" decoding="async"></span></div>
 </section>
 
-<div class="card group">
+<div class="group">
 <section aria-labelledby="src-h">
 <h2 id="src-h">Sources</h2>
 <ul class="sources">
@@ -283,14 +289,12 @@ main > .cta { margin: 28px 0; }
 <p class="meta fine">Storage times are estimates based on USDA FoodKeeper and FDA guidance, not a guarantee that a food is safe. Always check the date on the package. When in doubt, throw it out. <a href="/terms">Terms</a> &middot; Food icons: <a href="/assets/food/LICENSE.md">credits</a></p>
 </div>
 </main>
-<footer class="site">
-  <span>Spoiled &middot; <a href="mailto:support@tryspoiled.com">support@tryspoiled.com</a></span>
-  <nav aria-label="Footer">
-    <a href="/food/">Food guide</a>
-    <a href="/support">Support</a>
-    <a href="/privacy">Privacy Policy</a>
-    <a href="/terms">Terms of Use</a>
-  </nav>
-</footer>
+<footer class="site"><div>
+  <div><h2>Spoiled</h2><ul><li><a href="/#get">Get the app</a></li><li><a href="/#how">How it works</a></li><li><a href="/support">Support</a></li><li><a href="mailto:support@tryspoiled.com">support@tryspoiled.com</a></li></ul></div>
+  <div><h2>Storage guides</h2><ul><li><a href="/food/#produce">Fruits and vegetables</a></li><li><a href="/food/#herbs">Fresh herbs</a></li><li><a href="/food/#dairy">Dairy</a></li><li><a href="/food/#eggs">Eggs</a></li><li><a href="/food/#meat">Meat and poultry</a></li></ul></div>
+  <div><h2>Tools</h2><ul><li><a href="/food/milk/#still-good">Is it still good? calculator</a></li><li><a href="/food/">All foods A to Z</a></li></ul></div>
+  <div><h2>Legal</h2><ul><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms of Use</a></li><li><a href="/terms">Food safety notice</a></li></ul></div>
+  <p class="fine">Storage times on this site are estimates based on USDA FoodKeeper and FDA guidance. When in doubt, throw it out.</p>
+</div></footer>
 </body>
 </html>
