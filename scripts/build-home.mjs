@@ -7,7 +7,7 @@
 // Colours come from tokens in style.css only. Only real features and checked facts go on the page.
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { APP_ID, SITE, STORE_URL, badge, colAt, esc, food, footer, headShared, header, lifePos, phone, ring, root, ticks } from './site.mjs';
+import { APP_ID, SITE, STORE_URL, badge, colAt, esc, food, footer, headShared, header, lifePos, phone, ring, root, ticks, withCss } from './site.mjs';
 
 // ── From the built food guide: real pages, real names, real times ───────────────
 const slugs = readdirSync(join(root, 'food'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
@@ -69,13 +69,13 @@ main>section{padding:112px 0}
 .stage .phone{--pw:340px;position:absolute;left:50%;top:0;margin-left:-170px}
 .stage .phone img{position:relative}
 .stage .phone::after{content:"";position:absolute;left:0;right:0;top:calc(var(--stage-h) - 150px);height:150px;background:linear-gradient(transparent,var(--bg-canvas));opacity:.78;pointer-events:none}
-.lift{position:absolute;z-index:2;text-align:left;display:flex;gap:12px;align-items:center;padding:12px 16px 12px 12px;border-radius:var(--r);background:var(--surface-2);border:1px solid var(--border-hairline);box-shadow:var(--card-shadow);-webkit-backdrop-filter:blur(12px) saturate(135%);backdrop-filter:blur(12px) saturate(135%);font-size:.875rem;line-height:1.35}
+.lift{position:absolute;z-index:2;text-align:left;display:flex;gap:12px;align-items:center;padding:12px 16px 12px 12px;border-radius:var(--r);background:var(--lift);border:1px solid var(--border-hairline);box-shadow:var(--rim);font-size:.875rem;line-height:1.35}
 .lift b{display:block;font:600 1rem/1.25 var(--head)}
 .lift img.app{width:40px;height:40px;border-radius:10px;flex:none}
 .l2{left:calc(50% + 196px);top:232px;max-width:300px}
 em{font-style:normal}em.soon{color:var(--soon)}em.late{color:var(--late)}em.ok{color:var(--ink-2)}
 @keyframes bloom{from{opacity:0}to{opacity:1}}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes rise{from{transform:translateY(14px)}to{transform:none}}
 @media (prefers-reduced-motion:no-preference){body::before{animation:bloom .6s var(--ease) both}.hero h1,.hero .stage{animation:rise .6s var(--ease) both}}
 /* 2 walkthrough: the phone stays put, the three steps scroll past it */
 .how .grid2{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:64px}
@@ -204,7 +204,7 @@ const html = `<!DOCTYPE html>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${SITE}/">
 ${headShared}
-<link rel="preload" as="image" href="/assets/app/fridge.webp" imagesrcset="/assets/app/fridge-s.webp 468w, /assets/app/fridge.webp 780w" imagesizes="340px" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/app/fridge.webp" imagesrcset="/assets/app/fridge-s.webp 468w, /assets/app/fridge.webp 780w" imagesizes="(max-width: 920px) 264px, 340px" fetchpriority="high">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Spoiled">
 <meta property="og:title" content="${esc(title)}">
@@ -229,7 +229,7 @@ ${header('/')}<main id="main">
   <p class="tiny">${STORE_URL ? 'Available on the App Store for iPhone.' : 'Made for iPhone.'}</p>
   <div class="stage">
     <div class="lift l2"><img class="app" src="/assets/app/icon.png" width="192" height="192" alt=""><span><b>Your chicken thighs go bad in 2 days</b>Tonight: Sheet-Pan Chicken Fajitas</span></div>
-    ${phone('fridge', 'The Fridge screen in Spoiled: milk, chicken thighs and strawberries stand on the top shelf, each in a ring that shows the days it has left', { css: 340, lazy: false })}
+    ${phone('fridge', 'The Fridge screen in Spoiled: milk, chicken thighs and strawberries stand on the top shelf, each in a ring that shows the days it has left', { css: '(max-width: 920px) 264px, 340px', lazy: false })}
   </div>
 </div>
 <i class="shelf"></i></div>
@@ -295,7 +295,7 @@ ${footer(groups)}<script>${JS}</script>
 </body>
 </html>
 `;
-writeFileSync(join(root, 'index.html'), html);
+writeFileSync(join(root, 'index.html'), withCss(html));
 
 // ── Plain pages: same header and footer, text untouched ────────────────────────
 for (const [file, href] of [['support.html', '/support'], ['privacy.html', '/privacy'], ['terms.html', '/terms'], ['404.html', '']]) {
@@ -305,8 +305,8 @@ for (const [file, href] of [['support.html', '/support'], ['privacy.html', '/pri
   const cut = (re, to) => { if (!re.test(page)) throw new Error(`${file}: cannot find ${re}`); page = page.replace(re, () => to); };
   cut(/(?:<a class="skip"[^>]*>[^<]*<\/a>\s*)?<header class="site">[\s\S]*?<\/header>\r?\n?/, header(href));
   cut(/<footer class="site">[\s\S]*?<\/footer>\r?\n?/, footer(groups));
-  cut(/(?:<meta name="color-scheme"[^>]*>\r?\n<meta name="theme-color"[^>]*>\r?\n)?<link rel="icon"[^>]*>\r?\n(?:<link rel="preload"[^>]*>\r?\n)?<link rel="stylesheet" href="\/style\.css">/, headShared);
+  cut(/(?:<meta name="color-scheme"[^>]*>\r?\n<meta name="theme-color"[^>]*>\r?\n)?<link rel="icon"[^>]*>\r?\n(?:<link rel="preload"[^>]*>\r?\n)?(?:<link rel="stylesheet" href="\/style\.css">|<style id="base">[\s\S]*?<\/style>)/, headShared);
   page = page.replace(/<main id="main"(?: class="plain")?>/, '<main id="main" class="plain">');
-  writeFileSync(path, page);
+  writeFileSync(path, withCss(page));
 }
 console.log(`built index.html (${(html.length / 1024).toFixed(1)} KB) and stamped the header and footer on the plain pages`);

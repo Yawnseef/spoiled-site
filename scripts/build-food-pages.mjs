@@ -13,7 +13,7 @@
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { APP_ID, SITE, STORE_URL, config, esc, footer, headShared, header, phone, ring, root } from './site.mjs';
+import { APP_ID, SITE, STORE_URL, config, esc, footer, headShared, header, phone, ring, root, withCss } from './site.mjs';
 
 const readJson = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
 const { foods, commit, commitDate } = readJson('food-data/catalog.json');
@@ -466,9 +466,9 @@ if (thin.length) {
 rmSync(join(root, 'food'), { recursive: true, force: true });
 for (const p of pages) {
   mkdirSync(join(root, 'food', p.slug), { recursive: true });
-  writeFileSync(join(root, 'food', p.slug, 'index.html'), foodPage(p));
+  writeFileSync(join(root, 'food', p.slug, 'index.html'), withCss(foodPage(p)));
 }
-writeFileSync(join(root, 'food/index.html'), indexPage());
+writeFileSync(join(root, 'food/index.html'), withCss(indexPage()));
 
 writeFileSync(join(root, 'llms.txt'), `# Spoiled
 

@@ -16,7 +16,7 @@
   --border-hairline: rgba(255, 255, 255, .08);
   --rim: inset 0 1px 0 rgba(255, 255, 255, .14);
   --card-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 12px 32px rgba(0, 0, 0, .45);
-  --bar: rgba(7, 8, 10, .34);
+  --bar: rgba(7, 8, 10, .34); --bar-solid: rgba(7, 8, 10, .9); --lift: rgba(24, 27, 30, .94);
   /* ink: each passes 4.5:1 on every surface above */
   --ink: #F4F5F7; --ink-2: #A3A8B2; --ink-3: #828894;
   /* the one accent (the app's mint): primary button, active controls, focus ring, a faint tint in the light */
@@ -53,10 +53,9 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--bar-h) + 16px); background: var(--bg-canvas); }
 body { margin: 0; color: var(--ink-2); font: 1rem/1.6 var(--body); font-synthesis: none; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums;
-  position: relative; isolation: isolate; }
+  position: relative; isolation: isolate; background: url(/assets/grain.png) 0 0/128px 128px; }
 body::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--light-h); z-index: -1; pointer-events: none; background: var(--light); }
-/* film grain: one cached 128 px tile at 3%, never a live filter */
-body::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url(/assets/grain.png) 0 0/128px 128px; opacity: .03; }
+/* film grain: one cached 128 px tile, faint in the file itself, never a live filter */
 img, svg, video { display: block; max-width: 100%; }
 img { height: auto; }
 h1, h2, h3, .brand, .btn, .button { font-family: var(--head); font-weight: 600; color: var(--ink); font-synthesis: none; }
@@ -75,7 +74,10 @@ a:hover { text-decoration-color: var(--ink); }
 .skip:focus { left: 12px; top: 8px; background: var(--bg-canvas); color: var(--ink); border-radius: 8px; z-index: 60; }
 
 /* sticky top bar: the one place that always blurs what is behind it */
-header.site { position: sticky; top: 0; z-index: 40; height: var(--bar-h); background: var(--bar); border-bottom: 1px solid var(--border-hairline); -webkit-backdrop-filter: blur(12px) saturate(135%); backdrop-filter: blur(12px) saturate(135%); }
+header.site { position: sticky; top: 0; z-index: 40; height: var(--bar-h); background: var(--bar); border-bottom: 1px solid var(--border-hairline); isolation: isolate; }
+header.site::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--bar-solid); }
+@keyframes solid { from { opacity: 0; } to { opacity: 1; } }
+@supports (animation-timeline: scroll()) { header.site::before { animation: solid 1ms linear both; animation-timeline: scroll(); animation-range: 0 32px; } }
 header.site > div { max-width: calc(var(--wrap) + 2 * var(--gut)); height: 100%; margin: 0 auto; padding: 0 var(--gut); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .brand { font-size: 1.5rem; letter-spacing: -.02em; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
 nav.site { display: flex; align-items: center; gap: 4px; }
@@ -111,7 +113,7 @@ nav.site .get { min-height: 44px; padding: 0 18px; font-size: .9375rem; }
 
 /* iPhone frame, straight on, around a real app screen */
 .phone { display: block; width: var(--pw, 300px); aspect-ratio: 780 / 1688; flex: none; border-radius: calc(var(--pw, 300px) * .128); overflow: hidden; background: var(--phone-body);
-  box-shadow: 0 0 0 calc(var(--pw, 300px) * .006) var(--phone-edge), 0 0 0 calc(var(--pw, 300px) * .026) var(--phone-body), 0 0 0 calc(var(--pw, 300px) * .03) var(--phone-rim), 0 calc(var(--pw, 300px) * .1) calc(var(--pw, 300px) * .24) var(--shade); }
+  box-shadow: 0 0 0 calc(var(--pw, 300px) * .006) var(--phone-edge), 0 0 0 calc(var(--pw, 300px) * .026) var(--phone-body), 0 0 0 calc(var(--pw, 300px) * .03) var(--phone-rim), 0 calc(var(--pw, 300px) * .04) calc(var(--pw, 300px) * .08) var(--shade); }
 .phone img { width: 100%; height: 100%; object-fit: cover; }
 
 /* Off-screen blocks are not laid out or painted until they are near the viewport. This is most of the page's text, and
@@ -140,6 +142,8 @@ footer.site .fine { grid-column: 1 / -1; margin: 8px 0 0; padding-top: 24px; bor
   *, *::before, *::after { animation: none !important; transition: none !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   .rv { opacity: 1; transform: none; }
+  /* the top bar still follows the scroll: nothing moves, it only changes how solid it is */
+  @supports (animation-timeline: scroll()) { header.site::before { animation: solid 1ms linear both !important; animation-timeline: scroll() !important; animation-range: 0 32px !important; } }
 }
 
 /* plain pages: support, privacy, terms, 404 */

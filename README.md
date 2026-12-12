@@ -117,6 +117,11 @@ vault: `Research/2026-12-12 Marketing site - design spec (from research).md`. In
   `scripts/build-home.mjs` writes `index.html` and puts the same header and footer into `support.html`, `privacy.html`,
   `terms.html` and `404.html` without touching their text. `scripts/build-food-pages.mjs` runs it at the end.
 
+**Styles are written into every page.** `style.css` is the source; the builders inline it (`headShared`), and
+`withCss()` trims it to the rules a page uses. So after editing `style.css`, run `node scripts/build-food-pages.mjs`,
+or nothing changes on the site. A new page builder should call `withCss(html)` before writing; without it the page
+still gets the whole stylesheet. A class that only a script adds goes in `SCRIPT_CLASSES` (`scripts/site.mjs`).
+
 **Keeping the main thread free at load** (December 2026). Three things were costing time before the first paint, and
 each has a rule now:
 
