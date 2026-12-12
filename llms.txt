@@ -1,6 +1,6 @@
 # Spoiled
 
-> Spoiled is an iPhone app that scans grocery receipts, tracks what is in your fridge, freezer and pantry, and reminds you before food goes bad. This site has a free food storage guide: how long 70 everyday foods last, how to tell when they have gone bad, how to store them, and whether they freeze.
+> Spoiled is an iPhone app that scans grocery receipts, tracks what is in your fridge, freezer and pantry, and reminds you before food goes bad. This site has a free food storage guide: how long 67 everyday foods last, how to tell when they have gone bad, how to store them, and whether they freeze.
 
 Storage times are estimates based on USDA FoodKeeper and FDA guidance. They are not a guarantee that a food is safe: when in doubt, throw it out. Each page gives the time for the place the food is usually kept; "Varies" means we do not give a number for that place.
 
@@ -53,13 +53,11 @@ Storage times are estimates based on USDA FoodKeeper and FDA guidance. They are 
 
 ### Dairy
 
-- [American Cheese Slices](https://tryspoiled.com/food/american-cheese-slices/): American cheese slices last about 3 weeks in the fridge, and are best within 2 weeks.
 - [Butter](https://tryspoiled.com/food/butter/): Butter lasts about 2 months in the fridge, and is best within 45 days.
 - [Cheddar Cheese](https://tryspoiled.com/food/cheddar-cheese/): Cheddar cheese lasts about 4 weeks in the fridge, and is best within 3 weeks.
 - [Cream Cheese](https://tryspoiled.com/food/cream-cheese/): Cream cheese lasts about 3 weeks in the fridge, and is best within 2 weeks.
 - [Feta Cheese](https://tryspoiled.com/food/feta-cheese/): Feta cheese lasts about 30 days in the fridge, and is best within 3 weeks.
 - [Heavy Cream](https://tryspoiled.com/food/heavy-cream/): Heavy cream lasts about 10 days in the fridge, and is best within 7 days.
-- [Kefir](https://tryspoiled.com/food/kefir/): Kefir lasts about 7 days in the fridge, and is best within 5 days.
 - [Milk](https://tryspoiled.com/food/milk/): Milk lasts about 7 days in the fridge, and is best within 5 days.
 - [Mozzarella](https://tryspoiled.com/food/mozzarella/): Mozzarella lasts about 3 weeks in the fridge, and is best within 2 weeks.
 - [Parmesan Cheese](https://tryspoiled.com/food/parmesan-cheese/): Parmesan cheese lasts about 45 days in the fridge, and is best within 30 days.
@@ -90,7 +88,6 @@ Storage times are estimates based on USDA FoodKeeper and FDA guidance. They are 
 
 ### Deli, tofu and ready meals
 
-- [Basil Pesto](https://tryspoiled.com/food/basil-pesto/): Basil pesto lasts about 30 days in the fridge, and is best within 3 weeks.
 - [Hummus](https://tryspoiled.com/food/hummus/): Hummus lasts about 2 weeks in the fridge, and is best within 10 days.
 - [Tofu](https://tryspoiled.com/food/tofu/): Tofu lasts about 3 weeks in the fridge, and is best within 2 weeks.
 
