@@ -340,7 +340,7 @@ function foodPage(p) {
   const recHead = rec.kind === 'direct' ? `Rescue recipes that use ${esc(p.low)}`
     : rec.kind === 'family' ? `Rescue recipes with foods like ${esc(p.low)}` : `Rescue recipes with ${esc(p.low)} and similar foods`;
 
-  return `${head({ title, description, url: p.url, image: img, jsonld, place: p.storage, scripts: '<script src="/assets/js/food-calc.js" defer></script>\n' })}<main id="main" class="wrap">
+  const html = `${head({ title, description, url: p.url, image: img, jsonld, place: p.storage, scripts: '<script src="/assets/js/food-calc.js" defer></script>\n' })}<main id="main" class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><ol>
 <li><a href="/">Home</a></li>
 <li><a href="/food/">Food storage guide</a></li>
@@ -403,6 +403,11 @@ ${rel.map((q) => tile(q)).join('\n')}
 </section>
 ` : ''}</main>
 ${FOOT_HERE}`;
+  // Each part of the guide gets its own block, so the browser can skip laying out the parts that are far off screen
+  // (content-visibility in food.css). One tall block would be laid out whole as soon as its top came near the viewport.
+  return html.replace('<article>\n', '<article>\n<div class="sec">\n')
+    .replace(/\n(?=<h2 id="(?:gone-bad|store|freeze|recipes|faq)")/g, '\n</div>\n<div class="sec">\n')
+    .replace('</article>', '</div>\n</article>');
 }
 
 function tile(q, morph) {

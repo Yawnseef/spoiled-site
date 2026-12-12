@@ -24,7 +24,8 @@
 <meta name="twitter:title" content="Spoiled: scan your receipt, eat it before it spoils">
 <meta name="twitter:description" content="Spoiled is an iPhone app. Scan your grocery receipt and it fills in your fridge, freezer and pantry, shows what goes bad first, and picks a dinner that uses it up.">
 <meta name="twitter:image" content="https://tryspoiled.com/assets/og.jpg">
-<style>main>section{padding:112px 0}
+<style>@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+main>section{padding:112px 0}
 .head{max-width:680px;margin-bottom:48px}
 .head .lead{margin:16px 0 0}
 /* 1 hero: one lamp, one line, one phone. The only centred block besides the closing call. */
@@ -138,6 +139,8 @@ main>section{padding:72px 0}
 .lib{grid-template-columns:repeat(2,minmax(0,1fr))}
 main>.close{padding:88px 0 0}.close .shelf{margin-top:64px;--shelf-rise:180px;--shelf-fall:100px}
 }
+/* on a phone the two hero buttons stack: side by side they sit on the edge of wrapping, and the row would jump when the font loads */
+@media (max-width:480px){.hero .cta{flex-direction:column}}
 @media (min-width:600px) and (max-width:920px){
 .step{display:grid;grid-template-columns:minmax(0,1fr) 264px;column-gap:24px;align-items:center;padding:0 0 0 28px}
 .step h3,.step p{grid-column:1}.step h3{align-self:end}.step p{align-self:start}
@@ -171,7 +174,7 @@ main>.close{padding:88px 0 0}.close .shelf{margin-top:64px;--shelf-rise:180px;--
 </div>
 <i class="shelf"></i></div>
 
-<section class="how" id="how" data-step="0" aria-labelledby="how-h"><div class="wrap">
+<section class="how later" id="how" data-step="0" aria-labelledby="how-h"><div class="wrap">
   <div class="head"><h2 id="how-h">From receipt to dinner in three steps.</h2><p class="lead">You shop like always. Spoiled does the remembering.</p></div>
   <div class="grid2">
     <ol>
@@ -183,7 +186,7 @@ main>.close{padding:88px 0 0}.close .shelf{margin-top:64px;--shelf-rise:180px;--
   </div>
 </div></section>
 
-<section aria-labelledby="ring-h" style="padding-top:0"><div class="wrap">
+<section class="later" aria-labelledby="ring-h" style="padding-top:0"><div class="wrap">
   <div class="card demo rv">
     <div><h2 id="ring-h">Every food gets a ring.</h2><p class="lead" style="margin-top:16px">The ring empties as the food ages. Pick one to see its ring and a recipe for it.</p>
       <div class="picks" role="group" aria-label="Pick a food"><button type="button" aria-pressed="true"><img src="/assets/food/spinach.webp" width="256" height="256" alt="" loading="lazy" decoding="async">Spinach</button><button type="button" aria-pressed="false"><img src="/assets/food/chicken.webp" width="256" height="256" alt="" loading="lazy" decoding="async">Chicken</button><button type="button" aria-pressed="false"><img src="/assets/food/strawberry.webp" width="256" height="256" alt="" loading="lazy" decoding="async">Strawberries</button><button type="button" aria-pressed="false"><img src="/assets/food/milk.webp" width="256" height="256" alt="" loading="lazy" decoding="async">Milk</button></div></div>
@@ -195,7 +198,7 @@ main>.close{padding:88px 0 0}.close .shelf{margin-top:64px;--shelf-rise:180px;--
   </div>
 </div></section>
 
-<section aria-labelledby="feat-h" style="padding-top:0"><div class="wrap">
+<section class="later" aria-labelledby="feat-h" style="padding-top:0"><div class="wrap">
   <div class="head"><h2 id="feat-h">After the scan, Spoiled keeps watch.</h2><p class="lead">One message a day, a dinner picked for you, and a list for your next shop.</p></div>
   <div class="bento">
     <div class="card bx wide rv"><h3>One nudge a day, around dinner time.</h3><p>Once a day, Spoiled tells you which food to use first and what to cook with it.</p>
@@ -207,7 +210,7 @@ main>.close{padding:88px 0 0}.close .shelf{margin-top:64px;--shelf-rise:180px;--
   </div>
 </div></section>
 
-<section aria-labelledby="proof-h" style="padding-top:0"><div class="wrap proof">
+<section class="later" aria-labelledby="proof-h" style="padding-top:0"><div class="wrap proof">
   <div><h2 id="proof-h" class="vh">Our pledge</h2>
     <ul class="pledge"><li>Built independently for iPhone.</li><li>Your receipt photo is read, then deleted.</li><li>We do not sell your data.</li></ul></div>
   <dl class="facts">
@@ -217,7 +220,7 @@ main>.close{padding:88px 0 0}.close .shelf{margin-top:64px;--shelf-rise:180px;--
   </dl>
 </div></section>
 
-<section class="last" aria-labelledby="lib-h" style="padding-top:0"><div class="wrap">
+<section class="last later" aria-labelledby="lib-h" style="padding-top:0"><div class="wrap">
   <div class="head"><h2 id="lib-h">How long does it really last?</h2><p class="lead">Look up any of 93 everyday foods. Every page gives the time, the signs it has gone bad, and how to store it.</p></div>
   <div class="lib"><a class="card" href="/food/milk/"><img src="/assets/food/milk.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><i class="shelf"></i><b>Milk</b><span>7 days, fridge</span></a><a class="card" href="/food/raw-chicken/"><img src="/assets/food/chicken.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><i class="shelf"></i><b>Raw Chicken</b><span>2 days, fridge</span></a><a class="card" href="/food/strawberries/"><img src="/assets/food/strawberry.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><i class="shelf"></i><b>Strawberries</b><span>4 days, fridge</span></a><a class="card" href="/food/spinach/"><img src="/assets/food/spinach.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><i class="shelf"></i><b>Spinach</b><span>6 days, fridge</span></a><a class="card" href="/food/eggs/"><img src="/assets/food/eggs.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><i class="shelf"></i><b>Eggs</b><span>4 weeks, fridge</span></a><a class="card" href="/food/bread/"><img src="/assets/food/bread.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><i class="shelf"></i><b>Bread</b><span>6 days, pantry</span></a></div>
   <p class="more"><a href="/food/">See all 93 foods</a></p>

@@ -38,8 +38,11 @@ h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.08; letter-spacing: -.03e
 .fgrid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
 .fhead { grid-column: 1 / span 7; padding-bottom: 40px; }
 .fgrid > article { grid-column: 1 / span 7; }
+/* parts of the guide that are far off screen are not laid out until they come near (see the generator) */
+.sec { content-visibility: auto; contain-intrinsic-size: auto 520px; }
+.related, main > .cta, .group { content-visibility: auto; contain-intrinsic-size: auto 420px; }
 .fgrid > .calc { grid-column: 8 / span 5; grid-row: 1 / span 2; position: sticky; top: calc(var(--bar-h) + 24px); }
-.answer { font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.5; margin: 20px 0 0; max-width: 50ch; }
+.answer { font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.5; margin: 20px 0 0; max-width: 26em; }
 .meta { margin: 16px 0 0; font-size: .875rem; }
 .soft { font-size: .9375rem; }
 .fine { margin-top: 24px; font-size: .875rem; }
@@ -52,7 +55,7 @@ h2 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.02em; margin: 40px 0
 h2.first, .calc h2, .cta h2, .related h2, .group h2 { margin-top: 0; padding-top: 0; border: 0; }
 h3 { font-size: 1.0625rem; letter-spacing: 0; margin: 20px 0 4px; }
 li { margin: 0 0 8px; }
-article p, article li { max-width: 68ch; }
+article p, article li { max-width: 35.4em; }
 .table { overflow-x: auto; }
 caption { text-align: left; color: var(--ink-3); font-size: .875rem; padding-bottom: 8px; }
 thead th { font-size: .875rem; color: var(--ink-2); font-weight: 400; }
@@ -171,6 +174,7 @@ main { padding-top: 8px; }
 <p class="calc-cta"><a href="/#get">Get a reminder in Spoiled</a></p>
 </section>
 <article>
+<div class="sec">
 <h2 id="how-long" class="first">Peanut Butter storage times</h2>
 <div class="table"><table>
 <caption>How long peanut butter keeps in each place</caption>
@@ -183,6 +187,8 @@ main { padding-top: 8px; }
 </table></div>
 <p>Spoiled tracks 24 foods in canned and jarred. Compared with them, peanut butter goes bad sooner than most.</p>
 
+</div>
+<div class="sec">
 <h2 id="gone-bad">How to tell if peanut butter has gone bad</h2>
 <ul>
 <li>Sharp, bitter or paint-like smell</li>
@@ -192,6 +198,8 @@ main { padding-top: 8px; }
 </ul>
 <p class="safety"><strong>When in doubt, throw it out.</strong> Storage times are estimates, and a food can spoil sooner if it was left out, kept too warm or handled with dirty hands. Never taste food to check if it is safe. Follow the package label if it says something different.</p>
 
+</div>
+<div class="sec">
 <h2 id="store">How to store peanut butter so it lasts longer</h2>
 <ul>
 <li>Keep the lid closed in a cool, dry cupboard</li>
@@ -205,9 +213,13 @@ main { padding-top: 8px; }
 </div>
 <p><strong>Use it up:</strong> Stir peanut butter into oatmeal or smoothies, or whisk it with soy sauce and lime for a noodle sauce.</p>
 
+</div>
+<div class="sec">
 <h2 id="freeze">Can you freeze peanut butter?</h2>
 <p><strong>There is no need.</strong> Peanut butter does not need freezing. A closed jar in the pantry or fridge is enough.</p>
 
+</div>
+<div class="sec">
 <h2 id="recipes">Rescue recipes that use peanut butter</h2>
 <ul class="recipes">
 <li><strong>Banana Oat Cookies</strong> <span class="soft">15 min · easy</span><br><span class="soft">Soft chewy cookies made from ripe bananas, oats and a little peanut butter. No flour, no mixer, and ready in fifteen minutes.</span></li>
@@ -224,6 +236,8 @@ main { padding-top: 8px; }
 <div class="shot" aria-hidden="true"><span class="phone"><img src="/assets/app/fridge.webp" srcset="/assets/app/fridge-s.webp 468w, /assets/app/fridge.webp 780w" sizes="200px" width="780" height="1688" alt="" loading="lazy" decoding="async"></span></div>
 </section>
 
+</div>
+<div class="sec">
 <h2 id="faq">Questions people ask</h2>
 <h3>How long does peanut butter last?</h3>
 <p>Peanut butter lasts about 9 months in the pantry, unopened. These are estimates based on USDA FoodKeeper and FDA guidance. When in doubt, throw it out.</p>
@@ -247,6 +261,7 @@ main { padding-top: 8px; }
 </ul>
 </section>
 <p class="meta fine">Storage times are estimates based on USDA FoodKeeper and FDA guidance, not a guarantee that a food is safe. Always check the date on the package. When in doubt, throw it out. <a href="/terms">Terms</a> &middot; Food icons: <a href="/assets/food/LICENSE.md">credits</a></p>
+</div>
 </article>
 </div>
 

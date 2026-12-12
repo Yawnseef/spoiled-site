@@ -52,6 +52,7 @@ const jsonld = { '@context': 'https://schema.org', '@graph': [
 ] };
 
 const CSS = `
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 main>section{padding:112px 0}
 .head{max-width:680px;margin-bottom:48px}
 .head .lead{margin:16px 0 0}
@@ -166,6 +167,8 @@ footer.site{border-top:0;margin-top:0}
  .lib{grid-template-columns:repeat(2,minmax(0,1fr))}
  main>.close{padding:88px 0 0}.close .shelf{margin-top:64px;--shelf-rise:180px;--shelf-fall:100px}
 }
+/* on a phone the two hero buttons stack: side by side they sit on the edge of wrapping, and the row would jump when the font loads */
+@media (max-width:480px){.hero .cta{flex-direction:column}}
 @media (min-width:600px) and (max-width:920px){
  .step{display:grid;grid-template-columns:minmax(0,1fr) 264px;column-gap:24px;align-items:center;padding:0 0 0 28px}
  .step h3,.step p{grid-column:1}.step h3{align-self:end}.step p{align-self:start}
@@ -231,7 +234,7 @@ ${header('/')}<main id="main">
 </div>
 <i class="shelf"></i></div>
 
-<section class="how" id="how" data-step="0" aria-labelledby="how-h"><div class="wrap">
+<section class="how later" id="how" data-step="0" aria-labelledby="how-h"><div class="wrap">
   <div class="head"><h2 id="how-h">From receipt to dinner in three steps.</h2><p class="lead">You shop like always. Spoiled does the remembering.</p></div>
   <div class="grid2">
     <ol>
@@ -241,7 +244,7 @@ ${STEPS.map(([shot, h, p, alt], i) => `      <li class="step" data-i="${i}"><h3>
   </div>
 </div></section>
 
-<section aria-labelledby="ring-h" style="padding-top:0"><div class="wrap">
+<section class="later" aria-labelledby="ring-h" style="padding-top:0"><div class="wrap">
   <div class="card demo rv">
     <div><h2 id="ring-h">Every food gets a ring.</h2><p class="lead" style="margin-top:16px">The ring empties as the food ages. Pick one to see its ring and a recipe for it.</p>
       <div class="picks" role="group" aria-label="Pick a food">${DEMO.map((f, i) => `<button type="button" aria-pressed="${i === 0}"><img src="/assets/food/${f.art}.webp" width="256" height="256" alt="" loading="lazy" decoding="async">${f.name}</button>`).join('')}</div></div>
@@ -253,7 +256,7 @@ ${STEPS.map(([shot, h, p, alt], i) => `      <li class="step" data-i="${i}"><h3>
   </div>
 </div></section>
 
-<section aria-labelledby="feat-h" style="padding-top:0"><div class="wrap">
+<section class="later" aria-labelledby="feat-h" style="padding-top:0"><div class="wrap">
   <div class="head"><h2 id="feat-h">After the scan, Spoiled keeps watch.</h2><p class="lead">One message a day, a dinner picked for you, and a list for your next shop.</p></div>
   <div class="bento">
     <div class="card bx wide rv"><h3>One nudge a day, around dinner time.</h3><p>Once a day, Spoiled tells you which food to use first and what to cook with it.</p>
@@ -265,7 +268,7 @@ ${STEPS.map(([shot, h, p, alt], i) => `      <li class="step" data-i="${i}"><h3>
   </div>
 </div></section>
 
-<section aria-labelledby="proof-h" style="padding-top:0"><div class="wrap proof">
+<section class="later" aria-labelledby="proof-h" style="padding-top:0"><div class="wrap proof">
   <div><h2 id="proof-h" class="vh">Our pledge</h2>
     <ul class="pledge"><li>Built independently for iPhone.</li><li>Your receipt photo is read, then deleted.</li><li>We do not sell your data.</li></ul></div>
   <dl class="facts">
@@ -275,7 +278,7 @@ ${STEPS.map(([shot, h, p, alt], i) => `      <li class="step" data-i="${i}"><h3>
   </dl>
 </div></section>
 
-<section class="last" aria-labelledby="lib-h" style="padding-top:0"><div class="wrap">
+<section class="last later" aria-labelledby="lib-h" style="padding-top:0"><div class="wrap">
   <div class="head"><h2 id="lib-h">How long does it really last?</h2><p class="lead">Look up any of ${slugs.length} everyday foods. Every page gives the time, the signs it has gone bad, and how to store it.</p></div>
   <div class="lib">${library.map((g) => `<a class="card" href="/food/${g.slug}/"><img src="/assets/food/${g.art}.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><i class="shelf"></i><b>${esc(g.name)}</b><span>${esc(g.time)}</span></a>`).join('')}</div>
   <p class="more"><a href="/food/">See all ${slugs.length} foods</a></p>

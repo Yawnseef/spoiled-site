@@ -12,10 +12,12 @@
   var cap = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
   var it = many ? 'they' : 'it';
   var day0 = function (t) { var x = new Date(t); x.setHours(0, 0, 0, 0); return x; };
+  // Dates are written by hand. toLocaleDateString loads the browser's whole date-formatting data on first use, which
+  // took most of this script's time at page load; the words below are the same ones it printed.
+  var WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var fmt = function (t) {
-    var o = { weekday: 'long', month: 'short', day: 'numeric' };
-    if (t.getFullYear() !== new Date().getFullYear()) o.year = 'numeric';
-    return t.toLocaleDateString('en-US', o);
+    return WD[t.getDay()] + ', ' + MO[t.getMonth()] + ' ' + t.getDate() + (t.getFullYear() !== new Date().getFullYear() ? ', ' + t.getFullYear() : '');
   };
   var add = function (t, n) { var x = new Date(t); x.setDate(x.getDate() + n); return x; };
   var val = function (n) { var c = box.querySelector('input[name="' + n + '"]:checked'); return c ? c.value : null; };

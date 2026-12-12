@@ -12,8 +12,11 @@ h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.08; letter-spacing: -.03e
 .fgrid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
 .fhead { grid-column: 1 / span 7; padding-bottom: 40px; }
 .fgrid > article { grid-column: 1 / span 7; }
+/* parts of the guide that are far off screen are not laid out until they come near (see the generator) */
+.sec { content-visibility: auto; contain-intrinsic-size: auto 520px; }
+.related, main > .cta, .group { content-visibility: auto; contain-intrinsic-size: auto 420px; }
 .fgrid > .calc { grid-column: 8 / span 5; grid-row: 1 / span 2; position: sticky; top: calc(var(--bar-h) + 24px); }
-.answer { font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.5; margin: 20px 0 0; max-width: 50ch; }
+.answer { font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.5; margin: 20px 0 0; max-width: 26em; }
 .meta { margin: 16px 0 0; font-size: .875rem; }
 .soft { font-size: .9375rem; }
 .fine { margin-top: 24px; font-size: .875rem; }
@@ -26,7 +29,7 @@ h2 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.02em; margin: 40px 0
 h2.first, .calc h2, .cta h2, .related h2, .group h2 { margin-top: 0; padding-top: 0; border: 0; }
 h3 { font-size: 1.0625rem; letter-spacing: 0; margin: 20px 0 4px; }
 li { margin: 0 0 8px; }
-article p, article li { max-width: 68ch; }
+article p, article li { max-width: 35.4em; }
 .table { overflow-x: auto; }
 caption { text-align: left; color: var(--ink-3); font-size: .875rem; padding-bottom: 8px; }
 thead th { font-size: .875rem; color: var(--ink-2); font-weight: 400; }
