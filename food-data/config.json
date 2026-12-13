@@ -1,5 +1,7 @@
 {
   "siteUrl": "https://tryspoiled.com",
   "appStoreUrl": "",
-  "published": "2026-12-11"
+  "published": "2026-12-11",
+  "sameAs": [],
+  "_sameAsNote": "Official profiles for the Organization schema (App Store page, Instagram, TikTok...). Add each real URL once it exists; every link must be the brand's own."
 }

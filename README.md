@@ -143,6 +143,21 @@ outside this repo, in the owner's tools folder (`spoil-site-tools/gate.cjs`).
 
 Rebuild the home page alone with `node scripts/build-home.mjs`.
 
+## Search and AI crawlers
+
+- `robots.txt` lists three groups, all allowed: search/answer engines (Googlebot, Bingbot, OAI-SearchBot,
+  Claude-SearchBot, PerplexityBot...), user-triggered assistant fetches (ChatGPT-User, Claude-User, Perplexity-User),
+  and AI training crawlers (GPTBot, ClaudeBot, Google-Extended...). To opt out of training, change only that group to
+  `Disallow: /`. The site is DNS-only on Cloudflare (grey cloud), so Cloudflare's AI Crawl Control cannot block bots.
+- Real dates: `food-data/page-dates.json` keeps each food page's first-published and last-modified date. The generator
+  moves `modified` only when the page's own data changes (catalog row, notes, storage mistake, name, recipes), not on
+  design rebuilds. The pages' Article schema, the visible "Updated" line and the sitemap's `lastmod` all use it. Other
+  pages' `lastmod` is the date of the last commit that touched the file.
+- `404.html` (main part written by the generator) lists the closest food pages for any unknown address, which catches
+  links that AI assistants invent. Without JavaScript it still shows popular guides and the index.
+- Home schema: Organization (with `sameAs` from `food-data/config.json`, empty until the App Store page and socials
+  exist) and SoftwareApplication. Add `offers` only once prices are shown on the page.
+
 ## Domain and DNS (owner's Cloudflare account)
 
 Apex `A` records to GitHub Pages (185.199.108.153, .109.153, .110.153, .111.153) and `AAAA` records, `www` `CNAME` to
