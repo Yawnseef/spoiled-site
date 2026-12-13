@@ -117,6 +117,24 @@ vault: `Research/2026-12-12 Marketing site - design spec (from research).md`. In
   `scripts/build-home.mjs` writes `index.html` and puts the same header and footer into `support.html`, `privacy.html`,
   `terms.html` and `404.html` without touching their text. `scripts/build-food-pages.mjs` runs it at the end.
 
+**Styles are written into every page.** `style.css` is the source; the builders inline it (`headShared`), and
+`withCss()` trims it to the rules a page uses. So after editing `style.css`, run `node scripts/build-food-pages.mjs`,
+or nothing changes on the site. A new page builder should call `withCss(html)` before writing; without it the page
+still gets the whole stylesheet. A class that only a script adds goes in `SCRIPT_CLASSES` (`scripts/site.mjs`).
+
+**Keeping the main thread free at load** (December 2026). Three things were costing time before the first paint, and
+each has a rule now:
+
+- **No `Intl` date formatting at load.** `food-calc.js` writes dates by hand (weekday and month names in two arrays).
+  `toLocaleDateString` loads the browser's date data on first use and was most of the script's cost.
+- **No `ch` units.** Widths are in `em`. A `ch` width makes the browser fetch font metrics while it works out styles,
+  for every paragraph.
+- **Far-off content is skipped** with `content-visibility: auto`: the home page's lower sections (`.later`), each part
+  of a food guide (`.sec`, added by the generator), the related foods, the app card and the footer. The browser skips
+  blocks more than about two screens away, so a guide is split into parts; one tall block would never be skipped.
+  Smooth scrolling is on for the home page only: with skipped blocks above a target, an animated scroll lands in the
+  wrong place, an instant jump does not.
+
 Not on the site because it is not confirmed (add when true): Home Screen widgets and Live Activities, "no account
 required", pricing, the App Store link and its desktop QR code. Set `appStoreId` in `food-data/config.json` at launch.
 

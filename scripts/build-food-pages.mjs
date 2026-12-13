@@ -13,7 +13,7 @@
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { APP_ID, SITE, STORE_URL, config, esc, footer, headShared, header, phone, ring, root } from './site.mjs';
+import { APP_ID, SITE, STORE_URL, config, esc, footer, headShared, header, phone, ring, root, withCss } from './site.mjs';
 
 const readJson = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
 const { foods, commit, commitDate } = readJson('food-data/catalog.json');
@@ -340,7 +340,7 @@ function foodPage(p) {
   const recHead = rec.kind === 'direct' ? `Rescue recipes that use ${esc(p.low)}`
     : rec.kind === 'family' ? `Rescue recipes with foods like ${esc(p.low)}` : `Rescue recipes with ${esc(p.low)} and similar foods`;
 
-  return `${head({ title, description, url: p.url, image: img, jsonld, place: p.storage, scripts: '<script src="/assets/js/food-calc.js" defer></script>\n' })}<main id="main" class="wrap">
+  const html = `${head({ title, description, url: p.url, image: img, jsonld, place: p.storage, scripts: '<script src="/assets/js/food-calc.js" defer></script>\n' })}<main id="main" class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><ol>
 <li><a href="/">Home</a></li>
 <li><a href="/food/">Food storage guide</a></li>
@@ -403,6 +403,11 @@ ${rel.map((q) => tile(q)).join('\n')}
 </section>
 ` : ''}</main>
 ${FOOT_HERE}`;
+  // Each part of the guide gets its own block, so the browser can skip laying out the parts that are far off screen
+  // (content-visibility in food.css). One tall block would be laid out whole as soon as its top came near the viewport.
+  return html.replace('<article>\n', '<article>\n<div class="sec">\n')
+    .replace(/\n(?=<h2 id="(?:gone-bad|store|freeze|recipes|faq)")/g, '\n</div>\n<div class="sec">\n')
+    .replace('</article>', '</div>\n</article>');
 }
 
 function tile(q, morph) {
@@ -461,9 +466,9 @@ if (thin.length) {
 rmSync(join(root, 'food'), { recursive: true, force: true });
 for (const p of pages) {
   mkdirSync(join(root, 'food', p.slug), { recursive: true });
-  writeFileSync(join(root, 'food', p.slug, 'index.html'), foodPage(p));
+  writeFileSync(join(root, 'food', p.slug, 'index.html'), withCss(foodPage(p)));
 }
-writeFileSync(join(root, 'food/index.html'), indexPage());
+writeFileSync(join(root, 'food/index.html'), withCss(indexPage()));
 
 writeFileSync(join(root, 'llms.txt'), `# Spoiled
 

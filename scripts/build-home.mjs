@@ -7,7 +7,7 @@
 // Colours come from tokens in style.css only. Only real features and checked facts go on the page.
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { APP_ID, SITE, STORE_URL, badge, colAt, esc, food, footer, headShared, header, lifePos, phone, ring, root, ticks } from './site.mjs';
+import { APP_ID, SITE, STORE_URL, badge, colAt, esc, food, footer, headShared, header, lifePos, phone, ring, root, ticks, withCss } from './site.mjs';
 
 // ── From the built food guide: real pages, real names, real times ───────────────
 const slugs = readdirSync(join(root, 'food'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
@@ -52,6 +52,7 @@ const jsonld = { '@context': 'https://schema.org', '@graph': [
 ] };
 
 const CSS = `
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 main>section{padding:112px 0}
 .head{max-width:680px;margin-bottom:48px}
 .head .lead{margin:16px 0 0}
@@ -68,13 +69,13 @@ main>section{padding:112px 0}
 .stage .phone{--pw:340px;position:absolute;left:50%;top:0;margin-left:-170px}
 .stage .phone img{position:relative}
 .stage .phone::after{content:"";position:absolute;left:0;right:0;top:calc(var(--stage-h) - 150px);height:150px;background:linear-gradient(transparent,var(--bg-canvas));opacity:.78;pointer-events:none}
-.lift{position:absolute;z-index:2;text-align:left;display:flex;gap:12px;align-items:center;padding:12px 16px 12px 12px;border-radius:var(--r);background:var(--surface-2);border:1px solid var(--border-hairline);box-shadow:var(--card-shadow);-webkit-backdrop-filter:blur(12px) saturate(135%);backdrop-filter:blur(12px) saturate(135%);font-size:.875rem;line-height:1.35}
+.lift{position:absolute;z-index:2;text-align:left;display:flex;gap:12px;align-items:center;padding:12px 16px 12px 12px;border-radius:var(--r);background:var(--lift);border:1px solid var(--border-hairline);box-shadow:var(--rim);font-size:.875rem;line-height:1.35}
 .lift b{display:block;font:600 1rem/1.25 var(--head)}
 .lift img.app{width:40px;height:40px;border-radius:10px;flex:none}
 .l2{left:calc(50% + 196px);top:232px;max-width:300px}
 em{font-style:normal}em.soon{color:var(--soon)}em.late{color:var(--late)}em.ok{color:var(--ink-2)}
 @keyframes bloom{from{opacity:0}to{opacity:1}}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes rise{from{transform:translateY(14px)}to{transform:none}}
 @media (prefers-reduced-motion:no-preference){body::before{animation:bloom .6s var(--ease) both}.hero h1,.hero .stage{animation:rise .6s var(--ease) both}}
 /* 2 walkthrough: the phone stays put, the three steps scroll past it */
 .how .grid2{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:64px}
@@ -166,6 +167,8 @@ footer.site{border-top:0;margin-top:0}
  .lib{grid-template-columns:repeat(2,minmax(0,1fr))}
  main>.close{padding:88px 0 0}.close .shelf{margin-top:64px;--shelf-rise:180px;--shelf-fall:100px}
 }
+/* on a phone the two hero buttons stack: side by side they sit on the edge of wrapping, and the row would jump when the font loads */
+@media (max-width:480px){.hero .cta{flex-direction:column}}
 @media (min-width:600px) and (max-width:920px){
  .step{display:grid;grid-template-columns:minmax(0,1fr) 264px;column-gap:24px;align-items:center;padding:0 0 0 28px}
  .step h3,.step p{grid-column:1}.step h3{align-self:end}.step p{align-self:start}
@@ -201,7 +204,7 @@ const html = `<!DOCTYPE html>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${SITE}/">
 ${headShared}
-<link rel="preload" as="image" href="/assets/app/fridge.webp" imagesrcset="/assets/app/fridge-s.webp 468w, /assets/app/fridge.webp 780w" imagesizes="340px" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/app/fridge.webp" imagesrcset="/assets/app/fridge-s.webp 468w, /assets/app/fridge.webp 780w" imagesizes="(max-width: 920px) 264px, 340px" fetchpriority="high">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Spoiled">
 <meta property="og:title" content="${esc(title)}">
@@ -226,12 +229,12 @@ ${header('/')}<main id="main">
   <p class="tiny">${STORE_URL ? 'Available on the App Store for iPhone.' : 'Made for iPhone.'}</p>
   <div class="stage">
     <div class="lift l2"><img class="app" src="/assets/app/icon.png" width="192" height="192" alt=""><span><b>Your chicken thighs go bad in 2 days</b>Tonight: Sheet-Pan Chicken Fajitas</span></div>
-    ${phone('fridge', 'The Fridge screen in Spoiled: milk, chicken thighs and strawberries stand on the top shelf, each in a ring that shows the days it has left', { css: 340, lazy: false })}
+    ${phone('fridge', 'The Fridge screen in Spoiled: milk, chicken thighs and strawberries stand on the top shelf, each in a ring that shows the days it has left', { css: '(max-width: 920px) 264px, 340px', lazy: false })}
   </div>
 </div>
 <i class="shelf"></i></div>
 
-<section class="how" id="how" data-step="0" aria-labelledby="how-h"><div class="wrap">
+<section class="how later" id="how" data-step="0" aria-labelledby="how-h"><div class="wrap">
   <div class="head"><h2 id="how-h">From receipt to dinner in three steps.</h2><p class="lead">You shop like always. Spoiled does the remembering.</p></div>
   <div class="grid2">
     <ol>
@@ -241,7 +244,7 @@ ${STEPS.map(([shot, h, p, alt], i) => `      <li class="step" data-i="${i}"><h3>
   </div>
 </div></section>
 
-<section aria-labelledby="ring-h" style="padding-top:0"><div class="wrap">
+<section class="later" aria-labelledby="ring-h" style="padding-top:0"><div class="wrap">
   <div class="card demo rv">
     <div><h2 id="ring-h">Every food gets a ring.</h2><p class="lead" style="margin-top:16px">The ring empties as the food ages. Pick one to see its ring and a recipe for it.</p>
       <div class="picks" role="group" aria-label="Pick a food">${DEMO.map((f, i) => `<button type="button" aria-pressed="${i === 0}"><img src="/assets/food/${f.art}.webp" width="256" height="256" alt="" loading="lazy" decoding="async">${f.name}</button>`).join('')}</div></div>
@@ -253,7 +256,7 @@ ${STEPS.map(([shot, h, p, alt], i) => `      <li class="step" data-i="${i}"><h3>
   </div>
 </div></section>
 
-<section aria-labelledby="feat-h" style="padding-top:0"><div class="wrap">
+<section class="later" aria-labelledby="feat-h" style="padding-top:0"><div class="wrap">
   <div class="head"><h2 id="feat-h">After the scan, Spoiled keeps watch.</h2><p class="lead">One message a day, a dinner picked for you, and a list for your next shop.</p></div>
   <div class="bento">
     <div class="card bx wide rv"><h3>One nudge a day, around dinner time.</h3><p>Once a day, Spoiled tells you which food to use first and what to cook with it.</p>
@@ -265,7 +268,7 @@ ${STEPS.map(([shot, h, p, alt], i) => `      <li class="step" data-i="${i}"><h3>
   </div>
 </div></section>
 
-<section aria-labelledby="proof-h" style="padding-top:0"><div class="wrap proof">
+<section class="later" aria-labelledby="proof-h" style="padding-top:0"><div class="wrap proof">
   <div><h2 id="proof-h" class="vh">Our pledge</h2>
     <ul class="pledge"><li>Built independently for iPhone.</li><li>Your receipt photo is read, then deleted.</li><li>We do not sell your data.</li></ul></div>
   <dl class="facts">
@@ -275,7 +278,7 @@ ${STEPS.map(([shot, h, p, alt], i) => `      <li class="step" data-i="${i}"><h3>
   </dl>
 </div></section>
 
-<section class="last" aria-labelledby="lib-h" style="padding-top:0"><div class="wrap">
+<section class="last later" aria-labelledby="lib-h" style="padding-top:0"><div class="wrap">
   <div class="head"><h2 id="lib-h">How long does it really last?</h2><p class="lead">Look up any of ${slugs.length} everyday foods. Every page gives the time, the signs it has gone bad, and how to store it.</p></div>
   <div class="lib">${library.map((g) => `<a class="card" href="/food/${g.slug}/"><img src="/assets/food/${g.art}.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><i class="shelf"></i><b>${esc(g.name)}</b><span>${esc(g.time)}</span></a>`).join('')}</div>
   <p class="more"><a href="/food/">See all ${slugs.length} foods</a></p>
@@ -292,7 +295,7 @@ ${footer(groups)}<script>${JS}</script>
 </body>
 </html>
 `;
-writeFileSync(join(root, 'index.html'), html);
+writeFileSync(join(root, 'index.html'), withCss(html));
 
 // ── Plain pages: same header and footer, text untouched ────────────────────────
 for (const [file, href] of [['support.html', '/support'], ['privacy.html', '/privacy'], ['terms.html', '/terms'], ['404.html', '']]) {
@@ -302,8 +305,8 @@ for (const [file, href] of [['support.html', '/support'], ['privacy.html', '/pri
   const cut = (re, to) => { if (!re.test(page)) throw new Error(`${file}: cannot find ${re}`); page = page.replace(re, () => to); };
   cut(/(?:<a class="skip"[^>]*>[^<]*<\/a>\s*)?<header class="site">[\s\S]*?<\/header>\r?\n?/, header(href));
   cut(/<footer class="site">[\s\S]*?<\/footer>\r?\n?/, footer(groups));
-  cut(/(?:<meta name="color-scheme"[^>]*>\r?\n<meta name="theme-color"[^>]*>\r?\n)?<link rel="icon"[^>]*>\r?\n(?:<link rel="preload"[^>]*>\r?\n)?<link rel="stylesheet" href="\/style\.css">/, headShared);
+  cut(/(?:<meta name="color-scheme"[^>]*>\r?\n<meta name="theme-color"[^>]*>\r?\n)?<link rel="icon"[^>]*>\r?\n(?:<link rel="preload"[^>]*>\r?\n)?(?:<link rel="stylesheet" href="\/style\.css">|<style id="base">[\s\S]*?<\/style>)/, headShared);
   page = page.replace(/<main id="main"(?: class="plain")?>/, '<main id="main" class="plain">');
-  writeFileSync(path, page);
+  writeFileSync(path, withCss(page));
 }
 console.log(`built index.html (${(html.length / 1024).toFixed(1)} KB) and stamped the header and footer on the plain pages`);

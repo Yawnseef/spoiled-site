@@ -17,12 +17,40 @@ export const FONT = '/assets/fonts/outfit-600semibold.woff2';
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+// ── Styles ──────────────────────────────────────────────────────────────────────
+// style.css is written into each page, so the first paint waits for one request (the page) and not two. Rules whose
+// classes the page never uses are left out. Classes that only scripts add are listed here.
+const SCRIPT_CLASSES = ['js', 'ring', 'reset', 'gone'];
+const STYLE = readFileSync(join(root, 'style.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/ ?([{};]) ?/g, '$1');
 /** Tags every page shares. */
 export const headShared = `<meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07080A">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${FONT}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">`;
+<style id="base">${STYLE}</style>`;
+
+function prune(css, has) {
+  let out = ''; let i = 0;
+  while (i < css.length) {
+    const open = css.indexOf('{', i); const semi = css.indexOf(';', i);
+    if (semi !== -1 && (open === -1 || semi < open)) { out += css.slice(i, semi + 1); i = semi + 1; continue; }
+    if (open === -1) break;
+    let depth = 1; let j = open + 1;
+    while (depth && j < css.length) { if (css[j] === '{') depth++; else if (css[j] === '}') depth--; j++; }
+    const sel = css.slice(i, open).trim(); const body = css.slice(open + 1, j - 1); i = j;
+    if (/^@(media|supports)/.test(sel)) { const inner = prune(body, has); if (inner) out += `${sel}{${inner}}`; continue; }
+    if (sel.startsWith('@')) { out += `${sel}{${body}}`; continue; }
+    const kept = sel.split(/,(?![^()]*\))/).filter((one) => (one.replace(/\[[^\]]*\]|:not\([^)]*\)/g, '').match(/\.[A-Za-z][\w-]*/g) || []).every((c) => has.has(c.slice(1))));
+    if (kept.length) out += `${kept.join(',').trim()}{${body}}`;
+  }
+  return out;
+}
+/** Trims the page's <style id="base"> (all of style.css by default) to the rules it needs. Safe to run again on a page that already has them. */
+export function withCss(page) {
+  const has = new Set([...SCRIPT_CLASSES, ...[...page.matchAll(/\sclass="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/))]);
+  const css = prune(STYLE, has);
+  return page.replace(/<style id="base">[\s\S]*?<\/style>/, () => `<style id="base">${css}</style>`);
+}
 
 export function header(current = '') {
   const a = (href, label) => `<a href="${href}"${current === href ? ' aria-current="page"' : ''}>${label}</a>`;
@@ -95,5 +123,5 @@ export const daysClass = (d) => (d < 0 ? 'late' : d <= 3 ? 'soon' : 'ok');
 
 /** An iPhone, straight on, showing one real app screen (assets/app/<name>.webp, drawn from the app's own design). */
 export function phone(name, alt, { css = 300, lazy = true, cls = '' } = {}) {
-  return `<span class="phone${cls ? ` ${cls}` : ''}"><img src="/assets/app/${name}.webp" srcset="/assets/app/${name}-s.webp 468w, /assets/app/${name}.webp 780w" sizes="${css}px" width="780" height="1688" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async"></span>`;
+  return `<span class="phone${cls ? ` ${cls}` : ''}"><img src="/assets/app/${name}.webp" srcset="/assets/app/${name}-s.webp 468w, /assets/app/${name}.webp 780w" sizes="${typeof css === 'number' ? `${css}px` : css}" width="780" height="1688" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async"></span>`;
 }
