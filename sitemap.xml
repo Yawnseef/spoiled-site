@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://tryspoiled.com/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://tryspoiled.com/food/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://tryspoiled.com/food/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://tryspoiled.com/food/almonds/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://tryspoiled.com/food/apples/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://tryspoiled.com/food/arugula/</loc><lastmod>2026-12-12</lastmod></url>
@@ -12,7 +12,7 @@
   <url><loc>https://tryspoiled.com/food/blueberries/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://tryspoiled.com/food/bread/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://tryspoiled.com/food/broccoli/</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://tryspoiled.com/food/butter/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://tryspoiled.com/food/butter/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://tryspoiled.com/food/cabbage/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://tryspoiled.com/food/canned-black-beans/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://tryspoiled.com/food/canned-chickpeas/</loc><lastmod>2026-12-12</lastmod></url>
@@ -72,7 +72,7 @@
   <url><loc>https://tryspoiled.com/food/parmesan-cheese/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://tryspoiled.com/food/peanut-butter/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://tryspoiled.com/food/pita-bread/</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://tryspoiled.com/food/pork-chops/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://tryspoiled.com/food/pork-chops/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://tryspoiled.com/food/potatoes/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://tryspoiled.com/food/raspberries/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://tryspoiled.com/food/raw-chicken/</loc><lastmod>2026-12-12</lastmod></url>
@@ -95,7 +95,16 @@
   <url><loc>https://tryspoiled.com/food/uncooked-white-rice/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://tryspoiled.com/food/yogurt/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://tryspoiled.com/food/zucchini/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://tryspoiled.com/for/allergies-and-health/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://tryspoiled.com/for/busy-parents/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://tryspoiled.com/for/meal-planning-families/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://tryspoiled.com/for/students/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://tryspoiled.com/guides/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://tryspoiled.com/guides/foods-that-go-bad-fastest/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://tryspoiled.com/guides/fridge-or-pantry/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://tryspoiled.com/help/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://tryspoiled.com/privacy</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://tryspoiled.com/support</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://tryspoiled.com/terms</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://tryspoiled.com/whats-new/</loc><lastmod>2026-12-13</lastmod></url>
 </urlset>
