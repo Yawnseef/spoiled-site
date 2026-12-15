@@ -1,42 +1,21 @@
-# food-alt: sources and licences
+# Food pictures: source and licence
 
-Free-to-use icon sets for Design Lab round 1 (view-only samples). These are not AI-generated images; nothing here was paid for.
+The 292 pictures in this folder are Spoiled's own food pictures, the same ones the app shows (app repo
+`assets/foodreal`, listed in `src/components/food/realArt.ts`): one food per picture, product-style, soft light from
+the upper left, no text, transparent background.
 
-## flat/*.svg and emoji3d/*.png: Microsoft Fluent Emoji
-- Source: https://github.com/microsoft/fluentui-emoji, pinned commit 1ffb34c752ecf5d402f04cfb4b392c77f57c54bc, fetched through jsDelivr.
-- Files used: assets/<Emoji name>/Flat/*_flat.svg and assets/<Emoji name>/3D/*_3d.png, renamed to the spoil food key (see core/foodalt.js).
-- SVGs were sanitized (no script, foreignObject, event attributes or external references). PNGs are unmodified.
-- Licence: MIT.
+- **Who made them:** made for Spoiled with ChatGPT image generation (two with Google Flow) on the owner's account, as
+  the app repo records in `src/components/food/realArt.ts`. No third-party licence or attribution is attached to them.
+- **File names** are the site's own and did not change when the pictures did, so every image address is the same as
+  before. Six differ from the app's names: `ground_beef` (app: `meat`), `orange_juice` (`juice`), `parsley` (`herbs`),
+  `soy_sauce` (`sauce`), `spices` (`spice`), `tortillas` (`tortilla`). The rule is in `scripts/sync-food-data.mjs`.
+- **Saved for the web:** 256 x 256 px WebP with transparency, as in the app, in smaller files. The see-through channel
+  is cleaned (the food made fully solid, faint specks in the empty background removed; alpha quality 80), and the
+  picture is saved at WebP quality 72, or at 62 or 52 where that is what it takes to be no larger than the icon it
+  replaced. 257 of the 292 are no larger than the old icon. The set is 1.74 MB; the old set was 2.23 MB and the app's
+  own files are 4.71 MB.
+- **Feet:** `food-data/picture-feet.json` holds the clear space under the food in each picture (in px of its 256). The
+  pages use it to stand a food on its shelf. A new picture needs its number added there.
 
-    MIT License
-
-    Copyright (c) Microsoft Corporation.
-
-    Permission is hereby granted, free of charge, to any person obtaining a copy
-    of this software and associated documentation files (the "Software"), to deal
-    in the Software without restriction, including without limitation the rights
-    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-    copies of the Software, and to permit persons to whom the Software is
-    furnished to do so, subject to the following conditions:
-
-    The above copyright notice and this permission notice shall be included in all
-    copies or substantial portions of the Software.
-
-    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-    SOFTWARE.
-
-## line icons (core/foodalt.js lineNodes): lucide
-- Source: lucide icon data (https://lucide.dev), ISC licence. Inline SVG path data only; keys without an honest food icon use "shopping-basket".
-
-## Generated icons (no third-party licence)
-- 14 icons generated with Higgsfield (GPT Image 2.6) on the owner's approval, 2026-12-04: see
-  spoil-brain `Design/Lab/round-1/assets/food-gen/README.md`.
-- 236 icons generated from the 3x3 sheet prompts in spoil-brain `Design/Icon prompts 3x3.md` (one per catalog food that
-  had no art of its own), sliced to 256 x 256 WebP with alpha. Added 2026-12-10.
-- 7 icons (yogurt, feta, oats, olive_oil, salsa, raspberries, tofu) were replaced 2026-12-10 with the upgraded files
-  from commit 5fac4c9 (`yawnseef/food3d-all-icons`), whose licence notes list only the Fluent (MIT) and lucide sources above.
+Until 2026-12-15 this folder held an earlier icon set (Microsoft Fluent Emoji 3D, MIT licence, and generated 3D
+icons). None of those files are left.
