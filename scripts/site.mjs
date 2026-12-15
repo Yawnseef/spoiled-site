@@ -1,8 +1,7 @@
-// Shared parts of every page: header, footer, the App Store badge, the tick ring and the phone frame.
+// Shared parts of every page: header, footer, the App Store badge, the days tag and the phone frame.
 // Used by scripts/build-home.mjs (home page, plain pages) and scripts/build-food-pages.mjs (food guide).
 // The look follows the owner's research playbook: a dark canvas lit from overhead, glass cards, one accent.
-// Colours live only in style.css (:root). This file writes no colour except the tick ring's lit ticks,
-// which are the app's own freshness colours and belong inside the ring.
+// Colours live only in style.css (:root). This file writes no colour.
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -20,7 +19,7 @@ export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
 // ── Styles ──────────────────────────────────────────────────────────────────────
 // style.css is written into each page, so the first paint waits for one request (the page) and not two. Rules whose
 // classes the page never uses are left out. Classes that only scripts add are listed here.
-const SCRIPT_CLASSES = ['js', 'ring', 'reset', 'gone'];
+const SCRIPT_CLASSES = ['js', 'soon', 'late', 'none'];
 const STYLE = readFileSync(join(root, 'style.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/ ?([{};]) ?/g, '$1');
 /** Tags every page shares. */
 export const headShared = `<meta name="color-scheme" content="dark">
@@ -84,42 +83,31 @@ export function badge() {
   return `<a class="badge" href="${STORE_URL || '/#get'}"><img src="/assets/app-store-badge.svg" width="120" height="40" alt="Download on the App Store"></a>`;
 }
 
-// ── Tick ring: the app's expiry ring (src/theme/ticks.ts). The lit share is the life left. ──
-const STOPS = [[0, [244, 126, 110]], [0.24, [243, 180, 67]], [0.46, [183, 217, 106]], [0.74, [91, 212, 154]], [1, [91, 212, 154]]];
-const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
-export function colAt(t) {
-  for (let i = 1; i < STOPS.length; i++) {
-    if (t <= STOPS[i][0]) {
-      const [a, ca] = STOPS[i - 1]; const [b, cb] = STOPS[i]; const u = (t - a) / (b - a || 1);
-      return `rgb(${ca.map((c, j) => Math.round(c + (cb[j] - c) * u)).join(',')})`;
-    }
-  }
-  return 'rgb(91,212,154)';
-}
-/** How many ticks a food's ring has: short-lived foods get fewer (about two thirds at 2 days, all 24 at 60 days). */
-export const ticks = (s) => Math.round(24 * clamp(0.62 + 0.38 * Math.log(Math.max(1, s)) / Math.log(60), 0.62, 1));
-export const lifePos = (d, s) => (d < 0 ? 0 : d <= 3 ? 0.03 + 0.21 * clamp(d, 0, 3) / 3 : 0.34 + 0.66 * clamp(d / s));
-/** d = days left (negative = expired), s = shelf life in days. Inline SVG, 100 units wide. Unlit ticks take the track token. */
-export function ring(d, s) {
-  const n = ticks(s); const gone = d < 0; const pos = lifePos(d, s);
-  const lit = gone ? 0 : Math.max(1, Math.round(pos * n)); const col = colAt(pos);
-  let q = '';
-  for (let i = 0; i < n; i++) {
-    const a = i / n * Math.PI * 2 - Math.PI / 2; const c = Math.cos(a); const si = Math.sin(a);
-    q += `<path d="M${(50 + c * 47.2).toFixed(1)} ${(50 + si * 47.2).toFixed(1)}L${(50 + c * 37.2).toFixed(1)} ${(50 + si * 37.2).toFixed(1)}"${i < lit ? ` style="stroke:${col}"` : ''}/>`;
-  }
-  return `<svg class="ring${gone ? ' gone' : ''}" viewBox="0 0 100 100" aria-hidden="true">${q}</svg>`;
-}
-/** A food icon standing in its tick ring. */
-export function food(art, d, s, { alt = '', lazy = true, cls = '' } = {}) {
-  return `<span class="fr${cls ? ` ${cls}` : ''}">${ring(d, s)}<img src="/assets/food/${art}.webp" width="256" height="256" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''} decoding="async"></span>`;
-}
-export function daysWord(d) {
+// ── Days tag: the app's timer (src/components/food/DayTag.tsx). A small pill with the days a food has left. ──
+/** The tag's words, as the app writes them. d = days left (negative = expired). */
+export function dayShort(d) {
   if (d < 0) return 'Expired';
   if (d === 0) return 'Today';
-  return d === 1 ? '1 day left' : `${d} days left`;
+  if (d === 1) return '1d left';
+  if (d < 60) return `${d}d`;
+  return d < 365 ? `${Math.round(d / 30)}mo` : '1yr+';
 }
-export const daysClass = (d) => (d < 0 ? 'late' : d <= 3 ? 'soon' : 'ok');
+/** Red on the last day and after, amber at 2 or 3 days, green beyond (the class-less tag). */
+export const dayTone = (d) => (d <= 1 ? 'late' : d <= 3 ? 'soon' : '');
+/** The pill. It repeats words that sit next to it, so screen readers skip it. */
+export function tag(d) {
+  const tone = dayTone(d);
+  return `<span class="tag${tone ? ` ${tone}` : ''}" aria-hidden="true">${dayShort(d)}</span>`;
+}
+// Clear space under the food in each picture, in px of its 256 (food-data/picture-feet.json, measured when the
+// pictures are exported). A picture standing on a shelf sinks by that much, so every food touches the line.
+const FEET = JSON.parse(readFileSync(join(root, 'food-data/picture-feet.json'), 'utf8'));
+/** The share of a picture's height that is clear under the food, less one pixel; a picture not measured yet gets the smallest. */
+export const foot = (art) => (Math.max(0, (FEET[art] ?? 19) - 1) / 256).toFixed(3).replace(/^0/, '');
+/** A food picture standing on its shelf, with its days tag under the shelf's edge. `img` adds attributes to the picture. */
+export function food(art, d, { alt = '', lazy = true, img = '' } = {}) {
+  return `<span class="fr" style="--foot:${foot(art)}"><img src="/assets/food/${art}.webp" width="256" height="256" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''} decoding="async"${img ? ` ${img}` : ''}></span><i class="shelf"></i>${tag(d)}`;
+}
 
 /** An iPhone, straight on, showing one real app screen (assets/app/<name>.webp, drawn from the app's own design). */
 export function phone(name, alt, { css = 300, lazy = true, cls = '' } = {}) {

@@ -21,10 +21,10 @@
   --ink: #F4F5F7; --ink-2: #A3A8B2; --ink-3: #828894;
   /* the one accent (the app's mint): primary button, active controls, focus ring, a faint tint in the light */
   --accent: #8FE3B5; --on-accent: #06130D;
-  /* freshness colours: only inside tick rings and the words next to them */
+  /* freshness colours: only in days tags, food timelines and the words next to them. The tints are a tag's own backing. */
   --fresh: #5BD49A; --soon: #F3B443; --late: #F47E6E;
-  --ring-track: rgba(255, 255, 255, .15); --ring-gone: rgba(244, 126, 110, .4);
-  --shade: rgba(0, 0, 0, .55); --phone-edge: #3A3F45; --phone-body: #101214; --phone-rim: #2A2E33;
+  --fresh-tint: rgba(91, 212, 154, .13); --soon-tint: rgba(243, 180, 67, .17); --late-tint: rgba(244, 126, 110, .17);
+  --shade: rgba(0, 0, 0, .55); --shade-soft: rgba(0, 0, 0, .32); --phone-edge: #3A3F45; --phone-body: #101214; --phone-rim: #2A2E33;
   /* overhead stage light: three cones from one lamp above the page. A wide soft wash, the main cone, a bright core.
      Multi-stop radial gradients only: no blurred layers. The accent tints the light by about a tenth. */
   --light-wash: radial-gradient(150% 92% at 50% -10%, rgba(143, 227, 181, .15) 0%, rgba(143, 227, 181, .075) 34%, rgba(143, 227, 181, .025) 60%, rgba(143, 227, 181, 0) 82%);
@@ -39,7 +39,7 @@
   --shelf-down: radial-gradient(56% 100% at 50% 0%, rgba(var(--side), .3) 0%, rgba(var(--side), .11) 38%, rgba(var(--side), 0) 78%);
   /* the shelf's light spreading out at both ends: two warm pools on the horizon, left and right */
   --shelf-pools: radial-gradient(46% 46% at 0% 61%, rgba(var(--side), .32) 0%, rgba(var(--side), .16) 30%, rgba(var(--side), .06) 56%, rgba(var(--side), 0) 82%), radial-gradient(46% 46% at 100% 61%, rgba(var(--side), .32) 0%, rgba(var(--side), .16) 30%, rgba(var(--side), .06) 56%, rgba(var(--side), 0) 82%);
-  /* a smaller lamp for one object: a phone, a food, a ring */
+  /* a smaller lamp for one object: a phone, a food */
   --spot: radial-gradient(60% 56% at 50% 0%, rgba(226, 244, 236, .2) 0%, rgba(176, 214, 198, .09) 40%, rgba(143, 227, 181, .03) 66%, rgba(143, 227, 181, 0) 86%);
   --halo: radial-gradient(50% 50% at 50% 50%, rgba(214, 240, 228, .22) 0%, rgba(170, 216, 198, .11) 36%, rgba(143, 227, 181, .04) 60%, rgba(143, 227, 181, 0) 80%);
   --head: Outfit, "Outfit fallback", ui-rounded, "SF Pro Rounded", -apple-system, "Segoe UI", sans-serif;
@@ -103,13 +103,17 @@ nav.site .get { min-height: 44px; padding: 0 18px; font-size: .9375rem; }
 /* glass: one level of cards, lit on the top edge. Cards never sit inside cards. */
 .card { background: var(--surface-1); border: 1px solid var(--border-hairline); border-radius: var(--r); box-shadow: var(--card-shadow); padding: 28px; }
 
-/* tick ring: unlit ticks take the track token; lit ticks carry the app's freshness colour inline */
-.ring path { stroke: var(--ring-track); stroke-width: 4.6; stroke-linecap: round; fill: none; }
-.ring.gone path { stroke: var(--ring-gone); }
-/* food icon in its tick ring */
-.fr { position: relative; display: inline-grid; place-items: center; width: var(--s, 96px); height: var(--s, 96px); flex: none; }
-.fr svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.fr img { position: relative; width: 58%; height: 58%; object-fit: contain; filter: drop-shadow(0 8px 8px var(--shade)); }
+/* days tag: the app's small pill with the days a food has left ("Expired", "Today", "1d left", "3d", "2mo").
+   Green with more than 3 days left, amber at 2 or 3, red on the last day and after. The only timer on the site. */
+.tag { display: inline-flex; align-items: center; justify-content: center; min-height: 30px; padding: 0 13px; border-radius: 9999px; font: 600 1rem/1.25 var(--head); letter-spacing: .00625em; white-space: nowrap; color: var(--fresh); background: var(--fresh-tint); }
+.tag.soon { color: var(--soon); background: var(--soon-tint); }
+.tag.late { color: var(--late); background: var(--late-tint); }
+.tag.none { visibility: hidden; }
+/* a food picture standing on its shelf. Each picture keeps some clear space under the food (--foot, a share of its
+   height, set per picture from food-data/picture-feet.json); the picture moves down by that much inside its box, so
+   the food touches the line and the box keeps its size whichever food is shown. */
+.fr { display: block; width: var(--s, 96px); height: var(--s, 96px); flex: none; }
+.fr img { width: 100%; height: 100%; object-fit: contain; transform: translateY(calc(var(--s, 96px) * var(--foot, .07))); filter: drop-shadow(0 3px 4px var(--shade-soft)); }
 
 /* iPhone frame, straight on, around a real app screen */
 .phone { display: block; width: var(--pw, 300px); aspect-ratio: 780 / 1688; flex: none; border-radius: calc(var(--pw, 300px) * .128); overflow: hidden; background: var(--phone-body);

@@ -31,36 +31,17 @@
     return new Date(+p[0], +p[1] - 1, +p[2]);
   }
 
-  // The card's tick ring is the same ring the app draws: the lit share is the life left. It is drawn at build time,
-  // so it is there without this script; each choice redraws it.
-  var life = null; // days left for the ring; null draws an empty ring, below zero a red one
-  var art = box.querySelector('.calc-art .fr');
-  var STOPS = [[0, [244, 126, 110]], [.24, [243, 180, 67]], [.46, [183, 217, 106]], [.74, [91, 212, 154]], [1, [91, 212, 154]]];
-  function col(t) {
-    for (var i = 1; i < 5; i++) if (t <= STOPS[i][0]) {
-      var a = STOPS[i - 1], b = STOPS[i], u = (t - a[0]) / (b[0] - a[0] || 1);
-      return 'rgb(' + a[1].map(function (c, j) { return Math.round(c + (b[1][j] - c) * u); }) + ')';
-    }
-    return 'rgb(91,212,154)';
+  // The card's days tag is the tag the app shows on each food: "Expired", "Today", "1d left", "3d", "2mo". It is
+  // written at build time (bought today), so it is there without this script; each choice rewrites it.
+  var life = null; // days left after today; null hides the tag (no date applies), below zero is expired
+  var tag = box.querySelector('.calc-art .tag');
+  function mark() {
+    if (!tag) return;
+    if (life === null) { tag.className = 'tag none'; return; }
+    tag.textContent = life < 0 ? 'Expired' : life === 0 ? 'Today' : life === 1 ? '1d left' : life < 60 ? life + 'd' : life < 365 ? Math.round(life / 30) + 'mo' : '1yr+';
+    tag.className = 'tag' + (life <= 1 ? ' late' : life <= 3 ? ' soon' : '');
   }
-  function ring() {
-    if (!art) return;
-    var k = .62 + .38 * Math.log(Math.max(1, shelf)) / Math.log(60), n = Math.round(24 * Math.max(.62, Math.min(1, k)));
-    var gone = life !== null && life < 0;
-    // life counts whole days after today; the ring shows days of life including today, so a food bought today is full
-    var days = life === null || gone ? 0 : life + 1;
-    var pos = life === null || gone ? 0 : days >= shelf ? 1 : days <= 3 ? .03 + .07 * days : .34 + .66 * Math.min(1, days / shelf);
-    var lit = life === null || gone ? 0 : Math.max(1, Math.round(pos * n)), c = col(pos), q = '';
-    for (var i = 0; i < n; i++) {
-      var a = i / n * Math.PI * 2 - Math.PI / 2, x = Math.cos(a), y = Math.sin(a);
-      q += '<path d="M' + (50 + x * 47.2).toFixed(1) + ' ' + (50 + y * 47.2).toFixed(1) + 'L' + (50 + x * 37.2).toFixed(1) + ' ' + (50 + y * 37.2).toFixed(1) + '"' + (i < lit ? ' style="stroke:' + c + '"' : '') + '/>';
-    }
-    var old = art.querySelector('svg'), fresh = old.cloneNode(false);
-    fresh.setAttribute('class', gone ? 'ring gone' : 'ring');
-    fresh.innerHTML = q;
-    art.replaceChild(fresh, old);
-  }
-  function say(html) { ring(); out.innerHTML = '<span>' + html + '</span>'; }
+  function say(html) { mark(); out.innerHTML = '<span>' + html + '</span>'; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   function update() {
@@ -100,7 +81,7 @@
         if (left < 0) { life = -1; return say('<strong>Too late to freeze.</strong> ' + N + ' passed ' + (many ? 'their' : 'its') + ' ' + home + ' time on ' + fmt(last) + '. When in doubt, throw it out.'); }
         return say('<strong>Freeze ' + (many ? 'them' : 'it') + ' ' + (best > today ? 'by ' + fmt(best) : 'today') + '.</strong> USDA says food kept frozen stays safe, but quality slowly drops, so we do not give a freezer date for ' + esc(name) + '. Thaw in the fridge.');
       }
-      if (place === 'pantry' && d.cold === '1') { life = -1; return say('<strong>Keep ' + esc(name) + ' cold.</strong> ' + cap(it) + ' should not be stored at room temperature.'); }
+      if (place === 'pantry' && d.cold === '1') return say('<strong>Keep ' + esc(name) + ' cold.</strong> ' + cap(it) + ' should not be stored at room temperature.');
       if (home === 'freezer') return say('<strong>Once thawed, use ' + (many ? 'them' : 'it') + ' soon.</strong> We do not give a ' + place + ' time for ' + esc(name) + '. Thaw in the fridge, not on the counter.');
       return say('<strong>It varies.</strong> We do not give a ' + place + ' time for ' + esc(name) + '. See the table and storage tips below.');
     }

@@ -23,7 +23,7 @@ export const HELP = {
   h1: 'Spoiled help center',
   description: 'Answers to common questions about Spoiled: scanning receipts, freshness timers, reminders, rescue recipes, allergies, subscriptions and privacy.',
   lead: 'Quick answers about using Spoiled, the iPhone app that scans your grocery receipt and shows what to eat before it spoils. Still stuck? Email support@tryspoiled.com.',
-  published: '2026-12-12', modified: '2026-12-12',
+  published: '2026-12-12', modified: '2026-12-15',
   groups: [
     { h2: 'Getting started', intro: 'How to add food to Spoiled and fix anything it reads wrong.', items: [
       ['What is Spoiled?', 'Spoiled is an iPhone app. Scan your grocery receipt and it fills in your fridge, freezer and pantry, shows what goes bad first, and picks a dinner that uses it up.'],
@@ -33,7 +33,7 @@ export const HELP = {
       ['Which phones does Spoiled work on?', 'Spoiled is made for iPhone.'],
     ] },
     { h2: 'Freshness timers and reminders', intro: 'How the timers work, and how far you can trust them.', items: [
-      ['How does Spoiled know when food goes bad?', 'Each food gets a timer based on USDA FoodKeeper and FDA storage guidance for where you keep it: fridge, freezer or pantry. Its ring empties as the food ages, and the foods to use first sit at the top.'],
+      ['How does Spoiled know when food goes bad?', 'Each food gets a timer based on USDA FoodKeeper and FDA storage guidance for where you keep it: fridge, freezer or pantry. A small tag shows the days it has left, and the foods to use first sit at the top.'],
       ['Are the dates guaranteed?', 'No. They are estimates. Food can spoil sooner if it was left out or kept too warm, so check the package date and your senses, and when in doubt, throw it out.'],
       ['Will Spoiled remind me?', 'Yes. Once a day, around dinner time, Spoiled tells you which food to use first and what to cook with it.'],
       ['Can I check a food without the app?', 'Yes. The free food storage guide on this site has an "Is it still good?" calculator on every food page, with no sign-up.'],

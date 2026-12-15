@@ -2,7 +2,7 @@
 
 Plain static site on GitHub Pages. No framework, no cookies, no analytics, no third-party requests. Scripts: the food
 pages' small "Is it still good?" calculator (`assets/js/food-calc.js`) and a few lines inline on the home page (the
-ring demo and the step-by-step phone). Both are vanilla JS and send nothing anywhere; every page reads fine without them.
+days-tag demo and the step-by-step phone). Both are vanilla JS and send nothing anywhere; every page reads fine without them.
 The home page and the food pages are generated locally by Node scripts and the output is committed (the host runs no build).
 Live at https://tryspoiled.com (custom domain, file `CNAME`). Every push to `main` goes live in about a minute.
 
@@ -34,7 +34,7 @@ calculator (pick when you got it, where it is, opened or not: get a date), a fri
 signs, storage tips, one storage mistake to avoid, freezing advice, 2-3 rescue recipes from the app, related foods, FAQ,
 sources (USDA FoodKeeper, USDA FSIS, FDA) and a safety note. JSON-LD: Organization + WebSite + Article + BreadcrumbList
 (+ VideoObject when a video exists), plus canonical, Open Graph and Twitter tags. No third-party requests: the Outfit font
-(`assets/fonts`, SIL OFL) and the 3D food icons (`assets/food`, see its `LICENSE.md`) are served from here.
+(`assets/fonts`, SIL OFL) and the food pictures (`assets/food`, see its `LICENSE.md`) are served from here.
 
 URLs are `/food/<slug>/` with the search phrase in the H1 and title ("How long does milk last in the fridge?"): short,
 stable, one folder that later page types can nest under (`/food/milk/freeze/`), and Google weighs URL words very little.
@@ -49,7 +49,8 @@ stable, one folder that later page types can nest under (`/food/milk/freeze/`), 
 | Optional short video per food (self-hosted mp4; empty for now) | `food-data/videos.json` |
 | Site URL, batch, App Store id, first publish date | `food-data/config.json` |
 | Generator, page styles, calculator, checks | `scripts/build-food-pages.mjs`, `scripts/food.css`, `assets/js/food-calc.js`, `scripts/check-food-pages.mjs` |
-| Shared header, footer, badge, ring, phone frame | `scripts/site.mjs` |
+| Shared header, footer, badge, days tag, phone frame | `scripts/site.mjs` |
+| Food pictures (the app's own, saved smaller) and the clear space under each | `assets/food/*.webp` (see its `LICENSE.md`), `food-data/picture-feet.json` |
 
 Rules: every number on a page (and in the calculator) comes from the app catalog (`primeDays`, `shelfLifeDays`,
 `storage`). Where the catalog has no number for a place, the page says "Varies" and the calculator gives words, not a
@@ -59,11 +60,17 @@ stops if a page lacks a storage mistake or 2 recipes.
 Update after the app's catalog changes:
 
 ```
-node scripts/sync-food-data.mjs "<path to the app repo>"   # reads origin/main of the app, read only
+node scripts/sync-food-data.mjs "<path to the app repo>"   # reads origin/main of the app, read only; keeps the pictures it finds
 node scripts/build-food-pages.mjs                          # writes food/, llms.txt, then the home page and sitemap.xml
 node scripts/check-food-pages.mjs                          # SEO tags, JSON-LD, links, calculator, content rules
 npx html-validate "food/**/*.html"                         # HTML validity
 ```
+
+Food pictures are the app's realistic ones (`assets/foodreal` there), under the site's own file names, at 256 px (twice
+the largest size a page shows them, 128 px) and saved smaller than the app's files. The sync only writes a picture for
+a food that has none; `--pictures` writes every one again at the app's size. After either, save the new files smaller
+(any WebP encoder; the settings are in `assets/food/LICENSE.md`) and add each one's clear space under the food to
+`food-data/picture-feet.json`, or the food floats a little above its shelf.
 
 Add the next batch: add a key list to `food-data/pilot.json` and to `BATCH` in the generator (or set `"batch": "all"`), and give each food a storage mistake
 in `food-data/mistakes.json`. A new catalog food also needs notes in `food-data/notes/` and, if the app's short name is
@@ -84,14 +91,14 @@ vault: `Research/2026-12-12 Marketing site - design spec (from research).md`. In
 - **Tokens** (`style.css`, the `:root` block, and nowhere else): canvas `#07080A`; surfaces white at 3.5%, 6% and 9%;
   hairline white at 8%; ink `#F4F5F7`, `#A3A8B2`, `#828894`; one accent, the app's mint `#8FE3B5`, used only for the
   primary button, picked toggles, the focus ring and a faint tint in the light. The freshness colours (green, amber,
-  red) appear only inside tick rings and food timelines. No raw colour value sits outside `:root`.
+  red) appear only in days tags and food timelines. No raw colour value sits outside `:root`.
 - **Light**: one lamp above the page, drawn as three layered multi-stop radial gradients anchored at `50% -10%`
   (`--light-wash`, `--light-cone`, `--light-core`), plus a soft halo behind a lit object (`--halo`) and a small cone on
   the top edge of a card (`--spot`). No blurred layers. Film grain is one 128 px tile at 3% (`assets/grain.png`).
 - **The shelf (second light)**: warm, from below. In the app, foods stand on a thin line of light in the colour of their
   place; the site uses the pantry's warm tone (`--side`) for it. `.shelf` is that line with its glow (`--shelf-line`,
-  `--shelf-up`, `--shelf-down`); `--shelf-pools` spreads it out at both ends of the hero. The hero phone, the ring
-  demo food, the six food cards, the closing call and each food page's ring stand on it. Cool lamp above, warm shelf
+  `--shelf-up`, `--shelf-down`); `--shelf-pools` spreads it out at both ends of the hero. The hero phone, the days-tag
+  demo food, the six food cards, the closing call and each food page's picture stand on it. Cool lamp above, warm shelf
   below: the warm tone is light only, never a button or text colour (owner's pick, 2026-12-12).
 - **Glass**: one level of cards (never a card in a card): surface, 1 px hairline, a top rim highlight, 24 px radius
   outside and 12 px inside. `backdrop-filter` only on the sticky bar and the two lifted chips in the hero.
@@ -100,20 +107,27 @@ vault: `Research/2026-12-12 Marketing site - design spec (from research).md`. In
 - **Type**: Outfit 600 for headings, buttons and the wordmark (one self-hosted file); body text in the system font.
   Sentence case. No caps labels, no coloured headline words, no emoji.
 - **Home page** (`scripts/build-home.mjs`), in the research's order: stage-lit hero, pinned 3-step walkthrough, tappable
-  expiry-ring demo, uneven feature grid, proof and pledge, six food cards, closing call, 4-column footer. Every number
-  and recipe in the ring demo is read from the built food pages.
+  days-tag demo, uneven feature grid, proof and pledge, six food cards, closing call, 4-column footer. Every number
+  and recipe in the days-tag demo is read from the built food pages.
 - **Food pages** (`scripts/build-food-pages.mjs`, `scripts/food.css`): 1080 px, 12 columns. The guide takes 7; the
-  calculator and the food's tick ring take 5 and stay in view. On a phone the answer and the calculator come first.
+  calculator, with the food's picture and days tag, takes 5 and stays in view. On a phone the answer and the calculator come first.
   Build-time visuals: the lifespan bar (best-quality time against total time, both from the catalog) and, for foods that
   must stay cold, the 2-hour bar. JSON-LD is one `@graph`: Organization (`https://tryspoiled.com/#org`), WebSite,
   Article, BreadcrumbList. No FAQPage or HowTo (the research's rule; the questions stay on the page as text).
 - **Motion**: the hero settles once on load (600 ms). Large blocks settle 16 px as they scroll into view with CSS
   `animation-timeline: view()`. The pinned phone cross-fades in 240 ms. Only `transform` and `opacity` move. Reduce
   Motion, or a browser without scroll timelines, shows everything at once; nothing waits at opacity 0.
-- **App screens** (`assets/app/*.webp`): drawn from the app's own design (Design Lab round 8b) and saved as images in
+- **The timer** is the app's days tag (`src/components/food/DayTag.tsx` there; `tag()` and `.tag` here): a small pill
+  with the days a food has left, in the app's words ("Expired", "Today", "1d left", "3d", "2mo", "1yr+"). Green with
+  more than 3 days left, amber at 2 or 3, red on the last day and after; Outfit 600 on a faint tint of the same
+  colour. The tick rings the site drew until 2026-12-15 are gone, as they are from the app's food screens.
+- **App screens** (`assets/app/*.webp`): drawn from the app's own design (Design Lab round 8b, with the app's current
+  food pictures and days tags since 2026-12-15; the header and tab bar are still round 8b's) and saved as images in
   two sizes. Swap them for real captures, and the hero for a looping video with a WebP poster, once there is a Mac to
-  record on. The source is in the vault, `Design/Lab/website/_dev/screen.html`.
-- **Shared parts**: `scripts/site.mjs` holds the header, footer, badge, tick ring and phone frame.
+  record on. The source is in the vault, `Design/Lab/website/_dev/screen.html`
+  (it draws them with `shared/app.js` and `shared/app.css`; the vault copy still draws the rings until the 2026-12-15
+  edit of those two files is saved there).
+- **Shared parts**: `scripts/site.mjs` holds the header, footer, badge, days tag and phone frame.
   `scripts/build-home.mjs` writes `index.html` and puts the same header and footer into `support.html`, `privacy.html`,
   `terms.html` and `404.html` without touching their text. `scripts/build-food-pages.mjs` runs it at the end.
 

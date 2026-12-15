@@ -3,11 +3,11 @@
 // Run it after scripts/build-food-pages.mjs so the food count, links and times match the built guide.
 //
 // The page follows the research playbook's beats, in order: stage-lit hero, pinned 3-step walkthrough,
-// tappable expiry-ring demo, uneven feature grid, proof and pledge, food library, closing call and footer.
+// tappable days-tag demo, uneven feature grid, proof and pledge, food library, closing call and footer.
 // Colours come from tokens in style.css only. Only real features and checked facts go on the page.
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { APP_ID, SITE, STORE_URL, badge, config, colAt, esc, food, footer, headShared, header, lifePos, phone, ring, root, ticks, withCss } from './site.mjs';
+import { APP_ID, SITE, STORE_URL, badge, config, esc, food, foot, footer, headShared, header, phone, root, withCss } from './site.mjs';
 
 // ── From the built food guide: real pages, real names, real times ───────────────
 const slugs = readdirSync(join(root, 'food'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
@@ -34,10 +34,10 @@ const SAME_AS = [...(config.sameAs ?? []), ...(STORE_URL ? [STORE_URL] : [])].fi
 const description = 'Spoiled is an iPhone app. Scan your grocery receipt and it fills in your fridge, freezer and pantry, shows what goes bad first, and picks a dinner that uses it up.';
 const STEPS = [
   ['scan', 'Scan any grocery receipt', 'Take one photo when you get home. Every food goes in by itself, with its own timer.', 'The app reading a grocery receipt'],
-  ['fridge', 'Watch expiry rings tick down across Fridge, Freezer and Pantry', 'Each food gets a ring that empties as it ages. The ones to use first sit at the top.', 'The Fridge screen with milk, chicken and strawberries to use first'],
+  ['fridge', 'Watch the days count down across Fridge, Freezer and Pantry', 'Each food gets a tag with the days it has left. The ones to use first sit at the top.', 'The Fridge screen with milk, chicken and strawberries to use first'],
   ['tonight', 'Cook rescue recipes before food turns', 'Spoiled picks a dinner that uses the food closest to going bad.', 'The Tonight screen suggesting sheet-pan chicken fajitas'],
 ];
-// The four foods of the ring demo: icon, label, days since it was bought. Shelf life and recipe come from its own page.
+// The four foods of the days-tag demo: icon, label, days since it was bought. Shelf life and recipe come from its own page.
 // The last number picks which of the page's rescue recipes to show, so no two foods show the same dish.
 const DEMO = [['spinach', 'spinach', 'Spinach', 3, 0], ['raw-chicken', 'chicken', 'Chicken', 1, 1], ['strawberries', 'strawberry', 'Strawberries', 2, 0], ['milk', 'milk', 'Milk', 2, 0]]
   .map(([slug, art, name, age, pick]) => { const p = fromPage(slug, pick); return { slug, art, name, low: name.toLowerCase(), left: p.shelf - age, ...p }; });
@@ -95,18 +95,17 @@ em{font-style:normal}em.soon{color:var(--soon)}em.late{color:var(--late)}em.ok{c
 .pin .phone{--pw:286px;grid-area:1/1;opacity:0;transform:scale(.985);transition:opacity .24s var(--ease),transform .24s var(--ease)}
 .how[data-step="0"] .pin .phone:nth-child(1),.how[data-step="1"] .pin .phone:nth-child(2),.how[data-step="2"] .pin .phone:nth-child(3){opacity:1;transform:none}
 .win{display:none}
-/* 3 ring demo */
+/* 3 days-tag demo */
 .demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding:48px}
 .picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:28px;max-width:380px}
 .picks button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px 0 8px;border-radius:9999px;border:1px solid var(--border-hairline);background:var(--surface-2);color:var(--ink-2);font:1rem var(--body);cursor:pointer}
 .picks button:hover{background:var(--surface-hover);color:var(--ink)}
 .picks button[aria-pressed="true"]{color:var(--ink);border-color:var(--accent);background:var(--surface-hover)}
 .picks img{width:32px;height:32px}
-.dial{display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--halo);background-size:100% 320px;background-repeat:no-repeat;padding-top:8px}
-.dial .fr{--s:232px}
-.dial .shelf{--shelf-w:280px;--shelf-rise:110px;--shelf-fall:56px;margin-top:-3px}
-.dial .ring path[style]{transition:opacity .14s var(--ease);transition-delay:calc(var(--i)*5ms)}
-.dial .ring.reset path[style]{opacity:0;transition:none}
+.dial{display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--halo);background-size:100% 170px;background-repeat:no-repeat;padding-top:8px}
+.dial .fr{--s:128px}
+.dial .shelf{--shelf-w:280px;--shelf-rise:110px;--shelf-fall:56px}
+.dial .tag{margin-top:14px}
 .dial p{margin:16px 0 0;max-width:24em}
 .dial a,.more a{display:inline-flex;align-items:center;min-height:44px}
 .dial .left{font:600 1.5rem/1.2 var(--head);color:var(--ink)}
@@ -135,7 +134,7 @@ em{font-style:normal}em.soon{color:var(--soon)}em.late{color:var(--late)}em.ok{c
 .lib{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 .lib a{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 8px 20px;text-decoration:none;background-image:var(--spot)}
 .lib a:hover{background-color:var(--surface-hover)}
-.lib img{width:84px;height:84px;margin-bottom:2px;filter:drop-shadow(0 12px 10px var(--shade))}
+.lib img{width:84px;height:84px;transform:translateY(calc(84px*var(--foot,.07)));filter:drop-shadow(0 3px 4px var(--shade-soft))}
 .lib .shelf{--shelf-w:112px;--shelf-rise:70px;--shelf-fall:34px;margin-bottom:20px}
 .lib b{font:600 1.0625rem var(--head)}
 .lib span{font-size:.875rem;color:var(--ink-2)}
@@ -163,7 +162,7 @@ footer.site{border-top:0;margin-top:0}
  .win{display:flex;justify-content:center;align-items:flex-start;height:300px;margin:24px -20px 0;padding-top:24px;overflow:hidden;background:var(--halo);-webkit-mask-image:linear-gradient(black 62%,transparent 98%);mask-image:linear-gradient(black 62%,transparent 98%)}
  .win .phone{--pw:224px}
  .step h3{font-size:1.5rem}
- .demo{grid-template-columns:1fr;gap:32px;padding:24px 20px 28px}.dial .fr{--s:196px}
+ .demo{grid-template-columns:1fr;gap:32px;padding:24px 20px 28px}.dial .fr{--s:112px}
  .bento{grid-template-columns:1fr}.bx{padding:24px 20px}.wide{grid-row:auto}.wide .shot{margin-bottom:-250px}.wide .phone{--pw:260px}
  .dish{width:190px}
  .proof{grid-template-columns:1fr;gap:40px}
@@ -181,17 +180,15 @@ footer.site{border-top:0;margin-top:0}
  .lib{grid-template-columns:repeat(3,minmax(0,1fr))}
 }`.replace(/\n\s*/g, '\n').trim();
 
-// Ring demo data for the page script: the same numbers the food pages carry.
-const demoData = DEMO.map((f) => ({ a: f.art, n: f.name, l: f.low, d: f.left, s: f.shelf, r: f.recipe, m: f.minutes, u: `/food/${f.slug}/` }));
-const JS = `(function(){var D=${JSON.stringify(demoData)},S=[[0,[244,126,110]],[.24,[243,180,67]],[.46,[183,217,106]],[.74,[91,212,154]],[1,[91,212,154]]];
-function col(t){for(var i=1;i<5;i++)if(t<=S[i][0]){var a=S[i-1],b=S[i],u=(t-a[0])/(b[0]-a[0]||1);return'rgb('+a[1].map(function(c,j){return Math.round(c+(b[1][j]-c)*u)})+')'}return'rgb(91,212,154)'}
+// Days-tag demo data for the page script: the same numbers the food pages carry.
+const demoData = DEMO.map((f) => ({ a: f.art, f: foot(f.art), n: f.name, l: f.low, d: f.left, r: f.recipe, m: f.minutes, u: `/food/${f.slug}/` }));
+const JS = `(function(){var D=${JSON.stringify(demoData)};
 var box=document.querySelector('.dial');
-if(box){var fr=box.querySelector('.fr'),img=fr.querySelector('img'),left=box.querySelector('.left'),rec=box.querySelector('.rec'),bs=[].slice.call(document.querySelectorAll('.picks button'));
-function show(k){var f=D[k],s=f.s,n=Math.round(24*Math.max(.62,Math.min(1,.62+.38*Math.log(Math.max(1,s))/Math.log(60)))),p=f.d<=3?.03+.07*Math.max(0,f.d):.34+.66*Math.min(1,f.d/s),lit=Math.max(1,Math.round(p*n)),c=col(p),q='';
-for(var i=0;i<n;i++){var a=i/n*Math.PI*2-Math.PI/2,x=Math.cos(a),y=Math.sin(a);q+='<path d="M'+(50+x*47.2).toFixed(1)+' '+(50+y*47.2).toFixed(1)+'L'+(50+x*37.2).toFixed(1)+' '+(50+y*37.2).toFixed(1)+'"'+(i<lit?' style="stroke:'+c+';--i:'+i+'"':'')+'/>'}
-var old=fr.querySelector('svg'),sv=old.cloneNode(false);sv.setAttribute('class','ring reset');sv.innerHTML=q;fr.replaceChild(sv,old);img.src='/assets/food/'+f.a+'.webp';
-left.textContent=f.n+': '+(f.d<=0?'use it today':f.d===1?'1 day left':f.d+' days left');rec.innerHTML='Rescue recipe: '+f.r+', '+f.m+' min. <a href="'+f.u+'">How long '+f.l+' lasts</a>';
-bs.forEach(function(b,i){b.setAttribute('aria-pressed',i===k?'true':'false')});requestAnimationFrame(function(){requestAnimationFrame(function(){sv.setAttribute('class','ring')})})}
+if(box){var fr=box.querySelector('.fr'),img=fr.querySelector('img'),tag=box.querySelector('.tag'),left=box.querySelector('.left'),rec=box.querySelector('.rec'),bs=[].slice.call(document.querySelectorAll('.picks button'));
+function show(k){var f=D[k],d=f.d;img.src='/assets/food/'+f.a+'.webp';fr.style.setProperty('--foot',f.f);
+tag.textContent=d<0?'Expired':d===0?'Today':d===1?'1d left':d<60?d+'d':d<365?Math.round(d/30)+'mo':'1yr+';tag.className='tag'+(d<=1?' late':d<=3?' soon':'');
+left.textContent=f.n+': '+(d<=0?'use it today':d===1?'1 day left':d+' days left');rec.innerHTML='Rescue recipe: '+f.r+', '+f.m+' min. <a href="'+f.u+'">How long '+f.l+' lasts</a>';
+bs.forEach(function(b,i){b.setAttribute('aria-pressed',i===k?'true':'false')})}
 bs.forEach(function(b,i){b.addEventListener('click',function(){show(i)})})}
 var h=document.querySelector('.how');
 if(h&&'IntersectionObserver'in window){h.classList.add('js');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)h.dataset.step=e.target.dataset.i})},{rootMargin:'-45% 0px -45% 0px'});
@@ -232,7 +229,7 @@ ${header('/')}<main id="main">
   <p class="tiny">${STORE_URL ? 'Available on the App Store for iPhone.' : 'Made for iPhone.'}</p>
   <div class="stage">
     <div class="lift l2"><img class="app" src="/assets/app/icon.png" width="192" height="192" alt=""><span><b>Your chicken thighs go bad in 2 days</b>Tonight: Sheet-Pan Chicken Fajitas</span></div>
-    ${phone('fridge', 'The Fridge screen in Spoiled: milk, chicken thighs and strawberries stand on the top shelf, each in a ring that shows the days it has left', { css: '(max-width: 920px) 264px, 340px', lazy: false })}
+    ${phone('fridge', 'The Fridge screen in Spoiled: milk, chicken thighs and strawberries stand on the top shelf, each with a tag that shows the days it has left', { css: '(max-width: 920px) 264px, 340px', lazy: false })}
   </div>
 </div>
 <i class="shelf"></i></div>
@@ -249,10 +246,10 @@ ${STEPS.map(([shot, h, p, alt], i) => `      <li class="step" data-i="${i}"><h3>
 
 <section class="later" aria-labelledby="ring-h" style="padding-top:0"><div class="wrap">
   <div class="card demo rv">
-    <div><h2 id="ring-h">Every food gets a ring.</h2><p class="lead" style="margin-top:16px">The ring empties as the food ages. Pick one to see its ring and a recipe for it.</p>
+    <div><h2 id="ring-h">Every food gets a timer.</h2><p class="lead" style="margin-top:16px">A small tag shows the days it has left. Pick one to see its tag and a recipe for it.</p>
       <div class="picks" role="group" aria-label="Pick a food">${DEMO.map((f, i) => `<button type="button" aria-pressed="${i === 0}"><img src="/assets/food/${f.art}.webp" width="256" height="256" alt="" loading="lazy" decoding="async">${f.name}</button>`).join('')}</div></div>
     <div class="dial" role="status" aria-live="polite">
-      ${food(d0.art, d0.left, d0.shelf)}<i class="shelf"></i>
+      ${food(d0.art, d0.left)}
       <p class="left">${d0.name}: ${leftWord(d0.left).toLowerCase()}</p>
       <p class="rec">Rescue recipe: ${esc(d0.recipe)}, ${d0.minutes} min. <a href="/food/${d0.slug}/">How long ${d0.low} lasts</a></p>
     </div>
@@ -283,7 +280,7 @@ ${STEPS.map(([shot, h, p, alt], i) => `      <li class="step" data-i="${i}"><h3>
 
 <section class="last later" aria-labelledby="lib-h" style="padding-top:0"><div class="wrap">
   <div class="head"><h2 id="lib-h">How long does it really last?</h2><p class="lead">Look up any of ${slugs.length} everyday foods. Every page gives the time, the signs it has gone bad, and how to store it.</p></div>
-  <div class="lib">${library.map((g) => `<a class="card" href="/food/${g.slug}/"><img src="/assets/food/${g.art}.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><i class="shelf"></i><b>${esc(g.name)}</b><span>${esc(g.time)}</span></a>`).join('')}</div>
+  <div class="lib">${library.map((g) => `<a class="card" href="/food/${g.slug}/"><img src="/assets/food/${g.art}.webp" width="256" height="256" alt="" loading="lazy" decoding="async" style="--foot:${foot(g.art)}"><i class="shelf"></i><b>${esc(g.name)}</b><span>${esc(g.time)}</span></a>`).join('')}</div>
   <p class="more"><a href="/food/">See all ${slugs.length} foods</a></p>
 </div></section>
 
