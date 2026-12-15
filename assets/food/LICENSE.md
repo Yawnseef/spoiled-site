@@ -4,8 +4,7 @@ The 292 pictures in this folder are Spoiled's own food pictures, the same ones t
 `assets/foodreal`, listed in `src/components/food/realArt.ts`): one food per picture, product-style, soft light from
 the upper left, no text, transparent background.
 
-- **Who made them:** made for Spoiled with ChatGPT image generation (two with Google Flow) on the owner's account, as
-  the app repo records in `src/components/food/realArt.ts`. No third-party licence or attribution is attached to them.
+- **Who made them:** made for Spoiled. No third-party licence or attribution is attached to them.
 - **File names** are the site's own and did not change when the pictures did, so every image address is the same as
   before. Six differ from the app's names: `ground_beef` (app: `meat`), `orange_juice` (`juice`), `parsley` (`herbs`),
   `soy_sauce` (`sauce`), `spices` (`spice`), `tortillas` (`tortilla`). The rule is in `scripts/sync-food-data.mjs`.
