@@ -24,15 +24,15 @@
 <main id="main" class="plain">
 <div class="card">
 <h1>Spoiled Privacy Policy</h1>
-<p class="meta">Effective December 11, 2026</p>
+<p class="meta">Effective December 15, 2026</p>
 
 <div class="summary">
   <p><strong>The short version</strong></p>
   <ul>
     <li>We use your receipts, pantry and recipes to run the app. We do not sell your data. We do not track you across other companies' apps or websites.</li>
-    <li>When you scan a receipt or import a recipe, the photo or text is read by AI (Google Gemini and Anthropic Claude) and then deleted. We ask your permission first.</li>
+    <li>When you scan a receipt or import a recipe, the photo or text is read by AI (Google Gemini; Anthropic Claude double-checks receipt photos) and then deleted. We ask your permission first, and you can turn it off in Settings, then Privacy, then AI receipt reading.</li>
     <li>Medicine and pharmacy items on a receipt are never stored. We keep only a count.</li>
-    <li>You can delete your account and its data inside the app.</li>
+    <li>You can delete your account inside the app. Section 7 says exactly what that deletes and what stays.</li>
     <li>Questions: <a href="mailto:support@tryspoiled.com">support@tryspoiled.com</a></li>
   </ul>
 </div>
@@ -47,16 +47,21 @@
   <li><strong>What the app reads from them.</strong> Grocery items, quantities, prices, store name and purchase date. These become your pantry and your savings figures.</li>
   <li><strong>Medicine and pharmacy items.</strong> If a receipt lists medicine, vitamins or supplements, we do not store their names and they never enter your pantry. We keep only a count per receipt (for example "2 pharmacy items").</li>
   <li><strong>Your pantry and recipes.</strong> Foods you add, edit, use up or throw away; recipes you save or cook; recipe text, links or screenshots you import.</li>
-  <li><strong>Setup answers.</strong> Your answers to the short setup questions: household size, rough weekly grocery spend, where you heard about us, what bothers you about food waste, which foods you waste, when you cook, and any foods you want kept off your menu (eating plans and the 9 major allergens). Allergy and food choices are used only to filter recipes. We never use them for ads or analytics.</li>
-  <li><strong>Account details.</strong> If you save an account: your email address, and the name and email that Google shares with us if you sign in with Google. You can use the app as a guest without saving an account.</li>
+  <li><strong>Barcodes.</strong> If you scan or type a product barcode, the app looks the number up at Open Food Facts (section 5).</li>
+  <li><strong>Your first name.</strong> The setup asks what to call you. We use your first name only to greet you and to name your kitchen in the app (for example "Sam's fridge"). It is kept on your phone, and with your account if you save one. It never goes into usage data.</li>
+  <li><strong>Setup answers.</strong> Your answers to the short setup questions: household size, rough weekly grocery spend, where you heard about us, what bothers you about food waste, which foods you waste and when you cook.</li>
+  <li><strong>Food filters.</strong> Allergies you pick (the 9 major allergens) and eating plans you pick, such as vegetarian, vegan, gluten-free, keto, halal or kosher. We use them only to filter recipes. They never go into usage data, ads or prices.</li>
+  <li><strong>Account details.</strong> If you save an account: your email address, or the name and email that Google or Apple shares with us if you use Sign in with Google or Sign in with Apple. You can use the app as a guest without saving an account.</li>
+  <li><strong>Feedback you send in the app.</strong> Send feedback in Settings (and the small "Was this right?" thumbs) sends us your message or vote, a screenshot if you add one (saved again without its location data), and an email address only if you ask for a reply. The app adds its version, your phone's system version and the screen you were on. Section 6 says how long we keep it.</li>
   <li><strong>Messages to us.</strong> What you send when you email support.</li>
 </ul>
 <h3>What is collected automatically</h3>
 <ul>
-  <li><strong>Identifiers.</strong> A random user ID for your account, a random ID for your install (before you have an account), and the IDs our service providers use to keep your subscription working.</li>
+  <li><strong>Identifiers.</strong> A random user ID for your account, a random ID for your install (before you have an account), the IDs our service providers use to keep your subscription working, and a separate random install ID the app uses to check for updates (section 5, Expo).</li>
   <li><strong>App use.</strong> Which screens you open and what you do in the app (for example "scanned a receipt", "opened the paywall", "cooked a recipe"), with the time, app version and phone type. We do not record your screen. We never put your name, email, food names, receipt text, photos or food choices into this usage data.</li>
   <li><strong>Crash and performance reports.</strong> When the app crashes or an error happens, we send a crash report to our provider Sentry. It holds technical information: the error and where in our code it happened, your phone model and iOS version, the app version, the screen you were on, and a random account ID. It never includes your receipts, photos, food items, email address or name, and we ask Sentry not to store IP addresses. We also time a small sample of app starts and screen loads to keep the app fast. We use these reports only to find and fix problems.</li>
   <li><strong>Subscription status.</strong> Whether you are on a trial or a paid plan, which plan, and when it renews or ends. Apple takes the payment. We never see your card or bank details.</li>
+  <li><strong>How you found the app.</strong> On iPhone, the app asks Apple for an AdServices attribution token and passes it to RevenueCat, which uses it to tell us which Apple Search Ads campaign, if any, led to the download. This is Apple's own attribution. It does not use the advertising ID and does not track you across other apps. If you opened the app from a creator's link, that creator's public handle is saved with your subscription record so we know which creator sent you. Your setup answer about where you heard about us is saved there too.</li>
   <li><strong>Store links you tap.</strong> If you use the shopping feature to restock, we record which store you picked and which items were on the list.</li>
 </ul>
 <p>We do not collect your location, contacts, health records, microphone recordings or browsing history. The app asks for camera access to scan a receipt, and photo access only for the photo you choose. Expiry reminders are set on your phone. We do not store notification tokens.</p>
@@ -74,27 +79,39 @@
 <h2>4. AI and your permission</h2>
 <p>Reading a receipt or a recipe screenshot uses AI services from other companies. <strong>The app asks your permission before the first photo, screenshot, link or pasted recipe is sent</strong>, and names the companies. If you tap Not now, nothing is sent. AI is used only when you scan or import. If you never do, nothing is sent.</p>
 <ul>
-  <li><strong>Google (Gemini API, paid service):</strong> reads receipt photos and recipe screenshots to pick out items, prices, store, date, ingredients and steps.</li>
-  <li><strong>Anthropic (Claude API):</strong> may look at the same receipt photo to double-check what was read, may read it instead if Google is unavailable, and may turn recipe text into clear ingredients and steps.</li>
+  <li><strong>Google (Gemini API, paid service):</strong> reads receipt photos to pick out items, prices, store and date, and reads recipe screenshots, pasted recipes, recipe web pages and post captions to pick out ingredients and steps.</li>
+  <li><strong>Anthropic (Claude API):</strong> looks at the same receipt photo, with the list of lines Google read from it, to double-check that list, and reads the photo instead if Google is unavailable. Anthropic gets receipt photos only, not your recipes.</li>
 </ul>
 <p>We send only what the feature needs, without your name, email, account ID or IP address. A receipt image can still show printed details. Under the business terms we use, Google and Anthropic do not use this data to train their models. Google may keep requests for up to 55 days to check for misuse. Anthropic deletes them within 30 days, or keeps them up to 2 years if they are flagged for a safety review.</p>
-<p><strong>To stop AI at any time</strong>, do not scan or import anything, or email us at <a href="mailto:support@tryspoiled.com">support@tryspoiled.com</a> and we will turn it off for your account. You can still add food by hand. If we change which companies receive your data or what we send, we will ask you again.</p>
+<p><strong>To stop AI at any time</strong>, open Settings, then Privacy, and turn off AI receipt reading. From then on nothing of yours is sent to an AI, and our server refuses to send it too. Receipt scanning and recipe import stop until you turn it back on, which asks your permission again. You can still add food by hand. If we change which companies receive your data or what we send, we will ask you again.</p>
+
+<h3>Recipes from TikTok, YouTube and Instagram</h3>
+<p>You can paste or share a link to a TikTok, YouTube or Instagram post to save its recipe. None of this needs you to log in to those apps.</p>
+<ul>
+  <li><strong>TikTok and YouTube:</strong> our server opens the public page of the post you linked, the way a browser would, and reads the caption the creator wrote. For YouTube it may ask YouTube's official data service for the same caption instead. Our server sends nothing about you.</li>
+  <li><strong>Instagram:</strong> your phone itself requests the post's public preview and reads the caption text from it. Like any web visit, that request carries your phone's IP address to Instagram.</li>
+  <li>If the caption cannot be read, you can paste it yourself.</li>
+  <li>The caption text goes to Google Gemini to turn it into a recipe, as above. We keep only the recipe made from it, with the creator's name and a link back to the post. We do not download or save the video, photos or sound.</li>
+</ul>
 
 <h2>5. Who we share it with</h2>
 <p>We share information only with service providers that process it for us, and only as needed:</p>
 <table>
   <tr><th>Provider</th><th>What they do for us</th></tr>
   <tr><td>Supabase</td><td>Hosts our database, file storage and sign-in: your account, pantry, recipes and receipt lines.</td></tr>
-  <tr><td>Google (Gemini API)</td><td>Reads receipt photos, recipe screenshots and recipes, with your permission (section 4).</td></tr>
-  <tr><td>Anthropic (Claude API)</td><td>Checks or backs up receipt reading and organizes recipe text, with your permission (section 4).</td></tr>
+  <tr><td>Google (Gemini API)</td><td>Reads receipt photos, recipe screenshots, pasted recipes, recipe pages and post captions, with your permission (section 4).</td></tr>
+  <tr><td>Anthropic (Claude API)</td><td>Double-checks receipt photos and reads them if Google is unavailable, with your permission (section 4).</td></tr>
   <tr><td>Apple</td><td>Takes payments and runs subscriptions through the App Store. Apple's own privacy policy covers your Apple Account.</td></tr>
-  <tr><td>RevenueCat</td><td>Keeps track of your subscription status and purchases so paid features unlock and restore correctly.</td></tr>
+  <tr><td>RevenueCat</td><td>Keeps track of your subscription status and purchases so paid features unlock and restore correctly. It also gets Apple's AdServices attribution token, your answer about where you heard about us, and a creator's handle if you came from a creator's link (section 2).</td></tr>
   <tr><td>PostHog</td><td>Product analytics: which steps people finish and where they stop. No screen recording.</td></tr>
   <tr><td>Sentry (Functional Software, Inc., USA)</td><td>Crash and error reports, so we can fix problems (section 2). No receipts, photos, food items, email or name.</td></tr>
-  <tr><td>Google Sign-In</td><td>Signs you in, only if you choose Sign in with Google.</td></tr>
+  <tr><td>Google Sign-In and Sign in with Apple</td><td>Sign you in, only if you choose Sign in with Google or Sign in with Apple. If you delete an account that uses Sign in with Apple, we also ask Apple to disconnect Spoiled from your Apple Account.</td></tr>
+  <tr><td>Expo (650 Industries, Inc.)</td><td>Checks for app updates. The app sends a random install ID, your phone's system, and the app's version and update. Not your account or user ID.</td></tr>
+  <tr><td>Open Food Facts</td><td>A free, public food database. When you scan or type a barcode, your phone sends the barcode number to Open Food Facts to find the product. Like any web request, it carries your phone's IP address. No account, name or ID is sent.</td></tr>
+  <tr><td>Telegram</td><td>A private alert channel for our team. It gets technical alerts when something breaks, and a short note for each feedback message: its type and the first 200 characters you wrote. Never your email or account ID.</td></tr>
   <tr><td>Cloudflare</td><td>Turnstile, an invisible bot check, keeps bots off our servers when you start an account. It may read basic device and browser signals. Cloudflare's processing is covered by its <a href="https://www.cloudflare.com/turnstile-privacy-policy/">Turnstile Privacy Addendum</a>.</td></tr>
   <tr><td>Resend</td><td>Sends our emails, such as your sign-up confirmation and password reset.</td></tr>
-  <tr><td>Instacart, Amazon Fresh, Walmart, Target</td><td>Only if you tap a store button to shop for items that ran out. The item names go into the link that opens that store. You then use the store under its own terms. We may earn a commission on a purchase.</td></tr>
+  <tr><td>Instacart, Amazon Fresh, Walmart, Target</td><td>Only if you tap a store button to shop for items that ran out. The item names go into the link that opens that store (for Instacart, our server may send the item names to Instacart to build the list). You then use the store under its own terms. Spoiled is not affiliated with these stores. Today we earn no commission from these links. If a store pays us a commission in the future, the app says so next to the link.</td></tr>
 </table>
 <p>We may also share information if the law requires it, to protect people's safety or our rights, or if the app is sold or transferred, in which case the new owner must follow this policy.</p>
 
@@ -102,16 +119,19 @@
 <ul>
   <li><strong>Receipt photos and screenshots:</strong> deleted from our storage right after they are read. A photo left behind by an unfinished scan is removed automatically, usually within a day.</li>
   <li><strong>Your account data</strong> (pantry, receipt lines, recipes, settings): kept while you have an account. Deleted when you delete your account.</li>
-  <li><strong>Guest accounts:</strong> if you use the app as a guest and never start a trial or buy, we delete the guest account and its data after 7 days. A guest account that has bought is kept, so you do not lose what you paid for.</li>
+  <li><strong>Guest accounts:</strong> if you use the app as a guest and never start a trial or buy, we delete the guest account and its data 7 days after it was made. A guest account that has started a trial or bought is kept, so you do not lose what you paid for.</li>
+  <li><strong>Feedback you send in the app:</strong> the reply email you gave is removed after 180 days, and a message without a screenshot is deleted after 1 year. Screenshots are not deleted automatically: we delete them by hand, about every 3 months. If you delete your account, your feedback is kept without the link to your account, like an email you sent us.</li>
   <li><strong>Backups:</strong> deleted data leaves our backups within 30 days.</li>
-  <li><strong>Usage data:</strong> what we hold in our own database is deleted with your account. Usage data held by PostHog is kept for up to 2 years, then deleted or made anonymous. Email us if you want yours deleted sooner.</li>
-  <li><strong>Crash reports:</strong> kept by Sentry for up to 90 days, then deleted.</li>
+  <li><strong>Usage data:</strong> what we hold in our own database is deleted after 90 days, or sooner with your account. Usage data held by PostHog is kept for up to 2 years, then deleted or made anonymous. Deleting your account does not delete your usage data at PostHog automatically. Email us and we will delete it.</li>
+  <li><strong>Crash reports:</strong> kept by Sentry for up to 90 days, then deleted. Deleting your account does not delete crash reports already sent.</li>
   <li>We keep limited records longer only where the law requires it. Apple, not us, holds your purchase records.</li>
 </ul>
 
 <h2>7. Your choices and rights</h2>
 <ul>
-  <li><strong>Delete your account:</strong> in the app, go to Settings, then Delete account. This deletes your account and its data. Deleting the app alone does not delete your account, and deleting your account does not cancel an App Store subscription. Cancel that in your Apple Account settings.</li>
+  <li><strong>Delete your account:</strong> in the app, go to Settings, then Delete account. Right away this deletes your account, your pantry, receipts and receipt photos, recipes, savings history, settings and food filters, and the usage data in our own database. We also ask RevenueCat to delete your customer record, and, if you used Sign in with Apple, ask Apple to disconnect Spoiled. What stays: feedback you sent in the app (kept without the link to your account, see section 6), crash reports already sent to Sentry until they expire, usage data at PostHog until you ask us to delete it, and Apple's own records of your purchases. Deleting the app alone does not delete your account, and deleting your account does not cancel an App Store subscription. Cancel that in your Apple Account settings.</li>
+  <li><strong>AI reading:</strong> turn it off in Settings, then Privacy, then AI receipt reading (section 4).</li>
+  <li><strong>Usage data:</strong> turn it off in Settings, then Privacy, then Share usage data. Nothing more is sent from that phone while it is off.</li>
   <li><strong>Reminders:</strong> turn them off in the app's Settings or in iOS Settings.</li>
   <li><strong>See, fix, export or delete your data:</strong> email <a href="mailto:support@tryspoiled.com">support@tryspoiled.com</a>. We may ask you to confirm from inside the app so we know it is your account. We answer within 30 days, and we will not treat you differently for using these rights.</li>
   <li><strong>US state privacy rights.</strong> Depending on where you live (for example California, Colorado, Connecticut, Virginia and other states with privacy laws), you may have the right to know what we collect, get a copy, correct it, delete it, and opt out of sale, sharing for targeted advertising or profiling. We do not sell or share personal information for targeted advertising. You can use an authorized agent. If we refuse a request, you can appeal by replying to our answer.</li>
@@ -141,7 +161,7 @@
   <div><h2>Storage guides</h2><ul><li><a href="/food/#produce">Fruits and vegetables</a></li><li><a href="/food/#herbs">Fresh herbs</a></li><li><a href="/food/#dairy">Dairy</a></li><li><a href="/food/#eggs">Eggs</a></li><li><a href="/food/#meat">Meat and poultry</a></li></ul></div>
   <div><h2>Tools</h2><ul><li><a href="/food/milk/#still-good">Is it still good? calculator</a></li><li><a href="/food/">All foods A to Z</a></li><li><a href="/guides/">Storage guides and lists</a></li></ul></div>
   <div><h2>Legal</h2><ul><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms of Use</a></li><li><a href="/terms">Food safety notice</a></li></ul></div>
-  <p class="fine">Storage times on this site are estimates based on USDA FoodKeeper and FDA guidance. When in doubt, throw it out.</p>
+  <p class="fine">Storage times on this site are estimates, not a safety guarantee, and no government agency has reviewed or backs them. Always check the food and its label. When in doubt, throw it out.</p>
 </div></footer>
 </body>
 </html>

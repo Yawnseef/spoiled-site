@@ -73,7 +73,7 @@ ${col('Spoiled', [[STORE_URL || '/#get', 'Get the app'], ['/#how', 'How it works
 ${col('Storage guides', groups.length ? groups.slice(0, 5).map(([k, label]) => [`/food/#${k}`, label]) : [['/food/', 'All food groups']])}
 ${col('Tools', [[calc, 'Is it still good? calculator'], ['/food/', 'All foods A to Z'], ['/guides/', 'Storage guides and lists']])}
 ${col('Legal', [['/privacy', 'Privacy Policy'], ['/terms', 'Terms of Use'], ['/terms', 'Food safety notice']])}
-  <p class="fine">Storage times on this site are estimates based on USDA FoodKeeper and FDA guidance. When in doubt, throw it out.</p>
+  <p class="fine">Storage times on this site are estimates, not a safety guarantee, and no government agency has reviewed or backs them. Always check the food and its label. When in doubt, throw it out.</p>
 </div></footer>
 `;
 }
