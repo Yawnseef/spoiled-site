@@ -46,7 +46,7 @@
   <li><strong>Receipt photos and recipe screenshots.</strong> Used only to read the items, prices, store and date, or the recipe. A receipt can also show printed details such as a store address or part of a card or loyalty number. We delete the photo after it is read (see section 6).</li>
   <li><strong>What the app reads from them.</strong> Grocery items, quantities, prices, store name and purchase date. These become your pantry and your savings figures.</li>
   <li><strong>Medicine and pharmacy items.</strong> If a receipt lists medicine, vitamins or supplements, we do not store their names and they never enter your pantry. We keep only a count per receipt (for example "2 pharmacy items").</li>
-  <li><strong>Your pantry and recipes.</strong> Foods you add, edit, use up or throw away; recipes you save or cook; recipe text, links or screenshots you import.</li>
+  <li><strong>Your pantry and recipes.</strong> Foods you add, edit, use up or throw away; recipes you save or cook; recipe text, links, dish names or screenshots you import.</li>
   <li><strong>Barcodes.</strong> If you scan or type a product barcode, the app looks the number up at Open Food Facts (section 5).</li>
   <li><strong>Your first name.</strong> The setup asks what to call you. We use your first name only to greet you and to name your kitchen in the app (for example "Sam's fridge"). It is kept on your phone, and with your account if you save one. It never goes into usage data.</li>
   <li><strong>Setup answers.</strong> Your answers to the short setup questions: household size, rough weekly grocery spend, where you heard about us, what bothers you about food waste, which foods you waste and when you cook.</li>
@@ -77,9 +77,9 @@
 <p>We do not sell your personal information. We do not share it for advertising across other companies' apps or websites. We do not use your receipts or photos to train AI models.</p>
 
 <h2>4. AI and your permission</h2>
-<p>Reading a receipt or a recipe screenshot uses AI services from other companies. <strong>The app asks your permission before the first photo, screenshot, link or pasted recipe is sent</strong>, and names the companies. If you tap Not now, nothing is sent. AI is used only when you scan or import. If you never do, nothing is sent.</p>
+<p>Reading a receipt or a recipe screenshot uses AI services from other companies. <strong>The app asks your permission before the first photo, screenshot, link, dish name or pasted recipe is sent</strong>, and names the companies. If you tap Not now, nothing is sent. AI is used only when you scan or import. If you never do, nothing is sent.</p>
 <ul>
-  <li><strong>Google (Gemini API, paid service):</strong> reads receipt photos to pick out items, prices, store and date, and reads recipe screenshots, pasted recipes, recipe web pages and post captions to pick out ingredients and steps.</li>
+  <li><strong>Google (Gemini API, paid service):</strong> reads receipt photos to pick out items, prices, store and date, and reads recipe screenshots, pasted recipes, recipe web pages, post captions and public YouTube videos to pick out ingredients and steps. It also writes a recipe when you give only the name of a dish.</li>
   <li><strong>Anthropic (Claude API):</strong> looks at the same receipt photo, with the list of lines Google read from it, to double-check that list, and reads the photo instead if Google is unavailable. Anthropic gets receipt photos only, not your recipes.</li>
 </ul>
 <p>We send only what the feature needs, without your name, email, account ID or IP address. A receipt image can still show printed details. Under the business terms we use, Google and Anthropic do not use this data to train their models. Google may keep requests for up to 55 days to check for misuse. Anthropic deletes them within 30 days, or keeps them up to 2 years if they are flagged for a safety review.</p>
@@ -90,7 +90,8 @@
 <ul>
   <li><strong>TikTok and YouTube:</strong> our server opens the public page of the post you linked, the way a browser would, and reads the caption the creator wrote. For YouTube it may ask YouTube's official data service for the same caption instead. Our server sends nothing about you.</li>
   <li><strong>Instagram:</strong> your phone itself requests the post's public preview and reads the caption text from it. Like any web visit, that request carries your phone's IP address to Instagram.</li>
-  <li>If the caption cannot be read, you can paste it yourself.</li>
+  <li><strong>YouTube videos without a written recipe:</strong> when the caption has no recipe, we send Google Gemini the plain link to the public video, and Google reads the recipe from the video itself (its first 20 minutes). We send only that link, nothing about you.</li>
+  <li>If the caption cannot be read, you can paste it yourself, or type the name of the dish. The recipe is then written by AI, and the app says so.</li>
   <li>The caption text goes to Google Gemini to turn it into a recipe, as above. We keep only the recipe made from it, with the creator's name and a link back to the post. We do not download or save the video, photos or sound.</li>
 </ul>
 
